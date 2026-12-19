@@ -64,11 +64,12 @@
       action: "pilot_inquiry",
       theme: "dark",
       size: verification.clientWidth < 300 ? "compact" : "flexible",
-      callback: (token) => { setToken(token); if (!pending) status.hidden = true; },
+      callback: (token) => { setToken(token); if (status.dataset.verificationError) { status.hidden = true; delete status.dataset.verificationError; } },
       "expired-callback": () => setToken(""),
       "timeout-callback": () => setToken(""),
       "error-callback": () => {
         setToken("");
+        status.dataset.verificationError = "true";
         showStatus("Verification could not finish. Reload this page and try again.", "error");
       }
     });
@@ -94,7 +95,7 @@
       }
 
       if (config.formEnabled !== true || typeof config.turnstileSiteKey !== "string" || !config.turnstileSiteKey) {
-        showUnavailable(contact.hidden ? "Pilot inquiries are temporarily closed. You can still view both samples." : "");
+        showUnavailable(contact.hidden ? "Online inquiries are temporarily unavailable. Both samples are available now." : "");
         return;
       }
 
