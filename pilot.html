@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilot checklist | Firewall Risk Review</title>
+  <meta name="description" content="Check whether one firewall export fits a $1,500 review for MSPs and MSSPs. See what to prepare before sharing any client data.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://firewallriskreview.com/pilot">
+  <meta property="og:title" content="Pilot checklist | Firewall Risk Review">
+  <meta property="og:description" content="Turn firewall rule exports into client-ready review reports. View the sample report and explore a fixed-scope pilot.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://firewallriskreview.com/pilot">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav"><div class="container nav-inner">
+    <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span><span>Firewall Risk Review</span></a>
+    <a class="btn small-btn" href="/downloads/Firewall_Risk_Review_Sample.pdf">View sample <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main id="main" class="container pilot-page">
+    <a class="back-link" href="/#pilot">← Back to the pilot offer</a>
+    <div class="request-layout">
+      <div>
+        <p class="overline">Pilot checklist · $1,500 USD</p>
+        <h1>Is this a fit for your client?</h1>
+        <p class="lead">The pilot covers one firewall policy export of up to 500 rules. Your team keeps control of client communication and all production changes.</p>
+        <ul class="check-list">
+          <li>Identify the firewall platform and approximate rule count.</li>
+          <li>Choose a goal, such as preparing for a quarterly review or narrowing broad access.</li>
+          <li>Check whether rule owners, usage counters and the observation period are available. Missing evidence will be flagged in the report.</li>
+        </ul>
+        <div class="request-note"><strong>Keep client data private.</strong><p>Do not send exports, credentials, addresses or confidential client details by email or through this form. Agree on a transfer method before sharing any client data.</p></div>
+      </div>
+      <section class="card form-card" id="request" aria-labelledby="request-title">
+        <h2 id="request-title">Review the sample package</h2>
+        <div id="sample-fallback">
+          <p class="section-copy">See what your client would receive. We aim to deliver the full review within five business days after confirming scope and receiving complete data.</p>
+          <div class="sample-downloads">
+            <a class="download-card" href="/downloads/Firewall_Risk_Review_Sample.pdf"><span class="download-type">PDF</span><span><strong>View the sample report</strong><span>Four fictional rules and their review priorities</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.csv" download><span class="download-type">CSV</span><span><strong>Get the remediation tracker</strong><span>Assign owners and record decisions in Excel</span></span><span class="arrow" aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <p class="contact-fallback" id="contact-fallback" hidden>Send the platform, rule count and review goal to <a id="contact-email" href="#request">our team</a>.</p>
+        <p id="availability-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        <noscript><p class="caption">Enable JavaScript to check inquiry availability.</p></noscript>
+          <form id="inquiry-form" hidden action="/api/inquiries" method="post" aria-describedby="form-privacy">
+            <fieldset id="inquiry-fields" disabled>
+              <legend class="sr-only">Pilot inquiry</legend>
+              <div class="form-grid">
+                <div><label for="name">Name <span class="required">(required)</span></label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
+                <div><label for="email">Work email <span class="required">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@company.com" required></div>
+                <div><label for="company">Company <span class="optional">(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="160"></div>
+                <div><label for="company-type">Company type <span class="required">(required)</span></label><select id="company-type" name="company_type" required><option value="">Select one</option><option value="MSP">MSP</option><option value="MSSP">MSSP</option><option value="Security consultant">Security consultant</option><option value="Internal IT/security team">Internal IT/security team</option><option value="Other">Other</option></select></div>
+              </div>
+              <div><label for="platform">Firewall platform <span class="optional">(optional)</span></label><input id="platform" name="platform" maxlength="120" placeholder="e.g., Palo Alto, Fortinet, Cisco"></div>
+              <div><label for="message">What would you like reviewed? <span class="optional">(optional)</span></label><textarea id="message" name="message" rows="4" maxlength="2000" placeholder="A short description and approximate rule count are useful."></textarea><p class="field-help">Up to 2,000 characters. Keep client configuration details out of this form.</p></div>
+              <div class="honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <div id="verification" class="verification"></div>
+              <p id="form-privacy" class="form-privacy">We use these details to respond to your inquiry. Read our <a href="/privacy">privacy notice</a>.</p>
+              <button class="btn submit-btn" id="submit-inquiry" type="submit">Send pilot inquiry <span aria-hidden="true">→</span></button>
+            </fieldset>
+          </form>
+          <div id="submission-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><p>© <span data-year>2026</span> Firewall Risk Review</p><p>AI-assisted firewall policy reviews</p><a href="/privacy">Privacy</a></div></footer>
+</body>
+</html>
