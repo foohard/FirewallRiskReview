@@ -8,6 +8,9 @@
 /downloads/*
   X-Robots-Tag: noindex, noarchive
 
+/downloads/Firewall_Change_Request_Template.txt
+  Content-Disposition: attachment; filename="Firewall_Change_Request_Template.txt"
+
 /downloads/Firewall_Risk_Review_Tracker.csv
   Content-Disposition: attachment; filename="Firewall_Risk_Review_Tracker.csv"
 

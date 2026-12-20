@@ -48,6 +48,9 @@ function render(path) {
 
 test('Ticket copies the same blank text as the download and selects text when clipboard is unavailable', async () => {
   const {context,results} = render(template);
+  const filename = 'Firewall_Change_Request_Template.txt';
+  assert.ok(file('_headers').includes('/downloads/'+filename+'\n  Content-Disposition: attachment; filename="'+filename+'"'));
+  assert.ok(file(template+'.html').includes('download="'+filename+'"'));
   await results.ids['copy-template'].click();
   assert.equal(results.copied,file('downloads/Firewall_Change_Request_Template.txt').trim());
   context.navigator.clipboard=null;
