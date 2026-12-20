@@ -408,7 +408,9 @@ async function processFile(saving) {
       announce('Review download requested. Confirm the .frr file is on your device before leaving. Save again after any edits.');
     } else {
       const file=$('review-file').files?.[0];
-      if (!file || !/\.frr$/i.test(file.name) || !file.size || file.size>MAX_REVIEW) throw new Error('Select a .frr review file up to 32 MiB.');
+      // Some browsers rename a download. Check the format and authentication tag in openReview.
+      if (!file) throw new Error('Choose your saved .frr review file.');
+      if (!file.size || file.size>MAX_REVIEW) throw new Error('This file is empty or over the 32 MiB review limit.');
       const bytes=await file.arrayBuffer();
       if (id!==operation) return;
       const result=await openReview(bytes,password);

@@ -329,3 +329,21 @@ test('Dashboard, encrypted download, resume and tracker edits work together',asy
   assert.equal(location.hash,'');
   events.pagehide();assert.equal(n.rows.textContent,'');
 });
+
+test('Resume checks encrypted content when the browser changes the filename',async()=>{
+  const {n,click,blobs}=session('#demo');
+  const pass='sample test passphrase only';
+  click('save');n.password.value=n.repeat.value=pass;
+  await click('vault-submit');
+  const copy=new File([[...blobs.values()].at(-1)],'renamed');
+  click('reset');click('resume');
+  n['review-file'].files=[new File(['plain data'],'wrong.frr')];
+  n.password.value=pass;
+  await click('vault-submit');
+  assert.equal(n.report.hidden,true);
+  assert.match(n['vault-error'].textContent,/valid/);
+  n['review-file'].files=[copy];
+  await click('vault-submit');
+  assert.equal(n.report.hidden,false);
+  assert.match(n['session-note'].textContent,/Reopened/);
+});
