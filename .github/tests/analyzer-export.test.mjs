@@ -38,8 +38,8 @@ test('only flagged and unclear rows are listed, with priority order, without raw
 test('printable HTML summarizes the full export and omits executable content', () => {
   const report = htmlReport(result);
   assert.match(report, /Fictional sample · 2026-12-19 UTC/);
-  assert.match(report, /3 of 4 assessed allow rules flagged/);
-  assert.match(report, /7 imported · 4 assessed · 2 disabled or deny · 1 unassessed/);
+  assert.match(report, /The analyzer flagged 3 of the 4 enabled allow rules it checked/);
+  assert.match(report, /7 imported · 4 assessed · 2 disabled or denied · 1 unassessed/);
   assert.match(report, /Line 6/);
   assert.equal(report.match(/<article>/g).length, 4);
   assert.match(report, /default-src 'none'/);
@@ -80,11 +80,11 @@ test('coverage gaps, empty assessments and clean reviews are distinguished', () 
   clean.sample = false;
   const report = htmlReport(clean);
   assert.match(report, /Local analysis/);
-  assert.match(report, /No findings on assessed allow rules/);
+  assert.match(report, /The analyzer found no issues in the fields it checked for enabled allow rules/);
   assert.match(report, /No status column/);
   assert.match(report, /logging, owner, justification, hits, expiry/);
   assert.equal(splitLines(csvTracker(clean)).length, 1);
   const none = from('Source,Destination,Service,Action\ninternal,group,app,deny');
-  assert.match(htmlReport(none), /No rules were eligible/);
-  assert.doesNotMatch(htmlReport(none), /No findings/);
+  assert.match(htmlReport(none), /no enabled allow rules with enough information to check/);
+  assert.doesNotMatch(htmlReport(none), /The analyzer found no issues/);
 });

@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Firewall Risk Review | AI-Assisted Firewall Policy Reviews for MSPs</title>
-  <meta name="description" content="A fixed-scope firewall policy review for MSPs and MSSPs. View a sample executive report and remediation tracker, then explore a $1,500 pilot.">
+  <title>Firewall Risk Review | Firewall Rule Analysis and Reports</title>
+  <meta name="description" content="We analyze your firewall rules and provide a report for management and your IT team. See a sample report or try our free Firewall Risk Analyzer.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://firewallriskreview.com/">
-  <meta property="og:title" content="Firewall Risk Review">
-  <meta property="og:description" content="Turn firewall rule exports into client-ready review reports. View the sample report and explore a fixed-scope pilot.">
+  <meta property="og:title" content="Firewall Risk Review | Firewall Rule Analysis and Reports">
+  <meta property="og:description" content="We explain which firewall rules need attention, what they allow and what we recommend you change. See a sample report or try our free analyzer.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://firewallriskreview.com/">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=3fab7385f9">
+  <script src="/app.js?v=55d7df6913" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,9 +22,10 @@
     <div class="container nav-inner">
       <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span><span>Firewall Risk Review</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#deliverables">Deliverables</a>
-        <a href="#process">Process</a>
-        <a href="#pilot">Pilot</a>
+        <a href="#deliverables">What you receive</a>
+        <a href="#process">How we work</a>
+        <a href="#providers">For MSPs</a>
+        <a href="#pilot">Pricing</a>
         <a class="btn small-btn" href="/analyzer">Free analyzer <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -34,87 +35,92 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>For MSPs &amp; MSSPs</p>
-          <h1 id="hero-title">Turn firewall rule exports into <span>client‑ready reports.</span></h1>
-          <p class="lead">Show clients which rules need attention, what to verify, and who should act. Get a report you can brand and a remediation tracker from one policy export.</p>
-          <p class="expert-line">AI assists with drafting. A security engineer reviews each recommendation.</p>
+          <h1 id="hero-title">We analyze your firewall rules and <span>identify risks to your organization.</span></h1>
+          <p class="lead">We show you where your firewall may allow more access than your business needs. You receive a report you can share with management and specific recommendations for your IT team.</p>
+          <p class="expert-line">A security engineer reviews every recommendation before we send you the report.</p>
           <div class="hero-actions">
-            <a class="btn" href="/downloads/Firewall_Risk_Review_Sample.pdf">View sample report <span aria-hidden="true">↗</span></a>
-            <a class="btn secondary" href="/pilot">Explore the $1,500 pilot</a>
+            <a class="btn" href="/analyzer">Try our free analyzer <span aria-hidden="true">→</span></a>
+            <a class="btn secondary" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=7eea5dcee7">View a sample report <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="caption">3-page PDF and <a href="/downloads/Firewall_Risk_Review_Tracker.csv" download>Excel-ready tracker</a> · No email required</p>
-          <ul class="trust-row" aria-label="Use cases"><li>White-label delivery</li><li>Quarterly reviews</li><li>Cleanup planning</li></ul>
+          <p class="caption">Prefer to have us review your rules? <a href="/pilot">Request a review for $1,500</a>.</p>
         </div>
 
         <aside class="card preview" aria-labelledby="preview-title">
-          <div class="preview-heading"><div><p class="overline">Inside the report</p><h2 id="preview-title">What to check before changing a rule</h2></div><span class="file-mark" aria-hidden="true">PDF</span></div>
-          <div class="finding"><span class="priority-dot urgent" aria-hidden="true"></span><div><span class="finding-label">Validate first</span><h3>Administrative access</h3><p>An RDP rule allows any source. Verify the network path and access controls before concluding the server is exposed.</p></div></div>
-          <div class="finding"><span class="priority-dot scope" aria-hidden="true"></span><div><span class="finding-label">Narrow the scope</span><h3>Broad production access</h3><p>Identify the required applications and dependencies before proposing tighter permissions.</p></div></div>
-          <div class="finding"><span class="priority-dot evidence" aria-hidden="true"></span><div><span class="finding-label">Request evidence</span><h3>Vendor rule usage</h3><p>Check the observation window and counter history before treating access as unused.</p></div></div>
-          <div class="preview-footer"><span>Synthetic examples · demonstration only</span><a href="/downloads/Firewall_Risk_Review_Sample.pdf" aria-label="Open the illustrative sample PDF">Open report <span aria-hidden="true">↗</span></a></div>
+          <div class="preview-heading"><div><p class="overline">From our sample report</p><h2 id="preview-title">Is “Any” always a problem?</h2></div><span class="file-mark" aria-hidden="true">PDF</span></div>
+          <p class="preview-intro">Two rules in this example allow traffic from any source. We’d treat them differently.</p>
+          <div class="finding"><span class="priority-dot urgent" aria-hidden="true"></span><div><span class="finding-label">R-001 · Remote Desktop</span><h3>Who can connect to this server?</h3><p>We’d check which networks can reach the server. If only your administrators need access, we’d recommend limiting connections to their approved systems.</p></div></div>
+          <div class="finding"><span class="priority-dot evidence" aria-hidden="true"></span><div><span class="finding-label">R-004 · Public website</span><h3>Should your website be open to everyone?</h3><p>In this case, yes. We’d check that the rule allows only HTTPS traffic to the intended web server.</p></div></div>
+          <div class="preview-footer"><span>Four fictional rules</span><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=7eea5dcee7">Read the full sample <span aria-hidden="true">↗</span></a></div>
         </aside>
       </div>
     </section>
 
     <section id="deliverables" class="section" aria-labelledby="deliverables-title">
       <div class="container">
-        <div class="section-head"><div><p class="overline">The review package</p><h2 id="deliverables-title">Built to hand to your client.</h2></div><p>Use one consistent package for the leadership conversation, the technical review, and the follow-through.</p></div>
+        <div class="section-head"><div><h2 id="deliverables-title">What you’ll receive</h2></div><p>We explain the risk in plain English and give your engineers enough detail to find each rule and decide what to do about it.</p></div>
         <div class="grid-3">
-          <article class="card feature"><span class="item-number" aria-hidden="true">01</span><h3>Executive report</h3><p>A concise summary of review priorities, supporting evidence, and recommended next actions.</p><span class="format-tag">PDF</span></article>
-          <article class="card feature"><span class="item-number" aria-hidden="true">02</span><h3>Rule-level observations</h3><p>Review broad access, administrative access, ownership gaps, and potentially unused rules where sufficient usage data is available.</p><span class="format-tag">Technical findings</span></article>
-          <article class="card feature"><span class="item-number" aria-hidden="true">03</span><h3>Remediation tracker</h3><p>Keep validation steps, recommended actions, accountable owners, approvals, and completion evidence together.</p><span class="format-tag">Excel-ready tracker</span></article>
+          <article class="card feature"><span class="item-number" aria-hidden="true">01</span><h3>A summary for management</h3><p>We explain which issues deserve attention first and how the access could affect your organization.</p><span class="format-tag">Executive summary</span></article>
+          <article class="card feature"><span class="item-number" aria-hidden="true">02</span><h3>Findings for your IT team</h3><p>For each rule we flag, we explain what it allows, why we flagged it and what your team should confirm before making a change.</p><span class="format-tag">Technical report</span></article>
+          <article class="card feature"><span class="item-number" aria-hidden="true">03</span><h3>A remediation tracker</h3><p>We list each finding in a spreadsheet so your team can assign an owner, record decisions and track the work to completion.</p><span class="format-tag">CSV for Excel or Google Sheets</span></article>
         </div>
-        <div class="scope-note"><strong>Your client relationship stays yours.</strong><p>White-label delivery is available. Your team approves the scope and owns the client conversation.</p></div>
       </div>
     </section>
 
     <section id="request" class="section sample-section" aria-labelledby="sample-title">
       <div id="sample" class="container sample-layout">
-        <div><p class="overline">See the deliverable</p><h2 id="sample-title">Four sample rules, from review to next steps.</h2><p class="section-copy">See how to distinguish a broad permission from a confirmed exposure, then assign an owner and record the evidence needed to close each item.</p></div>
+        <div><p class="overline">Sample review</p><h2 id="sample-title">Would you remove a vendor’s access after seeing zero hits?</h2><p class="section-copy">We’d first ask when the counter was last reset and how often the vendor connects. If the vendor only connects at quarter end, a week of activity tells us very little. Our sample report shows how we’d handle that decision.</p></div>
         <div class="sample-downloads">
-          <a class="download-card" href="/downloads/Firewall_Risk_Review_Sample.pdf"><span class="download-type">PDF</span><span><strong>Illustrative review report</strong><span>Executive summary, evidence, and recommended actions</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.csv" download><span class="download-type">CSV</span><span><strong>Matching remediation tracker</strong><span>Download and open in Excel or Google Sheets</span></span><span class="arrow" aria-hidden="true">↓</span></a>
-          <p class="caption">All examples use fictional data. No client information is included.</p>
+          <a class="download-card" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=7eea5dcee7"><span class="download-type">PDF</span><span><strong>Read our sample report</strong><span>Our findings and recommendations for four fictional rules</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=b100d9ee96" download><span class="download-type">CSV</span><span><strong>Download the sample remediation tracker</strong><span>The same four rules, with room for decisions and follow-up</span></span><span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="caption">You can open both samples without giving us your email address.</p>
         </div>
       </div>
     </section>
 
     <section id="process" class="section" aria-labelledby="process-title">
       <div class="container">
-        <div class="section-head"><div><p class="overline">Review process</p><h2 id="process-title">How the review works</h2></div><p>Agree what can be assessed, examine the evidence, and receive a clear package your team can act on.</p></div>
+        <div class="section-head"><div><h2 id="process-title">How we review your firewall rules</h2></div><p>We work from a copy of your rules. We don’t need to sign in to your firewall or make changes to your network.</p></div>
         <ol class="grid-3 steps">
-          <li class="step"><span class="step-number" aria-hidden="true">1</span><h3>Agree the scope</h3><p>Confirm the firewall platform, export fields, observation window, and review boundaries. Agree the data-transfer method before sharing configuration.</p></li>
-          <li class="step"><span class="step-number" aria-hidden="true">2</span><h3>Review the evidence</h3><p>We examine the supplied policy and supporting context, with explicit notes where more information is needed.</p></li>
-          <li class="step"><span class="step-number" aria-hidden="true">3</span><h3>Receive the package</h3><p>Get the executive report, technical observations, and remediation tracker. Your team validates changes with the client.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">1</span><h3>We agree on what to review</h3><p>We ask which firewall you use, how many rules you have and what prompted the review. We agree on how you’ll share the information before you send us anything confidential.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">2</span><h3>We examine your rules</h3><p>We compare what each rule allows with the business reason for that access. If we need an application owner to confirm a dependency, we explain exactly what to ask.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">3</span><h3>We send you our findings</h3><p>We tell you what we recommend changing and why. Your team decides which changes to approve, how to test them and when to put them in place.</p></li>
         </ol>
+      </div>
+    </section>
+
+    <section id="providers" class="section sample-section" aria-labelledby="providers-title">
+      <div class="container sample-layout">
+        <div><p class="overline">For MSPs and MSSPs</p><h2 id="providers-title">We can prepare the report under your company’s name.</h2></div>
+        <div><p>If you manage firewalls for your customers, we can review their rules and prepare the report using your branding. Your team presents the findings to your customer and manages any changes you agree on.</p>
+          <p class="tool-note"><a class="tool-link" href="/pilot">Ask us about a review for your customer</a></p></div>
       </div>
     </section>
 
     <section id="pilot" class="section" aria-labelledby="pilot-title">
       <div class="container">
         <div class="card pricing">
-          <div><p class="overline">Introductory pilot</p><h2 id="pilot-title">Start with one client.</h2><p class="section-copy">Use your first review to decide whether to offer quarterly reviews under your own brand.</p><p class="price">$1,500 <span>USD / pilot</span></p></div>
-          <div class="pilot-inclusions"><p class="included-label">One agreed policy export · up to 500 rules</p><ul class="check-list"><li>Executive report and technical observations</li><li>Evidence gaps and review priorities</li><li>Remediation tracker</li><li>White-label delivery available</li></ul><p class="delivery-note">We aim to deliver within <strong>five business days</strong> after we confirm scope and receive complete data.</p><a class="btn" href="/pilot">Check pilot fit <span aria-hidden="true">→</span></a></div>
+          <div><p class="overline">Pricing</p><h2 id="pilot-title">What does a review cost?</h2><p class="price">$1,500 <span>USD</span></p><p class="section-copy">We review up to 500 rules from one firewall policy export.</p></div>
+          <div class="pilot-inclusions"><p class="included-label">Your review includes</p><ul class="check-list"><li>A summary for management</li><li>Technical findings and recommendations</li><li>A remediation tracker</li><li>Your company’s branding on request</li></ul><p class="delivery-note">We aim to send your report within <strong>five business days</strong> once we agree on the scope and receive all the information we need.</p><a class="btn" href="/pilot">Request a firewall risk review <span aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </section>
 
     <section class="section faq-section" aria-labelledby="faq-title">
       <div class="container faq-layout">
-        <div><p class="overline">Scope &amp; approach</p><h2 id="faq-title">Common questions</h2></div>
+        <div><h2 id="faq-title">Questions you may have</h2><p class="section-copy">Have a question about your firewall? <a class="tool-link" href="/pilot#request">Contact us</a>.</p></div>
         <div class="faq-list">
-          <details><summary>Can I review a policy myself first?</summary><p>Yes. <a class="tool-link" href="/analyzer#demo">Explore a fictional 12-rule report</a> or <a class="tool-link" href="/analyzer">analyze a sanitized CSV for free</a>. The analyzer checks the exported fields on your device and gives you a prioritized list of questions. The paid pilot adds an engineer’s review of the evidence and a client-ready report.</p></details>
-          <details><summary>What can you review from a CSV?</summary><p>The pilot reviews an agreed policy export and supporting evidence. Available fields determine which checks are possible. Complete network reachability, rule shadowing, and regulatory compliance are not established by a simple export alone.</p></details>
-          <details><summary>How is AI used?</summary><p>AI may assist with organizing observations and drafting explanations. Recommendations receive security-engineer review before delivery. We agree data-handling arrangements as part of the scope.</p></details>
-          <details><summary>Will you change the client’s firewall?</summary><p>The pilot produces advisory findings and a remediation plan. The client retains responsibility for validating business need, approving changes, scheduling implementation, and rollback planning.</p></details>
-          <details><summary>Does “no hits” mean a rule should be removed?</summary><p>Not by itself. Review the measurement window, counter resets, relevant devices, and business dependencies first. Missing telemetry is an evidence gap.</p></details>
-          <details><summary>Can my MSP put its name on the report?</summary><p>Yes. We can agree your branding and reporting format within the pilot scope so your team can deliver the package to its client.</p></details>
+          <details><summary>What’s the difference between the free analyzer and a paid review?</summary><p>The <a class="tool-link" href="/analyzer">free analyzer</a> checks the fields in your file for common issues. You can <a class="tool-link" href="/analyzer#demo">try it with 12 fictional rules</a>. With a paid review, a security engineer considers how your organization uses the access, reviews the information you provide and explains which changes we recommend.</p></details>
+          <details><summary>What do you need from us to get started?</summary><p>For the first conversation, the firewall platform, approximate rule count and reason for the review are enough. We’ll agree on how to transfer the export and any supporting information before you share it. Keep configurations, IP addresses and passwords out of your initial message.</p></details>
+          <details><summary>Can you tell whether a server is reachable from the internet?</summary><p>A rule alone can’t tell us that. We may need to understand routing, address translation and other controls along the way. We’ll explain what the export shows and what your team still needs to verify.</p></details>
+          <details><summary>Can we use the report for an audit?</summary><p>You can use it to document the review, the decisions you made and the work you completed. The report does not certify compliance or establish how every rule interacts with the rest of your policy.</p></details>
+          <details><summary>How do you use AI?</summary><p>We may use AI to organize findings and help draft explanations. A security engineer reviews every recommendation before we send it to you. We agree with you on how we’ll handle your data before the review. The free analyzer runs its checks in your browser without sending your rules to an AI service.</p></details>
+          <details><summary>Will you change our firewall rules?</summary><p>No. We provide recommendations. Your team confirms the business need, approves changes and takes care of testing, implementation and rollback planning.</p></details>
+          <details><summary>Can we give the report to our own customers?</summary><p>Yes. If you’re a service provider, we can agree on the branding and format with you before we begin. Your team handles the conversation with your customer.</p></details>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><p>© <span data-year>2026</span> Firewall Risk Review</p><p>AI-assisted firewall policy reviews</p><a href="/privacy">Privacy</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><p>© <span data-year>2026</span> Firewall Risk Review</p><a href="/pilot#request">Contact us</a><a href="/privacy">Privacy</a></div></footer>
 </body>
 </html>

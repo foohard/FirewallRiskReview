@@ -6,12 +6,12 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Firewall Risk Analyzer | Firewall Risk Review</title>
-  <meta name="description" content="Review a sanitized firewall CSV in your browser. Find broad allow rules, logging gaps and expired exceptions. Download a prioritized report without signing up.">
+  <meta name="description" content="Our analyzer shows you which firewall rules need a closer look and why. Your browser checks the rules locally. We never receive your file.">
   <link rel="canonical" href="https://firewallriskreview.com/analyzer">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/analyzer.css?v=6a766b329f">
-  <script type="module" src="/analyzer.js?v=404693a776"></script>
+  <script type="module" src="/analyzer.js?v=adffb1f0a0"></script>
 </head>
 <body id="demo">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -34,21 +34,21 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark">FR</span>Firewall Risk Review</a>
-      <nav aria-label="Main"><button class="plain how" data-guide>How it works</button><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Expert review<span class="sr"> (opens in a new tab)</span> <svg aria-hidden="true" class="tilt"><use href="#ic-arrow"/></svg></a></nav>
+      <nav aria-label="Main"><button class="plain how" data-guide>How it works</button><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Request a review<span class="sr"> (opens in a new tab)</span> <svg aria-hidden="true" class="tilt"><use href="#ic-arrow"/></svg></a></nav>
     </div>
   </header>
   <main class="wrap" id="main">
     <div id="intro">
       <div class="hero">
         <div>
-          <p class="eyebrow"><span></span> Free tool <b>·</b> No sign-up</p>
+          <p class="eyebrow"><span></span> Free <b>·</b> No account required</p>
           <h1>Firewall Risk <em>Analyzer</em></h1>
-          <p class="lede">Find overly broad rules and gaps in your firewall policy. Get a prioritized report without uploading your data.</p>
+          <p class="lede">Our analyzer shows you which firewall rules need a closer look and why. Your file stays in your browser.</p>
         </div>
         <img src="/analyzer-stack.svg" alt="" width="464" height="226">
       </div>
-      <noscript>This tool needs JavaScript to read and review your rules locally.</noscript>
-      <div id="loader" role="status">Loading the local analyzer…</div>
+      <noscript>Your browser needs JavaScript to analyze your rules on this device.</noscript>
+      <div id="loader" role="status">Loading the analyzer…</div>
       <div id="ready" hidden>
         <div class="workbench">
           <section class="panel input" aria-labelledby="input-title" translate="no">
@@ -78,7 +78,7 @@
               </div>
             </div>
             <div id="paste-pane" hidden>
-              <label for="paste">Paste CSV or tab-separated rows with a header.</label>
+              <label for="paste">Include the column names when you paste your CSV or tab-separated rows.</label>
               <textarea id="paste" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Source,Destination,Service,Action&#10;Office,Portal,HTTPS,Allow"></textarea>
               <div class="row"><button class="plain" id="clear">Clear</button><button class="primary" id="run" disabled>Analyze rules <svg aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
             </div>
@@ -89,62 +89,65 @@
             </div>
           </section>
           <section class="panel checks" aria-labelledby="checks-title">
-            <h2 id="checks-title">What we check</h2>
+            <h2 id="checks-title">What the analyzer checks</h2>
             <ul class="check-list">
-              <li><span><svg aria-hidden="true"><use href="#ic-globe"/></svg></span><div><h3>Broad access</h3><p>Unrestricted sources, destinations or services on allow rules.</p></div></li>
-              <li><span><svg aria-hidden="true"><use href="#ic-activity"/></svg></span><div><h3>Logging &amp; usage</h3><p>Logging turned off or a recorded hit count of zero.</p></div></li>
-              <li><span><svg aria-hidden="true"><use href="#ic-calendar"/></svg></span><div><h3>Expired exceptions</h3><p>Allow rules still enabled past their expiry date.</p></div></li>
-              <li><span><svg aria-hidden="true"><use href="#ic-user"/></svg></span><div><h3>Ownership gaps</h3><p>Missing owners or business reasons in documented policies.</p></div></li>
+              <li><span><svg aria-hidden="true"><use href="#ic-globe"/></svg></span><div><h3>Broad access</h3><p>Does a rule allow any source, destination or service?</p></div></li>
+              <li><span><svg aria-hidden="true"><use href="#ic-activity"/></svg></span><div><h3>Logging and usage</h3><p>Is logging off? Does the rule show zero hits?</p></div></li>
+              <li><span><svg aria-hidden="true"><use href="#ic-calendar"/></svg></span><div><h3>Expired exceptions</h3><p>Is the rule still enabled after its expiration date?</p></div></li>
+              <li><span><svg aria-hidden="true"><use href="#ic-user"/></svg></span><div><h3>Rule ownership</h3><p>Does your export show who owns the rule and why it exists?</p></div></li>
             </ul>
-            <button class="link" data-guide>See how priorities work <svg aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+            <button class="link" data-guide>How we set priorities <svg aria-hidden="true"><use href="#ic-arrow"/></svg></button>
           </section>
         </div>
-        <div class="privacy"><svg aria-hidden="true"><use href="#ic-lock"/></svg><p><strong>Processed on your device.</strong> Use a sanitized export. Your rules stay in this tab and are never uploaded.</p></div>
+        <div class="privacy"><svg aria-hidden="true"><use href="#ic-lock"/></svg><p><strong>Your rules stay on your device.</strong> We recommend removing sensitive details before you import your file.</p></div>
       </div>
     </div>
     <section id="report" hidden aria-labelledby="results-title" translate="no">
       <div class="reporttop row">
-        <div><p class="eyebrow" id="dataset"></p><h2 id="results-title" tabindex="-1">Review summary</h2></div>
+        <div><p class="eyebrow" id="dataset"></p><h2 id="results-title" tabindex="-1">Analysis results</h2></div>
         <div class="actions"><button class="outline" id="reset">New analysis</button><button class="primary" id="export"><svg aria-hidden="true"><use href="#ic-download"/></svg>Export report</button></div>
       </div>
       <div id="stats" class="stats"></div>
       <p id="breakdown"></p>
-      <details class="notice" id="coverage"><summary id="coverage-title">Review coverage</summary><div id="coverage-body"></div></details>
+      <details class="notice" id="coverage"><summary id="coverage-title">What the analyzer checked</summary><div id="coverage-body"></div></details>
       <div class="panel list-panel">
         <div class="row tools">
           <h3 id="list-title">Rule details</h3>
           <div class="filters"><label class="search"><svg aria-hidden="true"><use href="#ic-search"/></svg><input id="search" type="search" aria-label="Search rules" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search rules"></label>
-          <select id="filter" aria-label="Filter rules"><option value="all">All rules</option><option value="flagged">Flagged only</option><option>High</option><option>Medium</option><option>Low</option><option value="clean">No flags</option><option value="unknown">Unassessed</option><option value="skipped">Disabled or deny</option></select></div>
+          <select id="filter" aria-label="Filter rules"><option value="all">All rules</option><option value="flagged">Flagged only</option><option>High</option><option>Medium</option><option>Low</option><option value="clean">No flags</option><option value="unknown">Unassessed</option><option value="skipped">Disabled or denied</option></select></div>
         </div>
-        <div class="rule-header" aria-hidden="true"><span>Rule</span><span>Priority</span><span>Review focus</span></div>
+        <div class="rule-header" aria-hidden="true"><span>Rule</span><span>Priority</span><span>What the analyzer found</span></div>
         <div id="rows"></div>
         <div class="row page"><p id="count" role="status"></p><div class="actions"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
       </div>
-      <div class="row expert"><div><h3>Need a client-ready review?</h3><p>A security engineer reviews up to 500 rules. Your results stay in this tab and are never attached to the inquiry.</p></div><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Explore the $1,500 pilot<span class="sr"> (opens in a new tab)</span> <svg class="tilt" aria-hidden="true"><use href="#ic-arrow"/></svg></a></div>
-      <p class="scope">These checks highlight items for review. They cannot establish reachability, business need or compliance. Verify dependencies before changing a rule. <button class="link" data-guide>Methodology</button></p>
+      <div class="row expert"><div><h3>Would you like us to review your firewall rules?</h3><p>For $1,500, a security engineer reviews up to 500 rules from one policy export. We give you a report and a remediation tracker. Your results stay in this tab when you contact us.</p></div><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Request a review<span class="sr"> (opens in a new tab)</span> <svg class="tilt" aria-hidden="true"><use href="#ic-arrow"/></svg></a></div>
+      <p class="scope">These automated checks can’t tell you whether traffic can reach a system, who still needs access or whether you meet compliance requirements. <button class="link" data-guide>How it works</button></p>
     </section>
   </main>
   <footer class="wrap row"><span>© 2026 Firewall Risk Review</span><div><a href="/">Home</a><a href="/privacy">Privacy</a></div></footer>
   <dialog id="guide" aria-labelledby="guide-title">
-    <div class="row"><h2 id="guide-title">Format &amp; methodology</h2><button class="plain x" data-close aria-label="Close guide"><svg aria-hidden="true"><use href="#ic-close"/></svg></button></div>
-    <h3>Prepare a sanitized export</h3>
-    <p>Use UTF-8 CSV or tab-separated text with a single header row. Include <strong>Source, Destination, Service, Action</strong>. Keep one rule per row. Quote fields containing commas. Use Allow or Deny for the action.</p>
-    <p>Replace client names, addresses and internal labels with placeholders. Preserve wildcard values. Exclude credentials, keys, comments containing sensitive data and raw device configurations.</p>
-    <h3>Optional fields</h3>
-    <p>Add Name, Enabled (Yes/No), Logging (Yes/No), Owner, Justification, Hits (whole number) or Expiry (YYYY-MM-DD). A blank expiry is allowed. Expiry is evaluated at the end of the listed day in UTC. Without an enabled column, allow rules are assumed active. Checks depend on available fields.</p>
-    <h3>How priority is assigned</h3>
-    <p>The scope check recognizes Any, All, * and explicit all-address or full-port ranges. It checks Source, Destination and Service separately. Named groups are treated as labels.</p>
-    <p><strong>High</strong> means at least two unrestricted fields. <strong>Medium</strong> covers one unrestricted field, explicit logging gaps or an expired rule. <strong>Low</strong> covers missing ownership, missing justification or zero recorded hits. Each rule counts once at its highest priority.</p>
-    <p>Only enabled allow rules receive findings. This is a deterministic review of exported values. It cannot resolve groups, exceptions, rule order, NAT or actual network paths. A zero hit count alone never justifies removal.</p>
+    <div class="row"><h2 id="guide-title">How the analyzer works</h2><button class="plain x" data-close aria-label="Close guide"><svg aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+    <h3>What should I include?</h3>
+    <p>The analyzer reads UTF-8 CSV and tab-separated files with one rule per row. The first row must include <strong>Source, Destination, Service</strong> and <strong>Action</strong>. Use Allow or Deny for the action. In CSV files, put quotation marks around values that contain commas.</p>
+    <p>We recommend replacing sensitive names, addresses and internal labels with placeholders while keeping wildcard values intact. Leave out passwords, keys, confidential notes and raw firewall configurations.</p>
+    <h3>Which columns are optional?</h3>
+    <p>You can include Name, Enabled (Yes/No), Logging (Yes/No), Owner, Justification, Hits (whole number) and Expiry (YYYY-MM-DD). You can leave Expiry blank. The analyzer flags an expired rule after the listed day ends in UTC.</p>
+    <p>Without a status column, the analyzer treats every allow rule as enabled. The other checks depend on which columns you include.</p>
+    <h3>Why did a rule get flagged?</h3>
+    <p>The analyzer checks enabled allow rules. It looks for unrestricted values in Source, Destination and Service, including Any, All, * and ranges that cover all addresses or ports.</p>
+    <p><strong>High priority</strong> means two or more of those fields are unrestricted.</p>
+    <p><strong>Medium priority</strong> means one field is unrestricted, logging is off or the expiration date has passed.</p>
+    <p><strong>Low priority</strong> means the rule has zero recorded hits or a missing owner or business reason.</p>
+    <p>Each rule counts once at its highest priority. The analyzer can’t see inside named groups or account for exceptions, rule order, address translation (NAT) or the path traffic takes. A rule with zero hits may still be needed, for example during a failover.</p>
     <button class="outline" id="template-guide"><svg aria-hidden="true"><use href="#ic-download"/></svg>Download CSV template</button>
   </dialog>
   <dialog id="exports" aria-labelledby="export-title">
     <div class="row"><h2 id="export-title">Export report</h2><button class="plain x" data-close aria-label="Close export"><svg aria-hidden="true"><use href="#ic-close"/></svg></button></div>
-    <p>Exports cover the entire analysis, regardless of filters. Rules are identified by line number. Source, destination and service values are omitted.</p>
+    <p>Both downloads list flagged rules and rules the analyzer couldn’t assess, even if you filtered the results. They use line numbers from your file and leave out source, destination and service values.</p>
     <label class="opt"><input type="checkbox" id="names" autocomplete="off">Include rule names in the report and tracker</label>
     <button class="primary" id="download"><svg aria-hidden="true"><use href="#ic-file"/></svg>Download HTML report</button>
     <button class="outline" id="csv"><svg aria-hidden="true"><use href="#ic-download"/></svg>Download CSV tracker</button>
-    <p>Open the saved HTML report in a browser to print or save as PDF. Keep exported files secure.</p>
+    <p>You can print the HTML report or save it as a PDF from your browser. Keep both downloads in a secure location.</p>
   </dialog>
   <p class="sr" id="live" role="status"></p>
 </body>

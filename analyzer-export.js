@@ -1,9 +1,9 @@
 // Both exports are generated in memory. Only the optional name may come from a policy cell.
 const priorities = ['High', 'Medium', 'Low', 'Unassessed'];
 const unclear = {
-  title: 'Unclear rule data',
-  reason: 'The action, status or scope could not be interpreted.',
-  next: 'Verify the action, enabled status, source, destination and service. Correct the export and repeat the analysis.'
+  title: 'Missing or unclear rule details',
+  reason: 'The analyzer couldn’t determine what this rule allows or whether it’s enabled.',
+  next: 'Check the action, status, source, destination and service in your export. After correcting the row, run the analysis again.'
 };
 
 function reviewItems(rows) {
@@ -107,10 +107,10 @@ export function htmlReport(result, includeNames = false) {
   const skipped = rows.length - active - counts[3];
   const missing = ['logging', 'owner', 'justification', 'hits', 'expiry'].filter(key => !coverage[key]);
   const gaps = [...warnings];
-  if (missing.length) gaps.push('The export lacks populated fields for ' + missing.join(', ') + '. Related checks were unavailable.');
-  const scope = !active ? 'No rules were eligible for these checks.' :
-    flagged ? `${flagged} of ${active} assessed allow ${active === 1 ? 'rule' : 'rules'} flagged for review.` :
-    'No findings on assessed allow rules within the available checks.';
+  if (missing.length) gaps.push('Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer couldn’t verify those details.');
+  const scope = !active ? 'There were no enabled allow rules with enough information to check.' :
+    flagged ? `The analyzer flagged ${active === 1 ? 'the only enabled allow rule' : `${flagged} of the ${active} enabled allow rules`} it checked.` :
+    'The analyzer found no issues in the fields it checked for enabled allow rules.';
   const metrics = priorities.map((key, i) => `<div class="p${i}"><b>${counts[i]}</b>${key}</div>`).join('');
   const findings = items.map(item => itemMarkup(item, includeNames)).join('\n');
   return `<!doctype html>
@@ -127,12 +127,12 @@ export function htmlReport(result, includeNames = false) {
 <h1>Firewall policy review</h1>
 <p><strong>${scope}</strong></p>
 <div class="metrics">${metrics}</div>
-<p>${rows.length} imported · ${active} assessed · ${skipped} disabled or deny · ${counts[3]} unassessed</p>
-<p class="note">Each flagged rule counts once at its highest review priority. Unassessed rows need clarification.</p>
-<h2>Coverage and limits</h2>
+<p>${rows.length} imported · ${active} assessed · ${skipped} disabled or denied · ${counts[3]} unassessed</p>
+<p class="note">Each rule counts once at its highest priority. An unassessed rule had missing or unclear information.</p>
+<h2>What this report can tell you</h2>
 ${gaps.length ? '<ul>' + gaps.map(gap => '<li>' + escape(gap) + '</li>').join('') + '</ul>' : ''}
-<p class="note">Checks use values from the export. They cannot resolve object groups, rule order, address translation or actual reachability. Confirm business need, dependencies and approvals before making changes.</p>
-${items.length ? '<h2>Items to review</h2><p class="note">Line numbers refer to the first line of each record in the original input, including the header in the count.</p>' + findings : ''}
+<p class="note">The analyzer checks the values in your export. It can’t see inside object groups or account for rule order, address translation or the path traffic takes. Before you change a rule, we recommend confirming who needs the access, what depends on it and who can approve the change.</p>
+${items.length ? '<h2>Rules that need a closer look</h2><p class="note">Each line number shows where the rule starts in your original file, counting the header.</p>' + findings : ''}
 <footer><span>Firewall Risk Analyzer · Automated review</span><span>${includeNames ? 'Rule names included' : 'Rule names omitted'}</span></footer>
 </main></body>
 </html>`;

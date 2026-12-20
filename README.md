@@ -3,18 +3,18 @@
 Cloudflare Pages serves the repository root. The production branch is `main`. No build command or third-party form provider is needed. The legacy upload directory redirects to the homepage.
 
 - The homepage links directly to the sample PDF and CSV. Both use fictional data.
-- The offer links to `/pilot`, a separate page for understanding interest in the pilot. A page view or download does not establish purchase intent.
+- The paid review request form stays at `/pilot` to preserve existing links. The corresponding verification action remains `pilot_inquiry`. A page view or download does not establish purchase intent.
 - Pages runs `_worker.js` only on `/api/*`. Static downloads stay independent of the inquiry service.
 
 ## Free analyzer
 
-Share [the interactive demo](https://firewallriskreview.com/analyzer#demo) to open the 12 fictional rules directly. The link never includes visitor data. **New analysis** clears the example and removes the fragment. The pilot opens separately so visitors can refer to the results. Leaving or refreshing the analyzer clears imported data.
+Share [the interactive demo](https://firewallriskreview.com/analyzer#demo) to open the 12 fictional rules directly. The link never includes visitor data. **New analysis** clears the example and removes the fragment. The request form opens separately so visitors can refer to the results. Leaving or refreshing the analyzer clears imported data.
 
 Open `/analyzer` and choose **Run sample** for a synthetic policy. Use Node.js 24 and `node --test .github/tests/*.test.mjs` to run the analyzer tests from the repository root. No build or server bindings are needed. Serve the root with a local web server for development and open `/analyzer.html`. ES modules require an HTTP origin. Keep the analyzer separate from the inquiry API and monitoring scripts. The page has a dedicated content security policy and a no-transform cache directive. It reads local files with a strict UTF-8 decoder. It does not transmit inputs or save results to browser storage.
 
 The scope is flattened CSV or TSV with one rule per row and Source, Destination, Service and Action columns. See the in-page format guide and CSV template. The cap is 5,000 rules, 256 columns and 2 MiB. Only enabled allow rules receive findings. Unknown rows are listed separately. A missing status column means enabled. Scope checks use explicit wildcard tokens or full ranges, with no ruleset simulation or vendor object expansion. Optional fields drive evidence checks. The interactive listing shows imported values, while static HTML and tracker downloads omit network fields and default to line numbers. Treat even redacted downloads as confidential.
 
-The sample contains 12 rows with 10 assessed and 7 flagged (2 high, 3 medium, 2 low). Smoke-test switching input modes, invalid headers, downloading the template and exporting the results. Confirm the HTML download prints, flagged rules only count once, and no requests are made by the analysis. New analysis should clear results and inputs. Confirm the pilot form and samples still work separately.
+The sample contains 12 rows with 10 assessed and 7 flagged (2 high, 3 medium, 2 low). Smoke-test switching input modes, invalid headers, downloading the template and exporting the results. Confirm the HTML download prints, flagged rules only count once, and no requests are made by the analysis. New analysis should clear results and inputs. Confirm the request form and samples still work separately.
 
 ## Contact options
 
@@ -45,7 +45,7 @@ The form stays disabled until the production hostname, keys, binding and table a
 
 ## Verify and operate
 
-1. Open the homepage, PDF, CSV, pilot page and privacy notice on the deployed domain. Check that `/api/config` only exposes public settings.
+1. Open the homepage, PDF, CSV, review request page and privacy notice on the deployed domain. Check that `/api/config` only exposes public settings.
 2. After activation, submit an authorized test with synthetic contact data and make sure the returned reference exists in D1. Remove that test record before counting inquiries.
 3. Review submissions privately in the D1 console. Owner alerts run separately from this Pages project. Record the outcome in `status` as new, contacted, qualified or closed.
 

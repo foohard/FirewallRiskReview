@@ -1,5 +1,5 @@
-import { analyze } from './analyzer-core.js?v=69e1218c15';
-import { htmlReport, csvTracker } from './analyzer-export.js?v=80d556d534';
+import { analyze } from './analyzer-core.js?v=0b5f577128';
+import { htmlReport, csvTracker } from './analyzer-export.js?v=c17c1342c8';
 
 const $ = id => document.getElementById(id);
 const headers = 'Name,Source,Destination,Service,Action,Enabled,Logging,Owner,Justification,Hits,Expiry';
@@ -21,7 +21,7 @@ const example = [
 
 const priorities = ['High','Medium','Low','None'];
 const scopeLabels = {enabled:'rule status', logging:'logging', hits:'hit counts', expiry:'expiry dates', owner:'owners', justification:'justification'};
-const stateLabels = {disabled:'Disabled rule', deny:'Deny rule', unknown:'Unclear action, status or scope', active:'No flags in available checks'};
+const stateLabels = {disabled:'Disabled rule', deny:'Deny rule', unknown:'Missing or unclear rule details', active:'No issues found in the fields checked'};
 const pageSize = 20;
 let current = null, selected = null, page = 0, generation = 0;
 let ordered = [];
@@ -56,9 +56,9 @@ function choose(files) {
   fileState(null);
   if (files.length !== 1) return error('Choose one policy file at a time.');
   const file = files[0];
-  if (!/\.(csv|tsv)$/i.test(file.name)) return error('Choose a .csv or .tsv file. Raw firewall configurations are unsupported.');
+  if (!/\.(csv|tsv)$/i.test(file.name)) return error('The analyzer reads .csv and .tsv files. Raw firewall configurations are unsupported.');
   if (!file.size) return error('This file is empty. Choose a file with a header and at least one rule.');
-  if (file.size > 2097152) return error('File exceeds 2 MiB. Split it into smaller exports.');
+  if (file.size > 2097152) return error('Your file exceeds 2 MiB. You can analyze the rules in smaller batches.');
   fileState(file);
   $('live').textContent = 'File selected. Choose Analyze rules to continue.';
   $('browse').focus({preventScroll:true});
@@ -121,14 +121,14 @@ function summary() {
   }
   $('breakdown').textContent = active ?
     active + ' enabled allow ' + (active===1?'rule':'rules') + ' reviewed · ' + (active-flagged) + ' without flags · ' + skipped + ' disabled or denied · ' + unknown + ' unassessed' :
-    'No enabled allow rules could be reviewed. Check the actions, scope and status values in your export.';
+    'There were no enabled allow rules with enough information to check. Each rule needs an action, source, destination and service.';
   const missing = Object.keys(scopeLabels).filter(key=> !coverage[key]).map(key=>scopeLabels[key]);
-  $('coverage-title').textContent = missing.length || warnings.length ? 'Review limits and missing data' : 'How to read these results';
+  $('coverage-title').textContent = missing.length || warnings.length ? 'What the analyzer couldn’t check' : 'How to read these results';
   $('coverage').open = !active || !!unknown || (!flagged && !!(missing.length || warnings.length));
   $('coverage').classList.toggle('limited',!!(missing.length || warnings.length));
-  if (missing.length) $('coverage-body').append(element('p', 'Missing or empty fields include ' + missing.join(', ') + '. These checks have limited coverage.'));
+  if (missing.length) $('coverage-body').append(element('p', 'Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer can’t verify those details.'));
   for (const warning of warnings) $('coverage-body').append(element('p',warning));
-  $('coverage-body').append(element('p','Each rule counts once at its highest priority. Click any rule for the evidence and review steps. No flags means none of the available checks matched.'));
+  $('coverage-body').append(element('p','Each rule counts once at its highest priority. Select a rule to see what the analyzer found and what we recommend checking. A rule with no flags may still allow more access than your team needs.'));
   $('live').textContent = rows.length + ' total rules, ' + flagged + ' flagged.';
 }
 function renderRule(r) {
@@ -153,8 +153,8 @@ function renderRule(r) {
     block.append(heading,element('p',f.reason),next);
     body.append(block);
   }
-  if (r.state === 'unknown') body.append(element('p','Check that the action and status are recognized and all three scope fields are populated.'));
-  if (!r.findings.length && r.state !== 'unknown') body.append(element('p',r.state==='active'?'No review flags were found in the supplied fields. Validate business need and effective access separately.':'This row is outside the enabled allow rules assessed by the tool.'));
+  if (r.state === 'unknown') body.append(element('p','Check the action and status for this rule. Make sure the source, destination and service each have a value.'));
+  if (!r.findings.length && r.state !== 'unknown') body.append(element('p',r.state==='active'?'The analyzer found no issues in the fields it checked. Your team can confirm who still needs the access and what the rule allows in practice.':'The analyzer only checks enabled allow rules.'));
   details.append(sum,body);
   return details;
 }
@@ -205,7 +205,7 @@ $('browse').onclick = async ()=>{
     if (token !== generation) return;
     runAnalysis(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   } catch {
-    if (token===generation) error('Unable to read this file. Export it as UTF-8 CSV and try again.');
+    if (token===generation) error('Your browser couldn’t read this file. Save it as UTF-8 CSV or TSV and try again.');
   } finally {
     if (token===generation) $('browse').disabled = false;
   }

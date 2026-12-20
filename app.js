@@ -29,7 +29,7 @@
   function showUnavailable(message) {
     fields.disabled = true;
     form.hidden = true;
-    heading.textContent = contact.hidden ? "Review the sample package" : "Ask about a pilot";
+    heading.textContent = contact.hidden ? "What your report will look like" : "Tell us about your firewall";
     fallback.hidden = false;
     availability.textContent = message;
     availability.hidden = !message;
@@ -70,7 +70,7 @@
       "error-callback": () => {
         setToken("");
         status.dataset.verificationError = "true";
-        showStatus("Verification could not finish. Reload this page and try again.", "error");
+        showStatus("We couldn’t verify your request. Reload this page and try again.", "error");
       }
     });
   }
@@ -89,19 +89,19 @@
 
       if (typeof config.contactEmail === "string" && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(config.contactEmail)) {
         const link = document.getElementById("contact-email");
-        link.href = `mailto:${encodeURIComponent(config.contactEmail).replace("%40", "@")}?subject=Firewall%20review%20pilot%20inquiry`;
+        link.href = `mailto:${encodeURIComponent(config.contactEmail).replace("%40", "@")}?subject=Firewall%20risk%20review%20request`;
         link.textContent = config.contactEmail;
         contact.hidden = false;
       }
 
       if (config.formEnabled !== true || typeof config.turnstileSiteKey !== "string" || !config.turnstileSiteKey) {
-        showUnavailable(contact.hidden ? "Online inquiries are temporarily unavailable. Both samples are available now." : "");
+        showUnavailable(contact.hidden ? "Our form is temporarily unavailable. You can still view the sample report and tracker." : "");
         return;
       }
 
-      heading.textContent = "Ask about a pilot";
+      heading.textContent = "Tell us about your firewall";
       fallback.hidden = true;
-      availability.textContent = "Loading the verification check…";
+      availability.textContent = "We’re getting the form ready…";
       availability.hidden = false;
       button.disabled = true;
       form.hidden = false;
@@ -111,7 +111,7 @@
       availability.hidden = true;
       button.disabled = Boolean(config.turnstileSiteKey && !verificationToken);
     } catch {
-      showUnavailable("We could not load the inquiry form. Refresh to try again.");
+      showUnavailable("We couldn’t load the form. Refresh the page to try again.");
     }
   }
 
@@ -133,12 +133,12 @@
     };
 
     if (!payload.name) {
-      showStatus("Add your name before sending the inquiry.", "error");
+      showStatus("We need your name to respond to your request.", "error");
       status.focus();
       return;
     }
     if (config.turnstileSiteKey && !verificationToken) {
-      showStatus("Complete the verification check before sending your inquiry.", "error");
+      showStatus("Complete the verification check before sending your request.", "error");
       status.focus();
       return;
     }
@@ -147,7 +147,7 @@
     fields.disabled = true;
     button.disabled = true;
     form.setAttribute("aria-busy", "true");
-    showStatus("Sending your inquiry…");
+    showStatus("Sending your request…");
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -159,22 +159,22 @@
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true || typeof result.reference !== "string" || !result.reference) {
-        if (response.status === 429) throw new Error("Too many attempts were received. Wait a few minutes before trying again.");
-        if (response.status === 400 || response.status === 422) throw new Error("Check the form entries and complete a fresh verification check, then try again.");
-        throw new Error("We could not confirm receipt of your inquiry. Try again in a few minutes.");
+        if (response.status === 429) throw new Error("We’ve received several attempts. Wait a few minutes and try again.");
+        if (response.status === 400 || response.status === 422) throw new Error("Check your details and complete the verification again.");
+        throw new Error("We could not confirm that we received your request. Try again in a few minutes.");
       }
 
       form.hidden = true;
       form.reset();
-      heading.textContent = "Inquiry received";
-      showStatus(`We’ll follow up at the email address you provided. Your reference is ${result.reference.slice(0, 120)}.`, "success");
+      heading.textContent = "Thank you. We received your request.";
+      showStatus(`We’ll email you to discuss your review. Your reference number is ${result.reference.slice(0, 120)}.`, "success");
       status.focus();
     } catch (error) {
       fields.disabled = false;
       const message = error?.name === "TimeoutError" || error?.name === "AbortError"
-        ? "The confirmation took too long. We could not confirm receipt. Try again in a few minutes."
+        ? "We could not confirm that we received your request in time. Try again in a few minutes."
         : error instanceof TypeError
-          ? "The connection was interrupted. Check your connection and try again."
+          ? "We lost the connection. Check your internet connection and try again."
           : error.message;
       showStatus(message, "error");
       resetVerification();

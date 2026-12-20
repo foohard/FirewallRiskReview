@@ -34,7 +34,7 @@ function separator(text) {
     if (c === '\t' || c === ',') return c;
     if (c === '\n') break;
   }
-  throw new Error('Use a comma-separated CSV or tab-separated table with a header row.');
+  throw new Error('The first row needs column names separated by commas or tabs.');
 }
 
 function* records(text) {
@@ -53,7 +53,7 @@ function* records(text) {
       }
     } else if (c === delimiter || c === '\n' || c === undefined) {
       cells.push(value.trim());
-      if (cells.length > 256) throw new Error(`Too many columns on line ${start}. Keep up to 256 columns.`);
+      if (cells.length > 256) throw new Error(`Too many columns on line ${start}. The analyzer accepts up to 256 columns.`);
       value = '';
       closed = false;
       if (c === delimiter) continue;
@@ -77,14 +77,14 @@ function mapHeaders(headers) {
   for (const [index, label] of headers.entries()) {
     const key = fields.get(normalize(label));
     if (!key) continue;
-    if (indexes.has(key)) throw new Error(`Multiple columns map to ${key}. Keep one or rename the extra column.`);
+    if (indexes.has(key)) throw new Error(`More than one column matches ${key}. Rename or remove the extra column.`);
     indexes.set(key, index);
   }
   if (indexes.has('disabled') && indexes.has('enabled')) {
-    throw new Error('Keep either an Enabled or a Disabled column so rule status is unambiguous.');
+    throw new Error('Your file includes both Enabled and Disabled columns. Choose one to show the status of each rule.');
   }
   const missing = required.filter(key => !indexes.has(key));
-  if (missing.length) throw new Error(`Missing required columns — ${missing.join(', ')}. Use the template for field names.`);
+  if (missing.length) throw new Error(`Your header is missing ${missing.join(', ')}. The CSV template shows the column names the analyzer expects.`);
   return indexes;
 }
 
@@ -126,39 +126,39 @@ function review(row, coverage, gaps, today) {
   const broad = ['source', 'destination', 'service'].filter(key => unrestricted(row[key], key === 'service'));
   if (broad.length) {
     const several = broad.length > 1;
-    add('scope', several ? 'High' : 'Medium', several ? 'Multiple broad fields' : 'Broad rule scope',
-      `The ${broad.length===3?'source, destination and service':broad.join(' and ')} ${several?'fields have unrestricted values':'field has an unrestricted value'}.`,
-      'Confirm the intended endpoints and services with the owner. Check any other limits before proposing a narrower scope.');
+    add('scope', several ? 'High' : 'Medium', several ? 'Multiple unrestricted fields' : 'One unrestricted field',
+      `In this rule, the ${broad.length===3?'source, destination and service':broad.join(' and ')} ${several?'are':'is'} unrestricted. Other controls may still limit the traffic.`,
+      'Ask the application owner which systems need to communicate and which services they use. Compare that list with what this rule allows.');
   }
   if (coverage.expiry && !absent(row.expiry) && !/^(?:never|permanent|no expiry)$/i.test(row.expiry)) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(row.expiry) && Date.parse(row.expiry);
     if (date === false || !Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== row.expiry) gaps.expiry++;
     else if (row.expiry < today) {
-      add('expiry', 'Medium', 'Expiry date has passed',
-        'The recorded end date is before today in UTC.',
-        'Check for an approved extension and confirm whether the firewall enforces the recorded date.');
+      add('expiry', 'Medium', 'Past the expiration date',
+        'The expiration date in your export has passed. The rule may still be active.',
+        'We recommend checking for an approved extension and confirming whether your firewall enforces the date.');
     }
   }
   if (coverage.logging) {
     const log = flag(row.logging);
     if (log === false || /^(?:none|never|no logging)$/i.test(row.logging)) {
-      add('logging', 'Medium', 'Logging marked off',
-        'The export explicitly marks rule logging as off.',
-        'Check other monitoring sources and the logging requirement for this traffic.');
+      add('logging', 'Medium', 'Logging is off',
+        'Your export shows that logging is off for this rule.',
+        'Does your team need a record of this traffic? If so, check whether another system already logs it.');
     } else if (log === null && !/^(?:all|utm|security|start|end|both|session (?:start|end))$/i.test(row.logging)) gaps.logging++;
   }
   if (coverage.owner && absent(row.owner)) {
-    add('owner', 'Low', 'Owner missing', 'The owner field has no named contact.',
-      'Find the team accountable for approving and reviewing this rule.');
+    add('owner', 'Low', 'No owner listed', 'The Owner field doesn’t identify a person or team.',
+      'The original change request may tell you who approved the rule and who can confirm whether it’s still needed.');
   }
   if (coverage.justification && absent(row.justification)) {
-    add('justification', 'Low', 'Purpose missing', 'The export has no recorded purpose for this rule.',
-      'Check the change record and document the business reason for access.');
+    add('justification', 'Low', 'No business reason listed', 'Your export doesn’t explain why this access is needed.',
+      'Check the original request with the application owner and record the reason for the access.');
   }
   if (coverage.hits) {
     if (/^0+$/.test(row.hits)) {
-      add('hits', 'Low', 'Zero recorded hits', 'The supplied hit counter reads zero.',
-        'Verify the observation window, resets and seasonal use. A zero counter alone cannot establish that a rule is unused.');
+      add('hits', 'Low', 'Zero recorded hits', 'Your export shows zero hits. The counter may have reset since the rule was last used.',
+        'We recommend checking how long the counter has been running. A rule used only during failover or month-end processing may still be needed.');
     } else if (!/^\d+$/.test(row.hits)) gaps.hits++;
   }
   // Findings are added in priority order, with scope first.
@@ -166,9 +166,9 @@ function review(row, coverage, gaps, today) {
 }
 
 export function analyze(text) {
-  if (typeof text !== 'string' || !text.trim()) throw new Error('Paste a policy or choose a CSV file first.');
+  if (typeof text !== 'string' || !text.trim()) throw new Error('Choose a CSV or TSV file, or paste your rules into the text box.');
   if (text.length > MAX_BYTES || new TextEncoder().encode(text).byteLength > MAX_BYTES) {
-    throw new Error('The input exceeds 2 MiB. Split it into smaller exports.');
+    throw new Error('Your data exceeds 2 MiB. You can analyze it in smaller batches.');
   }
   if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffd]/.test(text)) {
     throw new Error('Use a plain UTF-8 CSV or tab-separated file. Remove binary data and unsupported characters.');
@@ -179,9 +179,9 @@ export function analyze(text) {
   const indexes = mapHeaders(headers);
   const entries = [];
   for (const {cells, line} of input) {
-    if (entries.length >= MAX_RULES) throw new Error('The input exceeds 5,000 rules. Split it into smaller exports.');
+    if (entries.length >= MAX_RULES) throw new Error('Your data exceeds 5,000 rules. You can analyze it in smaller batches.');
     if (cells.length !== headers.length) {
-      throw new Error(`Line ${line} has ${cells.length} fields. Expected ${headers.length}. Check separators and quote any values containing them.`);
+      throw new Error(`Line ${line} has ${cells.length} fields, but the header has ${headers.length}. Check for extra or missing separators. Put values containing a separator in quotation marks.`);
     }
     const entry = {line};
     for (const [key, index] of indexes) entry[key] = cells[index];
@@ -189,7 +189,7 @@ export function analyze(text) {
     entry.state = classify(entry, indexes);
     entries.push(entry);
   }
-  if (!entries.length) throw new Error('The header is present. Add at least one policy rule.');
+  if (!entries.length) throw new Error('Your file has a header but no rules. Include at least one row below the header.');
   const coverage = {};
   for (const key of optional) {
     const field = key === 'enabled' && indexes.has('disabled') ? 'disabled' : key;
@@ -205,10 +205,10 @@ export function analyze(text) {
   });
   const warnings = [];
   if (!indexes.has('enabled') && !indexes.has('disabled')) {
-    warnings.push('No status column was provided. Allow rules were treated as enabled.');
+    warnings.push('No status column was included in your export, so all allow rules were treated as enabled.');
   }
   const unknown = rows.filter(row => row.state === 'unknown').length;
-  if (unknown) warnings.push(`${unknown} ${unknown === 1 ? 'row was' : 'rows were'} skipped due to unclear action, status or scope.`);
+  if (unknown) warnings.push(`${unknown} ${unknown === 1 ? 'row was' : 'rows were'} skipped because the action, status, source, destination or service was missing or unclear.`);
   const count = n => n + (n === 1 ? ' eligible rule' : ' eligible rules');
   if (gaps.logging) warnings.push(`Logging was blank or unrecognized on ${count(gaps.logging)}. Use Yes or No.`);
   if (gaps.hits) warnings.push(`Hit counts were blank or invalid on ${count(gaps.hits)}. Use nonnegative whole numbers.`);
