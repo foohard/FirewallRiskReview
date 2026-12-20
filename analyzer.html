@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/analyzer.css?v=6a766b329f">
-  <script type="module" src="/analyzer.js?v=3dbbfa6337"></script>
+  <script type="module" src="/analyzer.js?v=404693a776"></script>
 </head>
-<body>
+<body id="demo">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
     <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
@@ -34,7 +34,7 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark">FR</span>Firewall Risk Review</a>
-      <nav aria-label="Main"><button class="plain how" data-guide>How it works</button><a class="outline" href="/pilot">Expert review <svg aria-hidden="true" class="tilt"><use href="#ic-arrow"/></svg></a></nav>
+      <nav aria-label="Main"><button class="plain how" data-guide>How it works</button><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Expert review<span class="sr"> (opens in a new tab)</span> <svg aria-hidden="true" class="tilt"><use href="#ic-arrow"/></svg></a></nav>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -120,7 +120,7 @@
         <div id="rows"></div>
         <div class="row page"><p id="count" role="status"></p><div class="actions"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
       </div>
-      <div class="row expert"><div><h3>Need a client-ready review?</h3><p>Explore an engineer-led review of up to 500 rules. Your analysis stays here.</p></div><a class="outline" href="/pilot">Explore the $1,500 pilot <svg aria-hidden="true"><use href="#ic-arrow"/></svg></a></div>
+      <div class="row expert"><div><h3>Need a client-ready review?</h3><p>A security engineer reviews up to 500 rules. Your results stay in this tab and are never attached to the inquiry.</p></div><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Explore the $1,500 pilot<span class="sr"> (opens in a new tab)</span> <svg class="tilt" aria-hidden="true"><use href="#ic-arrow"/></svg></a></div>
       <p class="scope">These checks highlight items for review. They cannot establish reachability, business need or compliance. Verify dependencies before changing a rule. <button class="link" data-guide>Methodology</button></p>
     </section>
   </main>

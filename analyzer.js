@@ -223,7 +223,12 @@ $('drop').ondrop = e=>{ e.preventDefault(); $('drop').classList.remove('over'); 
 $('paste').oninput = ()=>{ $('run').disabled = !$('paste').value.trim(); error(); };
 $('run').onclick = ()=>runAnalysis($('paste').value);
 $('clear').onclick = ()=>{ $('paste').value=''; $('run').disabled=true; error(); $('paste').focus(); };
-$('reset').onclick = ()=>{wipe();window.scrollTo(0,0);$('file-mode').focus({preventScroll:true});};
+$('reset').onclick = ()=>{
+  wipe();
+  if (window.location.hash === '#demo') window.history.replaceState(null, '', window.location.pathname);
+  window.scrollTo(0,0);
+  $('file-mode').focus({preventScroll:true});
+};
 $('search').oninput = $('filter').onchange = ()=>{ page=0; showRows(); };
 for (const [id,delta] of [['prev',-1],['next',1]]) $(id).onclick = ()=>{ page+=delta; showRows(); $('list-title').scrollIntoView({block:'start'}); };
 for (const b of document.querySelectorAll('[data-guide]')) b.onclick = ()=>$('guide').showModal();
@@ -233,7 +238,12 @@ $('export').onclick = ()=>{ $('names').checked=false; $('exports').showModal(); 
 $('download').onclick = ()=>download(htmlReport(current,$('names').checked),'text/html',(current.sample?'sample-':'')+'firewall-review-'+current.date+'.html');
 $('csv').onclick = ()=>download(csvTracker(current,$('names').checked),'text/csv',(current.sample?'sample-':'')+'firewall-tracker-'+current.date+'.csv');
 window.addEventListener('pagehide',wipe);
-window.addEventListener('pageshow',e=>{ if(e.persisted) wipe(); });
-wipe();
+// A shareable link can load only the built-in example, never a visitor's data.
+function start() {
+  if (window.location.hash === '#demo') runAnalysis(example, true);
+  else wipe();
+}
+window.addEventListener('pageshow',e=>{ if(e.persisted) start(); });
+start();
 $('loader').hidden = true;
 $('ready').hidden = false;

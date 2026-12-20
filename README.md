@@ -8,6 +8,8 @@ Cloudflare Pages serves the repository root. The production branch is `main`. No
 
 ## Free analyzer
 
+Share [the interactive demo](https://firewallriskreview.com/analyzer#demo) to open the 12 fictional rules directly. The link never includes visitor data. **New analysis** clears the example and removes the fragment. The pilot opens separately so visitors can refer to the results. Leaving or refreshing the analyzer clears imported data.
+
 Open `/analyzer` and choose **Run sample** for a synthetic policy. Use Node.js 24 and `node --test .github/tests/*.test.mjs` to run the analyzer tests from the repository root. No build or server bindings are needed. Serve the root with a local web server for development and open `/analyzer.html`. ES modules require an HTTP origin. Keep the analyzer separate from the inquiry API and monitoring scripts. The page has a dedicated content security policy and a no-transform cache directive. It reads local files with a strict UTF-8 decoder. It does not transmit inputs or save results to browser storage.
 
 The scope is flattened CSV or TSV with one rule per row and Source, Destination, Service and Action columns. See the in-page format guide and CSV template. The cap is 5,000 rules, 256 columns and 2 MiB. Only enabled allow rules receive findings. Unknown rows are listed separately. A missing status column means enabled. Scope checks use explicit wildcard tokens or full ranges, with no ruleset simulation or vendor object expansion. Optional fields drive evidence checks. The interactive listing shows imported values, while static HTML and tracker downloads omit network fields and default to line numbers. Treat even redacted downloads as confidential.

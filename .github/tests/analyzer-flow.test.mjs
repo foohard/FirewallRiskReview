@@ -11,7 +11,7 @@ const app = source('analyzer.js').replace(/^import .*;$/gm,'');
 const html = source('analyzer.html');
 const header='Name,Source,Destination,Service,Action\n';
 
-function session(){
+function session(hash=''){
   const nodes={}, blobs=new Map(), events={}, downloads=[];
   class Node {
     constructor(tag){
@@ -47,7 +47,12 @@ function session(){
     querySelectorAll(q){return q==='dialog[open]'?Object.values(nodes).filter(n=>n.tag==='dialog'&&n.open):[];},
     body:new Node('body')
   };
-  const window={addEventListener(evt,handler){events[evt]=handler;},scrollTo(){}};
+  const location = {hash, pathname:'/analyzer'};
+  const window={
+    location,
+    history:{replaceState(state,title,path){assert.equal(path,location.pathname);location.hash='';}},
+    addEventListener(evt,handler){events[evt]=handler;},scrollTo(){}
+  };
   const URL={createObjectURL(blob){const id='blob:local'+blobs.size;blobs.set(id,blob);return id;},revokeObjectURL(id){blobs.delete(id);}};
   vm.runInNewContext(app,{document,window,analyze,htmlReport,csvTracker,Blob,TextDecoder,URL,setTimeout(){},fetch:()=>assert.fail('network call')});
   const click=id=>nodes[id].click();
@@ -55,8 +60,43 @@ function session(){
   const upload=(...files)=>nodes.picker.onchange({target:{files}});
   const paste=data=>{click('paste-mode');input('paste',data);click('run');};
   const download=async id=>{click(id);return downloads.at(-1)[1].text();};
-  return {n:nodes,click,input,upload,paste,events,blobs,download};
+  return {n:nodes,click,input,upload,paste,events,blobs,download,location};
 }
+test('The exact demo link loads only fictional rules, then resets to a blank import',()=>{
+  const {n,click,events,paste,location}=session('#demo');
+  assert.match(n.dataset.textContent,/Fictional data/);
+  assert.equal(n.live.textContent,'12 total rules, 7 flagged.');
+  events.pagehide();
+  assert.equal(n.rows.children.length,0);
+  events.pageshow({persisted:true});
+  assert.equal(n.rows.children.length,12);
+  click('reset');
+  assert.equal(location.hash,'');
+  assert.equal(n.report.hidden,true);
+  paste(header+'Private,Office,Portal,HTTPS,Allow');
+  assert.equal(location.hash,'');
+  assert.match(n.rows.textContent,/Private/);
+  events.pagehide();
+  events.pageshow({persisted:true});
+  assert.equal(n.rows.children.length,0);
+  assert.equal(n.report.hidden,true);
+  for (const other of ['','#demo=Private','#demo?file=test','#main']) {
+    assert.equal(session(other).n.report.hidden,true);
+  }
+});
+test('Both pilot links preserve the analyzer tab with no data in the destination',()=>{
+  const links = html.match(/<a\b[^>]*href="\/pilot[^"]*"[^>]*>.*?<\/a>/g);
+  assert.equal(links.length,2);
+  for(const link of links) {
+    assert.match(link,/href="\/pilot"/);
+    assert.match(link,/target="_blank"/);
+    assert.match(link,/rel="noopener noreferrer"/);
+    assert.match(link,/opens in a new tab/);
+  }
+  const pilotIntro=source('pilot.html').split('id="sample-fallback"')[0];
+  assert.match(pilotIntro,/five business days/);
+  assert.match(pilotIntro,/Firewall_Risk_Review_Tracker\.csv/);
+});
 test('Offline application has local resources, strict CSP, no telemetry or persistence APIs',()=>{
   assert.match(html,/connect-src 'none'/);
   assert.match(html,/form-action 'none'/);
