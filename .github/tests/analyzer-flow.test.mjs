@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { analyze } from '../../analyzer-core.js';
-import { htmlReport,csvTracker } from '../../analyzer-export.js';
+import { htmlReport,csvTracker,excelTracker,trackerStatuses } from '../../analyzer-export.js';
 
 const source = name => readFileSync(new URL('../../'+name,import.meta.url),'utf8');
 const app = source('analyzer.js').replace(/^import .*;$/gm,'');
@@ -54,7 +54,7 @@ function session(hash=''){
     addEventListener(evt,handler){events[evt]=handler;},scrollTo(){}
   };
   const URL={createObjectURL(blob){const id='blob:local'+blobs.size;blobs.set(id,blob);return id;},revokeObjectURL(id){blobs.delete(id);}};
-  vm.runInNewContext(app,{document,window,analyze,htmlReport,csvTracker,Blob,TextDecoder,URL,setTimeout(){},fetch:()=>assert.fail('network call')});
+  vm.runInNewContext(app,{document,window,analyze,htmlReport,csvTracker,excelTracker,trackerStatuses,Blob,TextDecoder,URL,setTimeout(){},fetch:()=>assert.fail('network call')});
   const click=id=>nodes[id].click();
   const input=(id,value)=>{nodes[id].value=value;nodes[id].oninput();};
   const upload=(...files)=>nodes.picker.onchange({target:{files}});
@@ -101,7 +101,7 @@ test('Offline application has local resources, strict CSP, no telemetry or persi
   assert.match(html,/connect-src 'none'/);
   assert.match(html,/form-action 'none'/);
   assert.doesNotMatch(html,/<(?:script|iframe|img)[^>]+src="(?:https?:)?\/\//i);
-  for(const name of ['analyzer.js','analyzer-core.js','analyzer-export.js']) {
+  for(const name of ['analyzer.js','analyzer-core.js','analyzer-export.js','tracker-xlsx.js']) {
     assert.doesNotMatch(source(name),/\b(?:fetch|WebSocket|XMLHttpRequest|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|innerHTML)\b/);
   }
 });
@@ -197,7 +197,36 @@ test('analyzer loads only local code, blocks connections and uses unique element
   }
   assert.match(source('_headers'),/\/analyzer\n +Cache-Control: public, no-transform/);
   assert.ok(!/<form\b|src="https?:/i.test(html));
-  for(const file of ['analyzer.js','analyzer-core.js','analyzer-export.js']){
+  for(const file of ['analyzer.js','analyzer-core.js','analyzer-export.js','tracker-xlsx.js']){
     assert.doesNotMatch(source(file),/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource|localStorage|sessionStorage|indexedDB|innerHTML)\b/);
   }
+});
+
+test('Reviewer decisions survive filtering and exports without suppressing the original finding, then reset',async()=>{
+  const {n,click,input,download}=session('#demo');
+  function chooser() {
+    const panel=n.rows.children[0].children[1].children.at(-1);
+    return panel.children.find(el=>el.tag==='select');
+  }
+  const pick=chooser();
+  assert.equal(pick.value,'Open');
+  assert.ok(pick.children.some(el=>el.value==='Reviewed and risk accepted'));
+  assert.ok(pick.children.some(el=>el.value==='Reviewed as intended'));
+  pick.value='Reviewed and risk accepted'; pick.onchange();
+  assert.match(n.rows.textContent,/authorized risk owner/);
+  input('search','migration');
+  assert.equal(chooser().value,'Open');
+  const body=await download('download');
+  assert.match(body,/High[\s\S]+Review status · Reviewed and risk accepted[\s\S]+RDP from any source/);
+  assert.doesNotMatch(body,/Admin server|TCP\/3389/);
+  assert.match(await download('csv'),/,"Reviewed and risk accepted","","",/);
+  const workbook=await download('xlsx');
+  assert.ok(workbook.startsWith('PK'));
+  assert.match(workbook,/r="B2"[^>]*>.*?Reviewed and risk accepted<\/t>/);
+  assert.doesNotMatch(workbook,/Admin server|TCP\/3389/);
+  input('search','');
+  assert.equal(chooser().value,'Reviewed and risk accepted');
+  assert.equal(n.live.textContent,'12 total rules, 7 flagged.');
+  click('reset');click('sample');
+  assert.equal(chooser().value,'Open');
 });

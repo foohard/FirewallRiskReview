@@ -1,4 +1,6 @@
-// Both exports are generated in memory. Only the optional name may come from a policy cell.
+// All exports are generated in memory. Only the optional name may come from a policy cell.
+import { trackerXlsx, trackerStatuses } from './tracker-xlsx.js?v=fcb0a4d17d';
+export { trackerStatuses };
 const priorities = ['High', 'Medium', 'Low', 'Unassessed'];
 const unclear = {
   title: 'Missing or unclear rule details',
@@ -13,6 +15,7 @@ function reviewItems(rows) {
       return {
         line: row.line,
         name: row.name,
+        status: trackerStatuses.includes(row.reviewStatus) ? row.reviewStatus : 'Open',
         priority: unknown ? 'Unassessed' : row.priority,
         findings: unknown ? [unclear] : row.findings
       };
@@ -32,17 +35,30 @@ function csvCell(value) {
   return '"' + guard + text.replaceAll('"', '""') + '"';
 }
 
-export function csvTracker(result, includeNames = false) {
-  const lines = [];
-  const add = cells => lines.push(cells.map(csvCell).join(','));
-  add(['Review date (UTC)', 'Dataset', 'Input line', ...(includeNames ? ['Rule name'] : []),
-    'Review priority', 'Findings', 'Evidence', 'Next steps', 'Reviewer', 'Target date', 'Status', 'Decision and evidence']);
+function trackerTable(result, includeNames) {
+  const table = [['Review date (UTC)', 'Dataset', 'Input line', ...(includeNames ? ['Rule name'] : []),
+    'Review priority', 'Findings', 'Evidence', 'Next steps', 'Reviewer', 'Target date', 'Status', 'Decision and evidence',
+    'Risk owner', 'Business justification', 'Compensating controls', 'Approval reference', 'Approval date', 'Next review date']];
   for (const item of reviewItems(result.rows)) {
     const list = field => item.findings.map(f => f[field]).join(' | ');
-    add([result.date, result.sample ? 'Sample' : 'Policy', item.line, ...(includeNames ? [item.name] : []),
-      item.priority, list('title'), list('reason'), list('next'), '', '', 'Open', '']);
+    table.push([result.date, result.sample ? 'Sample' : 'Policy', String(item.line), ...(includeNames ? [plain(item.name)] : []),
+      item.priority, list('title'), list('reason'), list('next'), '', '', item.status, '', '', '', '', '', '', '']);
   }
-  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  return table;
+}
+
+export function csvTracker(result, includeNames = false) {
+  const table = trackerTable(result, includeNames);
+  const choices = trackerStatuses.join(' | ');
+  return '\uFEFF' + table.map((cells,i) => [...cells,i ? choices : 'Available statuses'].map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+export function excelTracker(result, includeNames = false) {
+  const table = trackerTable(result, includeNames);
+  const headings = table[0];
+  const first = ['Input line', ...(includeNames ? ['Rule name'] : []), 'Status', 'Review priority', 'Findings'];
+  const order = [...first, ...headings.filter(key => !first.includes(key))].map(key => headings.indexOf(key));
+  return trackerXlsx(table.map(row => order.map(i => row[i])));
 }
 
 const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
@@ -94,6 +110,8 @@ function itemMarkup(item, includeNames) {
   return `<article>
     <div class="label"><h3>Line ${escape(item.line)}${name}</h3>
     <strong class="p${priorities.indexOf(item.priority)}">${escape(item.priority)}</strong></div>
+    <p class="note">Review status · ${escape(item.status)}</p>
+    ${item.status === 'Reviewed and risk accepted' ? '<p class="note">Your team recorded this decision. Keep the risk owner’s approval, justification, controls and next review date with the tracker.</p>' : ''}
     ${findings}
   </article>`;
 }

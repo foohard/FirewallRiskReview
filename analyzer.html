@@ -10,8 +10,8 @@
   <link rel="canonical" href="https://firewallriskreview.com/analyzer">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/analyzer.css?v=6a766b329f">
-  <script type="module" src="/analyzer.js?v=adffb1f0a0"></script>
+  <link rel="stylesheet" href="/analyzer.css?v=248a44e4e6">
+  <script type="module" src="/analyzer.js?v=058e7ce759"></script>
 </head>
 <body id="demo">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -91,7 +91,7 @@
           <section class="panel checks" aria-labelledby="checks-title">
             <h2 id="checks-title">What the analyzer checks</h2>
             <ul class="check-list">
-              <li><span><svg aria-hidden="true"><use href="#ic-globe"/></svg></span><div><h3>Broad access</h3><p>Does a rule allow any source, destination or service?</p></div></li>
+              <li><span><svg aria-hidden="true"><use href="#ic-globe"/></svg></span><div><h3>Broad access</h3><p>Does a rule allow any source, destination or service? We give RDP from any source high priority.</p></div></li>
               <li><span><svg aria-hidden="true"><use href="#ic-activity"/></svg></span><div><h3>Logging and usage</h3><p>Is logging off? Does the rule show zero hits?</p></div></li>
               <li><span><svg aria-hidden="true"><use href="#ic-calendar"/></svg></span><div><h3>Expired exceptions</h3><p>Is the rule still enabled after its expiration date?</p></div></li>
               <li><span><svg aria-hidden="true"><use href="#ic-user"/></svg></span><div><h3>Rule ownership</h3><p>Does your export show who owns the rule and why it exists?</p></div></li>
@@ -109,6 +109,7 @@
       </div>
       <div id="stats" class="stats"></div>
       <p id="breakdown"></p>
+      <p class="review-hint">Open a flagged rule to record your decision. Export the tracker before leaving to keep your changes.</p>
       <details class="notice" id="coverage"><summary id="coverage-title">What the analyzer checked</summary><div id="coverage-body"></div></details>
       <div class="panel list-panel">
         <div class="row tools">
@@ -135,19 +136,22 @@
     <p>Without a status column, the analyzer treats every allow rule as enabled. The other checks depend on which columns you include.</p>
     <h3>Why did a rule get flagged?</h3>
     <p>The analyzer checks enabled allow rules. It looks for unrestricted values in Source, Destination and Service, including Any, All, * and ranges that cover all addresses or ports.</p>
-    <p><strong>High priority</strong> means two or more of those fields are unrestricted.</p>
-    <p><strong>Medium priority</strong> means one field is unrestricted, logging is off or the expiration date has passed.</p>
+    <p><strong>High priority</strong> applies when two or more fields are unrestricted, or any source can use Remote Desktop (RDP) or its usual port, 3389. This check looks for explicit service names and port values. A port alone can’t confirm which application is running.</p>
+    <p><strong>Medium priority</strong> applies to other rules with one unrestricted field, logging turned off or an expiration date in the past.</p>
     <p><strong>Low priority</strong> means the rule has zero recorded hits or a missing owner or business reason.</p>
     <p>Each rule counts once at its highest priority. The analyzer can’t see inside named groups or account for exceptions, rule order, address translation (NAT) or the path traffic takes. A rule with zero hits may still be needed, for example during a failover.</p>
+    <h3>How do we record a decision?</h3>
+    <p>Use <strong>Reviewed as intended</strong> when the rule meets the approved design and needs no exception. Choose <strong>Reviewed and risk accepted</strong> only if the authorized risk owner has approved the remaining risk. Use <strong>Remediated</strong> after a change has been verified. Decisions do not change the original priority.</p>
     <button class="outline" id="template-guide"><svg aria-hidden="true"><use href="#ic-download"/></svg>Download CSV template</button>
   </dialog>
   <dialog id="exports" aria-labelledby="export-title">
     <div class="row"><h2 id="export-title">Export report</h2><button class="plain x" data-close aria-label="Close export"><svg aria-hidden="true"><use href="#ic-close"/></svg></button></div>
-    <p>Both downloads list flagged rules and rules the analyzer couldn’t assess, even if you filtered the results. They use line numbers from your file and leave out source, destination and service values.</p>
+    <p>All downloads include flagged and unassessed rules, even when you filter the results. They include your review decisions and line numbers. They omit raw addresses and service fields, though a finding may identify a service such as RDP.</p>
     <label class="opt"><input type="checkbox" id="names" autocomplete="off">Include rule names in the report and tracker</label>
     <button class="primary" id="download"><svg aria-hidden="true"><use href="#ic-file"/></svg>Download HTML report</button>
+    <button class="outline" id="xlsx"><svg aria-hidden="true"><use href="#ic-download"/></svg>Download Excel tracker</button>
     <button class="outline" id="csv"><svg aria-hidden="true"><use href="#ic-download"/></svg>Download CSV tracker</button>
-    <p>You can print the HTML report or save it as a PDF from your browser. Keep both downloads in a secure location.</p>
+    <p>The Excel tracker includes a Status dropdown and space for approvals. CSV keeps your choices as text. You can print the HTML report or save it as a PDF. Keep these files secure.</p>
   </dialog>
   <p class="sr" id="live" role="status"></p>
 </body>

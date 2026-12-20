@@ -128,3 +128,27 @@ test('input limits count UTF-8 bytes and actual records rather than newline coun
   assert.equal(run((normal+'\n').repeat(5000)).rows.length,5000);
   assert.throws(()=>run((normal+'\n').repeat(5001)),/5,000/);
 });
+
+test('An unrestricted source plus an explicit RDP service or default port warrants high priority',()=>{
+  for (const token of ['RDP','MS-RDP','Remote Desktop','3389','TCP/3389','3389/tcp','tcp 3389','TCP_3389','udp-3389','HTTPS;RDP']) {
+    const row = run('Any,Admin,'+token+',allow').rows[0];
+    assert.equal(row.priority, 'High');
+    assert.deepEqual(codes(row),['rdp']);
+    assert.match(row.findings[0].next,/multifactor authentication/);
+    assert.match(row.findings[0].next,/DMZ/);
+    assert.match(row.findings[0].next,/DDoS/);
+    assert.match(row.findings[0].reason,/can’t confirm internet reachability/);
+  }
+  const list=run('::/0,system,"http, rdp",permit\n0.0.0.0/0,any,tcp:3389,allow').rows;
+  assert.deepEqual(codes(list[0]),['rdp']);
+  assert.deepEqual(codes(list[1]),['rdp','scope']);
+});
+test('RDP specificity, HTTPS context and disabled or denied actions stay distinct',()=>{
+  const {rows}=csv(header+',Enabled',
+    'Any,server,rdp-group,allow,yes','Any,server,13389,allow,yes','Admin,system,3389,allow,yes',
+    'Any,server,rdp,deny,yes','Any,server,rdp,allow,no','Any,server,rdp,allow,unknown',
+    'Any,site,https,allow,yes','Any,server,All,allow,yes','Office,any,RDP,allow,yes');
+  assert.deepEqual(rows.map(row=>row.priority),['Medium','Medium','None','None','None','None','Medium','High','Medium']);
+  assert.ok(rows.every(row=>!codes(row).includes('rdp')));
+  assert.match(rows[6].findings[0].next,/public website.*DMZ.*DDoS/);
+});

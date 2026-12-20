@@ -118,17 +118,34 @@ function unrestricted(value, service) {
   });
 }
 
+// Match explicit service tokens only. A port alone cannot identify the application.
+function listedService(value, pattern) {
+  return value.split(/[,;\n]/).some(token => pattern.test(token.trim()));
+}
+const remoteDesktop = /^(?:(?:ms[-_ ]?)?rdp|ms-wbt-server|remote desktop(?: protocol)?|(?:(?:tcp|udp)(?:\s*[-_:\/]\s*|\s+))?3389|3389\s*\/\s*(?:tcp|udp))$/i;
+const webService = /^(?:https|(?:tcp(?:\s*[-_:\/]\s*|\s+))?443|443\s*\/\s*tcp)$/i;
+
 function review(row, coverage, gaps, today) {
   const findings = [];
   function add(code, priority, title, reason, next) {
     findings.push({code, priority, title, reason, next});
   }
   const broad = ['source', 'destination', 'service'].filter(key => unrestricted(row[key], key === 'service'));
-  if (broad.length) {
+  const anySource = broad.includes('source');
+  const rdp = anySource && listedService(row.service, remoteDesktop);
+  if (rdp) {
+    add('rdp', 'High', 'Possible RDP from any source',
+      'This rule allows any source to use Remote Desktop (RDP) or its usual port. The export alone can’t confirm internet reachability.',
+      'We recommend restricting RDP to approved administrative systems and blocking direct internet access. For remote access, use a managed gateway or VPN with multifactor authentication. Isolate the public-facing server or gateway in a segmented DMZ, allow only required connections to internal systems, and use upstream DDoS protection, timely patches and sign-in monitoring.');
+  }
+  if (broad.length && (!rdp || broad.length > 1)) {
     const several = broad.length > 1;
+    const publicWeb = anySource && !several && listedService(row.service, webService);
     add('scope', several ? 'High' : 'Medium', several ? 'Multiple unrestricted fields' : 'One unrestricted field',
       `In this rule, the ${broad.length===3?'source, destination and service':broad.join(' and ')} ${several?'are':'is'} unrestricted. Other controls may still limit the traffic.`,
-      'Ask the application owner which systems need to communicate and which services they use. Compare that list with what this rule allows.');
+      publicWeb
+        ? 'Confirm who needs access. If this is a public website, limit access to the intended web service. Isolate the public server or proxy in a DMZ, restrict internal connections and verify upstream DDoS protection, web application defenses, patching and monitoring.'
+        : 'Ask the application owner which systems need to communicate and which services they use. Compare that list with what this rule allows.');
   }
   if (coverage.expiry && !absent(row.expiry) && !/^(?:never|permanent|no expiry)$/i.test(row.expiry)) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(row.expiry) && Date.parse(row.expiry);

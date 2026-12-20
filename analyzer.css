@@ -241,3 +241,10 @@ dd{unicode-bidi:plaintext}
   .drop h3{font-size:.92rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.decision{border-top:1px solid var(--line);padding-top:18px;margin-top:17px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 13px}
+.decision label{font-weight:650}
+.decision select{max-width:100%;width:min(100%,310px);min-width:0;font-size:.87rem}
+.decision p{grid-column:1/-1;font-size:.84rem;max-width:76ch}
+.ruleid .decision-summary{color:var(--aqua);font-weight:600;overflow-wrap:anywhere}
+#report .review-hint{margin:10px 0 4px;font-size:.85rem;line-height:1.5;color:#b8d4ea}
+@media(max-width:550px){.decision{grid-template-columns:minmax(0,1fr)}.decision select{padding-inline:6px;font-size:.82rem}}

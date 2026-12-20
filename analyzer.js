@@ -1,17 +1,17 @@
-import { analyze } from './analyzer-core.js?v=0b5f577128';
-import { htmlReport, csvTracker } from './analyzer-export.js?v=c17c1342c8';
+import { analyze } from './analyzer-core.js?v=8e8447cd81';
+import { htmlReport, csvTracker, excelTracker, trackerStatuses } from './analyzer-export.js?v=621051e512';
 
 const $ = id => document.getElementById(id);
 const headers = 'Name,Source,Destination,Service,Action,Enabled,Logging,Owner,Justification,Hits,Expiry';
 const example = [
   headers,
+  'Remote Desktop,Any,Admin server,TCP/3389,Allow,Yes,Yes,Infrastructure,Server administration,36,',
   'Migration exception,Any,App tier,Any,Allow,Yes,Yes,Platform,Transition,104,2024-06-30',
   'Staff portal,Corporate,Portal,HTTPS,Allow,Yes,Yes,Workplace,Staff access,832,',
-  'Partner access,Any,Partner gateway,HTTPS,Allow,Yes,No,Integrations,Partner login,81,',
+  'Public website,Any,Web server,HTTPS,Allow,Yes,Yes,Web team,Public website,81,',
   'Archive sync,App tier,Archive,HTTPS,Allow,Yes,Yes,,Nightly copy,0,',
   'Legacy approval,Operations,Reporting,HTTPS,Allow,Yes,Yes,Analytics,Trial,7,2024-03-01',
   'Client reporting,Analysts,Dashboard,HTTPS,Allow,Yes,Yes,Analytics,Reporting,57,',
-  'Temporary access,Office,Any,Any,Allow,Yes,Yes,Operations,Maintenance,43,',
   'Inventory updates,Warehouse,Inventory,HTTPS,Allow,Yes,Yes,Logistics,,202,',
   'Time service,Branch,Time servers,NTP,Allow,Yes,Yes,Operations,Time sync,52,',
   'Backup copy,Storage,Archive,HTTPS,Allow,Yes,No,Storage,Backup,5,',
@@ -131,6 +131,42 @@ function summary() {
   $('coverage-body').append(element('p','Each rule counts once at its highest priority. Select a rule to see what the analyzer found and what we recommend checking. A rule with no flags may still allow more access than your team needs.'));
   $('live').textContent = rows.length + ' total rules, ' + flagged + ' flagged.';
 }
+function reviewControl(r, label) {
+  const panel = element('div', undefined, 'decision');
+  const title = element('label','Review status');
+  const select = element('select');
+  select.id = 'decision-' + r.line;
+  select.setAttribute('autocomplete','off');
+  title.setAttribute('for',select.id);
+  for (const choice of trackerStatuses) {
+    const option = element('option',choice);
+    option.value = choice;
+    select.append(option);
+  }
+  const note = element('p');
+  note.id = 'decision-note-' + r.line;
+  note.setAttribute('aria-live','polite');
+  select.setAttribute('aria-describedby',note.id);
+  const summary = element('small', undefined, 'decision-summary');
+  label.append(summary);
+  function refresh() {
+    summary.textContent = r.reviewStatus || 'Open';
+    summary.hidden = summary.textContent === 'Open';
+    note.textContent = r.reviewStatus === 'Reviewed and risk accepted'
+      ? 'Use this only after the authorized risk owner approves the remaining risk. Record the owner, reason, controls, approval reference and dates in the tracker. The original finding stays visible.'
+      : r.reviewStatus === 'Reviewed as intended'
+        ? 'Use this when the rule matches the approved design and needs no exception. Record the evidence in the tracker.'
+        : 'This status records your decision. Export your tracker before leaving or starting a new analysis.';
+  }
+  select.value = r.reviewStatus || 'Open';
+  select.onchange = () => {
+    r.reviewStatus = trackerStatuses.includes(select.value) ? select.value : 'Open';
+    refresh();
+  };
+  refresh();
+  panel.append(title,select,note);
+  return panel;
+}
 function renderRule(r) {
   const details = element('details',undefined,'rule');
   const sum = element('summary');
@@ -155,6 +191,7 @@ function renderRule(r) {
   }
   if (r.state === 'unknown') body.append(element('p','Check the action and status for this rule. Make sure the source, destination and service each have a value.'));
   if (!r.findings.length && r.state !== 'unknown') body.append(element('p',r.state==='active'?'The analyzer found no issues in the fields it checked. Your team can confirm who still needs the access and what the rule allows in practice.':'The analyzer only checks enabled allow rules.'));
+  if (r.findings.length) body.append(reviewControl(r,label));
   details.append(sum,body);
   return details;
 }
@@ -180,7 +217,7 @@ function showRows() {
 }
 function download(body, type, filename) {
   const a = document.createElement('a');
-  const url = URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));
+  const url = URL.createObjectURL(new Blob([body],{type:type.startsWith('text/') ? type+';charset=utf-8' : type}));
   downloads.add(url);
   a.href = url;
   a.download = filename;
@@ -237,6 +274,7 @@ $('template').onclick = $('template-guide').onclick = template;
 $('export').onclick = ()=>{ $('names').checked=false; $('exports').showModal(); };
 $('download').onclick = ()=>download(htmlReport(current,$('names').checked),'text/html',(current.sample?'sample-':'')+'firewall-review-'+current.date+'.html');
 $('csv').onclick = ()=>download(csvTracker(current,$('names').checked),'text/csv',(current.sample?'sample-':'')+'firewall-tracker-'+current.date+'.csv');
+$('xlsx').onclick = ()=>download(excelTracker(current,$('names').checked),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',(current.sample?'sample-':'')+'firewall-tracker-'+current.date+'.xlsx');
 window.addEventListener('pagehide',wipe);
 // A shareable link can load only the built-in example, never a visitor's data.
 function start() {

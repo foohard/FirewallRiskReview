@@ -40,7 +40,7 @@
           <p class="expert-line">A security engineer reviews every recommendation before we send you the report.</p>
           <div class="hero-actions">
             <a class="btn" href="/analyzer">Try our free analyzer <span aria-hidden="true">→</span></a>
-            <a class="btn secondary" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=7eea5dcee7">View a sample report <span aria-hidden="true">↗</span></a>
+            <a class="btn secondary" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">View a sample report <span aria-hidden="true">↗</span></a>
           </div>
           <p class="caption">Prefer to have us review your rules? <a href="/pilot">Request a review for $1,500</a>.</p>
         </div>
@@ -48,9 +48,9 @@
         <aside class="card preview" aria-labelledby="preview-title">
           <div class="preview-heading"><div><p class="overline">From our sample report</p><h2 id="preview-title">Is “Any” always a problem?</h2></div><span class="file-mark" aria-hidden="true">PDF</span></div>
           <p class="preview-intro">Two rules in this example allow traffic from any source. We’d treat them differently.</p>
-          <div class="finding"><span class="priority-dot urgent" aria-hidden="true"></span><div><span class="finding-label">R-001 · Remote Desktop</span><h3>Who can connect to this server?</h3><p>We’d check which networks can reach the server. If only your administrators need access, we’d recommend limiting connections to their approved systems.</p></div></div>
-          <div class="finding"><span class="priority-dot evidence" aria-hidden="true"></span><div><span class="finding-label">R-004 · Public website</span><h3>Should your website be open to everyone?</h3><p>In this case, yes. We’d check that the rule allows only HTTPS traffic to the intended web server.</p></div></div>
-          <div class="preview-footer"><span>Four fictional rules</span><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=7eea5dcee7">Read the full sample <span aria-hidden="true">↗</span></a></div>
+          <div class="finding"><span class="priority-dot urgent" aria-hidden="true"></span><div><span class="finding-label">R-001 · Remote Desktop</span><h3>Should we allow RDP from any source?</h3><p>No. We recommend restricting Remote Desktop to approved administrative systems and blocking direct RDP from the internet. Remote users should connect through a managed gateway or VPN with multifactor authentication.</p></div></div>
+          <div class="finding"><span class="priority-dot evidence" aria-hidden="true"></span><div><span class="finding-label">R-004 · Public website</span><h3>Should your website be open to everyone?</h3><p>Yes, if the site is public. We recommend allowing only the required web traffic, isolating the public server in a DMZ and limiting its access to your internal network. We’d also verify DDoS protection and web application controls.</p></div></div>
+          <div class="preview-footer"><span>Four fictional rules</span><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">Read the full sample <span aria-hidden="true">↗</span></a></div>
         </aside>
       </div>
     </section>
@@ -61,7 +61,7 @@
         <div class="grid-3">
           <article class="card feature"><span class="item-number" aria-hidden="true">01</span><h3>A summary for management</h3><p>We explain which issues deserve attention first and how the access could affect your organization.</p><span class="format-tag">Executive summary</span></article>
           <article class="card feature"><span class="item-number" aria-hidden="true">02</span><h3>Findings for your IT team</h3><p>For each rule we flag, we explain what it allows, why we flagged it and what your team should confirm before making a change.</p><span class="format-tag">Technical report</span></article>
-          <article class="card feature"><span class="item-number" aria-hidden="true">03</span><h3>A remediation tracker</h3><p>We list each finding in a spreadsheet so your team can assign an owner, record decisions and track the work to completion.</p><span class="format-tag">CSV for Excel or Google Sheets</span></article>
+          <article class="card feature"><span class="item-number" aria-hidden="true">03</span><h3>A remediation tracker</h3><p>Your team can assign each finding to an owner, document a fix or record who accepted the remaining risk and when to review it again.</p><span class="format-tag">Excel with a Status dropdown · CSV</span></article>
         </div>
       </div>
     </section>
@@ -70,9 +70,10 @@
       <div id="sample" class="container sample-layout">
         <div><p class="overline">Sample review</p><h2 id="sample-title">Would you remove a vendor’s access after seeing zero hits?</h2><p class="section-copy">We’d first ask when the counter was last reset and how often the vendor connects. If the vendor only connects at quarter end, a week of activity tells us very little. Our sample report shows how we’d handle that decision.</p></div>
         <div class="sample-downloads">
-          <a class="download-card" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=7eea5dcee7"><span class="download-type">PDF</span><span><strong>Read our sample report</strong><span>Our findings and recommendations for four fictional rules</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=b100d9ee96" download><span class="download-type">CSV</span><span><strong>Download the sample remediation tracker</strong><span>The same four rules, with room for decisions and follow-up</span></span><span class="arrow" aria-hidden="true">↓</span></a>
-          <p class="caption">You can open both samples without giving us your email address.</p>
+          <a class="download-card" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26"><span class="download-type">PDF</span><span><strong>Read our sample report</strong><span>Our findings and recommendations for four fictional rules</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download><span class="download-type">XLSX</span><span><strong>Download the Excel remediation tracker</strong><span>Choose a status for each rule and record approvals and follow-up dates.</span></span><span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="caption">You can also <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>download the tracker as a CSV</a> without dropdowns.</p>
+          <p class="caption">You don’t need to provide your email address to see these examples.</p>
         </div>
       </div>
     </section>
@@ -112,6 +113,8 @@
           <details><summary>What’s the difference between the free analyzer and a paid review?</summary><p>The <a class="tool-link" href="/analyzer">free analyzer</a> checks the fields in your file for common issues. You can <a class="tool-link" href="/analyzer#demo">try it with 12 fictional rules</a>. With a paid review, a security engineer considers how your organization uses the access, reviews the information you provide and explains which changes we recommend.</p></details>
           <details><summary>What do you need from us to get started?</summary><p>For the first conversation, the firewall platform, approximate rule count and reason for the review are enough. We’ll agree on how to transfer the export and any supporting information before you share it. Keep configurations, IP addresses and passwords out of your initial message.</p></details>
           <details><summary>Can you tell whether a server is reachable from the internet?</summary><p>A rule alone can’t tell us that. We may need to understand routing, address translation and other controls along the way. We’ll explain what the export shows and what your team still needs to verify.</p></details>
+          <details><summary>What if a service needs to be accessible from anywhere?</summary><p>We recommend moving the internet-facing server or gateway into a separate network called a DMZ. We’d allow only the connections it needs to internal systems, confirm upstream protection against distributed denial-of-service (DDoS) attacks, check patching and monitor for suspicious activity. For a public website, we’d also review the web application firewall. A DMZ alone doesn’t make direct internet RDP a good idea.</p></details>
+          <details><summary>What if we decide to keep the rule?</summary><p>If the rule meets your approved design and no exception is needed, choose <strong>Reviewed as intended</strong>. If a risk remains and your authorized risk owner approves the exception, choose <strong>Reviewed and risk accepted</strong>. Record who approved it, why the access is needed, which controls are in place, the approval reference and date, and when you’ll review it again. We keep the original finding visible in both cases.</p></details>
           <details><summary>Can we use the report for an audit?</summary><p>You can use it to document the review, the decisions you made and the work you completed. The report does not certify compliance or establish how every rule interacts with the rest of your policy.</p></details>
           <details><summary>How do you use AI?</summary><p>We may use AI to organize findings and help draft explanations. A security engineer reviews every recommendation before we send it to you. We agree with you on how we’ll handle your data before the review. The free analyzer runs its checks in your browser without sending your rules to an AI service.</p></details>
           <details><summary>Will you change our firewall rules?</summary><p>No. We provide recommendations. Your team confirms the business need, approves changes and takes care of testing, implementation and rollback planning.</p></details>

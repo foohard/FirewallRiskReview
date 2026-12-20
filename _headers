@@ -11,6 +11,9 @@
 /downloads/Firewall_Risk_Review_Tracker.csv
   Content-Disposition: attachment; filename="Firewall_Risk_Review_Tracker.csv"
 
+/downloads/Firewall_Risk_Review_Tracker.xlsx
+  Content-Disposition: attachment; filename="Firewall_Risk_Review_Tracker.xlsx"
+
 /analyzer
   Cache-Control: public, no-transform
   ! Content-Security-Policy
