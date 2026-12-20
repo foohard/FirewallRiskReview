@@ -91,6 +91,23 @@ test('The form sends only the contact fields, explicit choices, notes and verifi
   }});
 });
 
+test('Discovery is optional, starts blank and only sends a choice on submission', async () => {
+  const select = html.match(/<select id="discovery" name="discovery">([\s\S]*?)<\/select>/);
+  assert.ok(select);
+  assert.match(html, /<label for="discovery">How did you find us\? .*?\(optional\)/);
+  assert.doesNotMatch(select[1], /\bselected\b/);
+  const values = Array.from(select[1].matchAll(/<option value="([^"]*)"/g), ([,v]) => v);
+  assert.deepEqual(values, ['', 'google', 'bing', 'other-search', 'referral', 'other']);
+  assert.doesNotMatch(script, /document\.referrer|location\.search|URLSearchParams|sessionStorage|localStorage/);
+  for (const choice of values) {
+    const page = await session('#msp');
+    page.values.discovery = choice;
+    assert.deepEqual(page.requests.map(r => r.path), ['/api/config']);
+    await page.send();
+    assert.equal(page.requests[1].body.discovery, choice || undefined);
+  }
+});
+
 test('Scope inputs are optional and use the supported ranges and frequencies', async () => {
   const options = name => {
     const select = html.split('name="' + name + '">')[1].split('</select>')[0];

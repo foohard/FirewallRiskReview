@@ -34,6 +34,10 @@ input:disabled {opacity:.67}
 .insights p#scope {font-size:.82rem;color:var(--soft)}
 .fresh {margin-top:18px}
 .expert .link {margin-top:13px;text-align:left}
+.expert p .link {margin-top:3px}
+.ticket-help {margin-top:28px;padding-top:25px;border-top:1px solid var(--line)}
+.ticket-help h2 {font-size:1.25rem;line-height:1.4}
+.ticket-help p {font-size:.94rem;color:#becfe3;margin:9px 0 13px;max-width:86ch}
 .verdict {margin-top:17px;font-size:.81rem;color:var(--soft);flex-wrap:wrap}
 #result-title {scroll-margin-top:150px;outline:none}
 #from {scroll-margin-top:200px}
@@ -75,7 +79,7 @@ input:disabled {opacity:.67}
   body *,body {color:#10273d!important;background:none!important;box-shadow:none!important}
   .top {padding-bottom:9pt;border-color:#bfd0df;margin-bottom:12pt}
   .brand {font-size:13pt}
-  .brand .mark,nav,.checker-lead,.examples,#rule-form,.expert,.other-tools,footer,.export-actions,.skip {display:none}
+  .brand .mark,nav,.checker-lead,.examples,#rule-form,.expert,.ticket-help,.other-tools,footer,.export-actions,.skip {display:none}
   #welcome {display:none}
   .insights {padding:0;border:none}
   .insights .eyebrow,.verdict {font-size:9pt}

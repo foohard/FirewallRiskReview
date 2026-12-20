@@ -6,6 +6,12 @@ Cloudflare Pages serves the repository root. The production branch is `main`. No
 - The paid review request form stays at `/pilot` to preserve existing links. The corresponding verification action remains `pilot_inquiry`. A page view or download does not establish purchase intent.
 - Pages runs `_worker.js` only on `/api/*`. Static downloads stay independent of the inquiry service.
 
+## Search resources
+
+- /firewall-change-request-template has a plain-text ticket and a fictional two-hour vendor scenario. Update the download and the matching on-page ticket together. The copy button only writes the blank text.
+- /firewall-rule-review-checklist has eight steps, a print option and the sample tracker. Inputs stay in the page. Rule 301 follows the comparison demo. The downloadable sample tracker is separate.
+- Search discovery is optional on /pilot. Only an explicit selection adds a readable line to the private message, above the notes. The database source stays website. No referrer, search term, checker event, client identifier or rule is passed to the form. No new bindings or migrations are needed.
+
 ## Free tools
 
 - [/rule-checker](https://firewallriskreview.com/rule-checker#demo) assesses one proposed rule. The sample links contain no input. Enter a single service or port. Copy the findings to a ticket or use the browser print dialog to save a PDF. Addresses and justification are omitted unless the reviewer opts in.

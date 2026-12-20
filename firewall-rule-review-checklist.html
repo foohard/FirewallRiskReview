@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firewall Rule Review Checklist | Quarterly Review &amp; Excel Tracker</title>
+  <meta name="description" content="Work through eight firewall rule review steps, compare two policy exports and download a free Excel tracker to record owners, exceptions and review dates.">
+  <link rel="canonical" href="https://firewallriskreview.com/firewall-rule-review-checklist">
+  <meta property="og:title" content="Firewall Rule Review Checklist | Quarterly Review &amp; Excel Tracker">
+  <meta property="og:description" content="Work through eight firewall rule review steps, compare two policy exports and download a free Excel tracker to record owners, exceptions and review dates.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://firewallriskreview.com/firewall-rule-review-checklist">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=50ce197da7">
+  <link rel="stylesheet" href="/guides.css?v=a811795108">
+  <script src="/guides.js?v=e9807ccf3f" defer></script>
+</head>
+<body class="guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav"><div class="container nav-inner">
+    <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span>Firewall Risk Review</a>
+    <a class="btn small-btn" href="/rule-checker">Check one rule <span aria-hidden="true">→</span></a>
+  </div></header>
+  <main class="container" id="main">
+    <div class="intro">
+      <div>
+        <p class="overline">Quarterly review · Free Excel tracker</p>
+        <h1>Firewall rule <span>review checklist</span></h1>
+        <p class="lead">Your team approved a vendor’s access last quarter. Does the rule still allow only what you approved? We use these questions to check what changed, who still needs access and which decisions need another look.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download>Download Excel tracker <span aria-hidden="true">↓</span></a>
+          <button type="button" class="btn secondary" id="print-guide" hidden>Print / Save PDF</button>
+        </div>
+      </div>
+      <section class="example card" aria-labelledby="example">
+        <p class="overline">Fictional example · Rule 301</p>
+        <h2 id="example">Same vendor. Different access.</h2>
+        <div class="path"><strong>Support hosts</strong> → <strong class="broad">Any</strong> <span>RDP source</span></div>
+        <p>Last quarter, the owner accepted access from the support hosts. The rule now allows any source. We’d ask who authorized the change before relying on the earlier approval.</p>
+        <a class="tool-link" href="/compare#demo">See the two policy exports compared →</a>
+      </section>
+    </div>
+    <div class="columns">
+      <section class="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Eight steps for your quarterly review</h2>
+        <p class="note">Use the boxes to follow your progress in this tab. Reloading clears them. Print a copy to keep your progress and use the tracker for individual rules.</p>
+        <div class="progress" id="step-progress" hidden>
+          <output id="checked-count" aria-live="polite">0 of 8 steps completed</output>
+          <button class="btn small-btn secondary" id="reset-steps" type="button">Reset checklist</button>
+          <progress id="completion" aria-label="Checklist progress" value="0" max="8"></progress>
+        </div>
+        <ol id="review-steps">
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Confirm what the export covers.</b>Record the firewall, policy, export date and time zone. Check that the current and previous exports cover the same scope. Flag missing columns or unresolved groups.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Identify what changed.</b>Match rules by stable ID. Review new rules and changes to sources, destinations, services, actions and rule order. A missing row may indicate an incomplete export.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Confirm who still needs access.</b>Ask the application owner what depends on the connection. Compare the answer with the original ticket. Assign an owner to every unanswered question.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Check whether the rule allows too much.</b>Look at administrative access, broad groups and cross-zone traffic. Confirm what the objects contain and which systems need the service.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Check the evidence behind low usage.</b>Find out when counters were reset and what the logs cover. A disaster recovery rule may only be used during a failover test. Verify the dependency before proposing removal.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Revisit exceptions.</b>Check the risk owner, approval reference, safeguards and renewal date. If the scope changed or approval expired, request a fresh decision.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Record a decision for each finding.</b>Document the proposed change, owner and due date. For accepted risk, record the justification, approval and next review date. Keep unresolved items open.</span></label></li>
+          <li><label><input type="checkbox" autocomplete="off"><span><b>Verify changes and schedule follow-up.</b>After approved changes, confirm required traffic still works and unintended access is blocked. Attach the evidence, summarize what’s outstanding and set the next review date.</span></label></li>
+        </ol>
+      </section>
+      <aside aria-label="Walkthrough and professional review">
+        <section class="callout">
+          <p class="overline">Example decision · Rule 301</p>
+          <h2>What we’d put in the tracker</h2>
+          <dl>
+            <dt>Status</dt><dd>More information needed. The current source is broader than the approved source.</dd>
+            <dt>Owner and action</dt><dd>The platform owner will confirm the vendor’s approved support path and locate the ticket that changed the source. Escalate possible unintended exposure immediately.</dd>
+            <dt>Evidence to close the finding</dt><dd>Record the approved scope, change reference and test results. If an authorized owner accepts the remaining risk, select “Reviewed and risk accepted” and record the reason, safeguards and next review date.</dd>
+          </dl>
+          <p><a class="tool-link" href="/rule-checker#demo">Check one proposed RDP rule →</a></p>
+        </section>
+        <section class="callout offer">
+          <h2>Would you like us to review the changes with you?</h2>
+          <p>We’ll check new and modified rules, follow up on open findings and give management a summary. An independent review starts at <strong>$1,500 USD</strong> for one export of up to 500 rules. We quote ongoing reviews separately.</p>
+          <a class="btn small-btn" href="/pilot#governance">Discuss a quarterly review</a>
+          <a class="tool-link" href="/pilot#review">Request a one-time review</a>
+        </section>
+        <section class="callout">
+          <h2>Reviewing a client’s firewall?</h2>
+          <p>We can prepare the report under your company’s name. Start with one client and tell us how often you need a review.</p>
+          <a class="tool-link" href="/pilot#msp">Ask about reviews for MSPs →</a>
+        </section>
+      </aside>
+    </div>
+    <section class="more" aria-labelledby="related">
+      <h2 id="related">Where to go next</h2>
+      <div class="related"><a class="tool-link" href="/analyzer#demo">Try a sample policy review</a><a class="tool-link" href="/firewall-change-request-template">Get the change request template</a><a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>Download CSV tracker</a></div>
+      <p>The tracker contains four fictional examples. Use your own review schedule and approval process. Completing this checklist doesn’t certify compliance. For background, see <a class="tool-link" href="https://csrc.nist.gov/pubs/sp/800/41/r1/final" rel="noreferrer">NIST’s Guidelines on Firewalls and Firewall Policy</a>.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a href="/">Firewall Risk Review</a><a href="/#pilot">Services &amp; pricing</a><a href="/privacy">Privacy</a></div></footer>
+</body>
+</html>

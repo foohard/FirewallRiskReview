@@ -21,6 +21,10 @@ const FREQUENCIES = new Map([
   ["once", "One-time"], ["quarterly", "Quarterly"], ["semiannual", "Every six months"],
   ["annual", "Annually"], ["unsure", "Unsure"],
 ]);
+const DISCOVERY_CHOICES = new Map([
+  ["google", "Google Search"], ["bing", "Bing"], ["other-search", "Other search engine"],
+  ["referral", "Referral"], ["other", "Other"],
+]);
 
 class RequestError extends Error {
   constructor(status, code, message) {
@@ -139,18 +143,20 @@ function textField(data, key, max, required = false) {
 
 // Keep the original inbox schema and preserve notes from older form clients.
 function inquiryMessage(data) {
-  const { services = [], ruleCount = "", frequency = "" } = data;
+  const { services = [], ruleCount = "", frequency = "", discovery = "" } = data;
   if (!Array.isArray(services) || services.length > SERVICES.size
     || services.some((key) => !SERVICES.has(key)) || new Set(services).size !== services.length
     || (services.includes("unsure") && services.length !== 1)
     || (ruleCount !== "" && !RULE_COUNTS.has(ruleCount))
-    || (frequency !== "" && !FREQUENCIES.has(frequency))) {
-    throw new RequestError(400, "invalid_fields", "Check your service, rule count and review frequency selections.");
+    || (frequency !== "" && !FREQUENCIES.has(frequency))
+    || (discovery !== "" && !DISCOVERY_CHOICES.has(discovery))) {
+    throw new RequestError(400, "invalid_fields", "Check your selections and try again.");
   }
   const details = [];
   if (services.length) details.push("Services — " + services.map((key) => SERVICES.get(key)).join(", "));
   if (ruleCount) details.push("Estimated rules — " + RULE_COUNTS.get(ruleCount));
   if (frequency) details.push("Preferred frequency — " + FREQUENCIES.get(frequency));
+  if (discovery) details.push("How you found us — " + DISCOVERY_CHOICES.get(discovery));
   const notes = textField(data, "message", 2000);
   if (!details.length) return notes;
   const message = details.join("\n") + (notes ? "\n\nNotes\n" + notes : "");

@@ -1,0 +1,80 @@
+/* Public worksheets follow the site's type, colors and spacing. */
+.guide .container{max-width:1110px}
+.guide .nav{position:static}
+.guide .nav-inner,.guide .footer-inner{flex-wrap:wrap;gap:14px}
+.guide :focus-visible{outline:3px solid #ffe3a2;outline-offset:5px}
+.guide .intro{padding:clamp(32px,5vw,60px) 0 32px;display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.guide .intro h1{font-size:clamp(2.25rem,4.3vw,3.85rem);max-width:18ch;margin:14px 0 18px}
+.guide .intro .lead{font-size:1.02rem;max-width:58ch;color:#bed0e4}
+.guide .hero-actions{margin-top:21px;align-items:center}
+.guide .overline{font-size:.7rem;margin:0 0 8px}
+.guide .example{padding:23px 26px;background:linear-gradient(130deg,#112b42,#0c1c2e)}
+.guide .example h2,.guide .callout h2{font-size:1.34rem;line-height:1.3;letter-spacing:-.026em}
+.guide .path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.81rem;color:#e4f2ff;margin:14px 0}
+.guide .path strong{padding:4px 10px;border-radius:6px;background:#183954}
+.guide .path .broad{color:#ffbbb2;background:#492b35}
+.guide .example p:not(.overline),.guide .callout p{font-size:.91rem;color:#c2d3e5;margin:9px 0 12px}
+.guide .example a,.guide .callout a.tool-link{font-size:.88rem;font-weight:650}
+.guide .columns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,1fr);gap:34px;align-items:start;padding-bottom:44px}
+.guide .columns>*{min-width:0}
+.guide .work{border:1px solid var(--line);border-radius:17px;background:#0c1a2b;padding:clamp(17px,2.6vw,31px);overflow-wrap:anywhere}
+.guide .work h2,.guide .more h2{font-size:clamp(1.42rem,2.3vw,1.85rem);letter-spacing:-.034em}
+.guide .work .note{margin:11px 0 20px;font-size:.89rem}
+.guide .ticket{font:inherit;font-size:.93rem;color:#d1e0ee;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.67;user-select:all}
+.guide .ticket b{color:var(--accent);font-size:.75rem;letter-spacing:.06em}
+.guide .callout{padding:20px 0 24px;border-top:1px solid var(--line)}
+.guide .callout .btn{margin:6px 10px 8px 0}
+.guide .offer{background:#102236;border:1px solid #2e495e;border-radius:15px;padding:22px}
+.guide .callout a{display:inline-flex;align-items:center}
+.guide dl{margin:10px 0 0}
+.guide dt{font-weight:650;font-size:.86rem;color:#f0f7ff;margin-top:12px}
+.guide dd{margin:2px 0 0;color:#b8c9dd;font-size:.9rem}
+.guide .more{border-top:1px solid var(--line);padding:29px 0 38px}
+.guide .related{margin:18px 0 22px;display:flex;gap:15px 32px;flex-wrap:wrap;font-size:.93rem}
+.guide .more p{font-size:.86rem;max-width:85ch}
+.guide .copy-state{font-size:.87rem;color:#a1eed7;max-width:50ch}
+.guide .copy-state:not(:empty){margin-top:14px}
+.guide .progress{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.guide output{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--accent);font-weight:700}
+.guide progress{width:100%;height:7px;accent-color:var(--accent);border:none;display:block}
+.guide progress::-webkit-progress-bar{background:#253c52;border-radius:8px}
+.guide progress::-webkit-progress-value{background:var(--accent);border-radius:8px}
+.guide ol{list-style:none;padding:0;margin:0}
+.guide li{border-top:1px solid var(--line);padding:16px 0}
+.guide li:first-child{border-top:0}
+.guide li:last-child{padding-bottom:0}
+.guide li label{display:flex;align-items:start;gap:13px;cursor:pointer;margin:0}
+.guide li input[type=checkbox]{accent-color:var(--accent);margin:3px 0 0;width:19px;height:19px;flex-shrink:0}
+.guide li b{display:block;color:var(--text);font-size:1rem;line-height:1.48;margin-bottom:3px}
+.guide li span{font-size:.93rem;color:#b8c9dd;font-weight:400}
+.guide li input:checked + span b{color:#8ee3ce}
+.guide .copy-state,.guide .footer-inner{overflow-wrap:anywhere}
+@media(max-width:830px){
+  .guide .intro,.guide .columns{grid-template-columns:minmax(0,1fr);gap:24px}
+  .guide .intro{padding-bottom:20px}
+  .guide .intro h1{max-width:21ch}
+  .guide .columns{padding-bottom:26px}
+  .guide .hero-actions{gap:12px}
+  .guide .example{padding:20px}
+  .guide .related{flex-direction:column}
+}
+@media(max-width:460px){
+  .guide .container{width:calc(100% - 30px)}
+  .guide .nav-inner{gap:7px}
+  .guide .nav .btn{padding:7px 10px;min-height:38px;font-size:.78rem}
+  .guide .brand{gap:7px;font-size:.92rem}
+  .guide .mark{width:28px;height:28px}
+  .guide .hero-actions .btn{padding:10px 12px;font-size:.85rem;min-height:44px;flex:auto}
+}
+@media print{
+  @page{margin:15mm}
+  .guide, .guide *{background:white!important;border-color:#aaa!important;color:#161d2a!important;box-shadow:none!important}
+  .guide .nav,.guide .footer,.guide .hero-actions,.guide .copy-state,.guide .example,.guide .more,.guide .columns aside,.guide .btn,.guide .intro p,.guide .work .note,.guide .work h2,.guide progress{display:none!important}
+  .guide .container,.guide .columns,.guide .intro,.guide .work{width:100%;max-width:none;display:block;border:0;padding:0}
+  .guide .intro:before{content:"FirewallRiskReview.com";display:block;font-size:10pt}
+  .guide .intro h1{max-width:none;display:block;font-size:18pt;margin:8pt 0}
+  .guide .ticket,.guide li span,.guide li b{font-size:10pt;line-height:1.35}
+  .guide li{padding:8pt 0;break-inside:avoid}
+  .guide li input:checked+span:after{content:"  ✓ Done";font-weight:bold}
+  .guide .progress{margin:0 0 5pt}
+}

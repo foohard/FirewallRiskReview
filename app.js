@@ -157,6 +157,8 @@
       website: String(values.get("website") || ""),
       turnstileToken: verificationToken
     };
+    const discovery = values.get("discovery");
+    if (discovery) payload.discovery = discovery;
 
     if (!payload.name) {
       showStatus("We need your name to respond to your request.", "error");
