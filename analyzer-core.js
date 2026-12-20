@@ -4,18 +4,21 @@ const MAX_RULES = 5000;
 const required = ['source', 'destination', 'service', 'action'];
 const optional = ['name', 'enabled', 'logging', 'owner', 'justification', 'hits', 'expiry'];
 const aliases = {
-  source: ['src', 'source address', 'source addresses', 'src address', 'src addr', 'srcaddr', 'source ip', 'src ip'],
+  source: ['src', 'source address', 'source addresses', 'src address', 'src addr', 'srcaddr', 'source ip', 'src ip', 'source address(es)', 'srcaddr name','original source','source ip addresses','source network'],
   destination: ['dest', 'dst', 'destination address', 'destination addresses', 'dest address', 'dst address', 'dst addr', 'destination ip', 'dest ip', 'dst ip'],
-  service: ['services', 'service name', 'service port', 'port', 'ports', 'destination port', 'destination ports', 'dest port', 'dst port', 'dport'],
+  service: ['services', 'service name', 'service port', 'port', 'ports', 'destination port', 'destination ports', 'dest port', 'dst port', 'dport', 'destination port(s)', 'service(s)', 'protocol/service','services & applications'],
   action: ['rule action', 'policy action', 'decision', 'verdict'],
   name: ['rule', 'policy', 'rule name', 'policy name', 'label'],
-  id: ['rule id', 'policy id', 'rule number', 'rule no', 'rule #', '#', 'uid', 'uuid'],
+  id: ['rule id', 'policy id', 'rule uuid', 'policy uuid', 'uid', 'uuid', 'rule uid', 'policy uid', 'security rule uuid'],
+  sourceZone: ['source zone','from','from zone','src zone','srcintf','source interface','incoming interface'],
+  destinationZone: ['destination zone','to','to zone','dst zone','dstintf','destination interface','outgoing interface'],
+  application: ['application', 'applications', 'application name', 'app', 'application(s)'],
   enabled: ['is enabled', 'active', 'status', 'state', 'rule status', 'rule enabled', 'policy status'],
   disabled: ['is disabled', 'rule disabled', 'inactive'],
-  logging: ['log', 'logs', 'log enabled', 'logging enabled', 'log traffic', 'logtraffic', 'log setting'],
+  logging: ['log', 'logs', 'log enabled', 'logging enabled', 'log traffic', 'logtraffic', 'log setting', 'log allowed traffic', 'logging setting','log at session end'],
   owner: ['rule owner', 'policy owner', 'business owner', 'assigned to'],
   justification: ['business justification', 'business purpose', 'purpose', 'reason', 'description', 'comment', 'comments', 'notes'],
-  hits: ['hit count', 'hits count', 'rule hits', 'hit counter', 'usage count'],
+  hits: ['hit count', 'hits count', 'rule hits', 'hit counter', 'usage count', 'hitcount total'],
   expiry: ['expires', 'expiry date', 'expiration', 'expiration date', 'expires on', 'valid until']
 };
 const normalize = text => text.toLowerCase().replace(/[\s_.\-/]+/g, '');
@@ -37,7 +40,7 @@ function separator(text) {
   throw new Error('The first row needs column names separated by commas or tabs.');
 }
 
-function* records(text) {
+export function* records(text) {
   const delimiter = separator(text);
   let cells = [], value = '', line = 1, start = 1, quoted = false, closed = false;
   for (let i = 0; i <= text.length; i++) {
@@ -80,6 +83,10 @@ function mapHeaders(headers) {
     if (indexes.has(key)) throw new Error(`More than one column matches ${key}. Rename or remove the extra column.`);
     indexes.set(key, index);
   }
+  return indexes;
+}
+
+function validateIndexes(indexes) {
   if (indexes.has('disabled') && indexes.has('enabled')) {
     throw new Error('Your file includes both Enabled and Disabled columns. Choose one to show the status of each rule.');
   }
@@ -182,7 +189,7 @@ function review(row, coverage, gaps, today) {
   return findings;
 }
 
-export function analyze(text) {
+export function inputRecords(text) {
   if (typeof text !== 'string' || !text.trim()) throw new Error('Choose a CSV or TSV file, or paste your rules into the text box.');
   if (text.length > MAX_BYTES || new TextEncoder().encode(text).byteLength > MAX_BYTES) {
     throw new Error('Your data exceeds 2 MiB. You can analyze it in smaller batches.');
@@ -190,10 +197,27 @@ export function analyze(text) {
   if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffd]/.test(text)) {
     throw new Error('Use a plain UTF-8 CSV or tab-separated file. Remove binary data and unsupported characters.');
   }
-  const input = records(text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
+  return records(text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n'));
+}
+export function columnKey(header) { return fields.get(normalize(header)); }
+
+// Accept only unique, in-bounds indexes into this particular export.
+export function checkedMapping(headers, mapping) {
+  if (!mapping || typeof mapping !== 'object' || Array.isArray(mapping)) throw new Error('Choose the matching columns.');
+  const indexes = new Map(), taken = new Set();
+  for (const [key,i] of Object.entries(mapping)) {
+    if (!Object.hasOwn(aliases,key) || !Number.isInteger(i) || i < 0 || i >= headers.length) throw new Error('Choose a valid column for each field.');
+    if (taken.has(i)) throw new Error('Use each column only once. Two fields currently use the same column.');
+    indexes.set(key,i);
+    taken.add(i);
+  }
+  return validateIndexes(indexes);
+}
+export function analyze(text, mapping) {
+  const input = inputRecords(text);
   const headers = input.next().value?.cells;
   if (!headers) throw new Error('Add a header row and at least one policy rule.');
-  const indexes = mapHeaders(headers);
+  const indexes = mapping === undefined ? validateIndexes(mapHeaders(headers)) : checkedMapping(headers,mapping);
   const entries = [];
   for (const {cells, line} of input) {
     if (entries.length >= MAX_RULES) throw new Error('Your data exceeds 5,000 rules. You can analyze it in smaller batches.');
@@ -202,7 +226,8 @@ export function analyze(text) {
     }
     const entry = {line};
     for (const [key, index] of indexes) entry[key] = cells[index];
-    entry.name = entry.name || entry.id || '';
+    entry.ruleName = entry.name || '';
+    entry.name = entry.ruleName || entry.id || '';
     entry.state = classify(entry, indexes);
     entries.push(entry);
   }
@@ -217,7 +242,14 @@ export function analyze(text) {
   const rows = entries.map(entry => {
     const {line, name, source, destination, service, action, state} = entry;
     const findings = state === 'active' ? review(entry, coverage, gaps, today) : [];
-    return {line, name: name || `Rule on line ${line}`, source, destination, service, action, state,
+    // Extra input metadata stays in memory for comparison, never in the standard exports.
+    const extra = {};
+    if (mapping !== undefined) {
+      for (const key of ['id','ruleName','enabled','disabled','logging','owner','justification','hits','expiry','sourceZone','destinationZone','application']) {
+        extra[key] = entry[key] || '';
+      }
+    }
+    return {...extra, line, name: name || `Rule on line ${line}`, source, destination, service, action, state,
       priority: findings[0]?.priority || 'None', findings};
   });
   const warnings = [];

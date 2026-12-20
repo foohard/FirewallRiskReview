@@ -143,3 +143,17 @@ html{scroll-padding-top:94px}section[id]{scroll-margin-top:0}
   .service-choices,.pilot-page .form-grid {grid-template-columns:100%}
   .pilot-page input:not([type="checkbox"]),.pilot-page textarea,.pilot-page select {font-size:1rem}
 }
+
+/* Free tools */
+.toolstrip{padding-block:10px 48px}
+.toolstrip h2{font-size:1.45rem;margin-bottom:19px}
+.toolstrip .grid-3{gap:14px}
+.toolstrip article{display:flex;flex-direction:column;padding:20px 22px;border-radius:14px;border:1px solid var(--line);background:#0e1d30}
+.toolstrip h3{font-size:1.06rem}
+.toolstrip h3 a{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.toolstrip h3 a span{color:var(--accent);font-size:1.2em}
+.toolstrip article:hover{border-color:#397696}
+.toolstrip p{font-size:.87rem;line-height:1.55;flex-grow:1;margin:9px 0 15px}
+.toolstrip .tool-link{font-weight:600;align-self:flex-start;font-size:.82rem}
+@media(max-width:820px){.toolstrip .grid-3{grid-template-columns:1fr}}
+@media(min-width:821px) and (max-width:1024px){.nav-links a[href="#providers"]{display:none}}

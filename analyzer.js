@@ -1,5 +1,7 @@
-import { analyze } from './analyzer-core.js?v=8e8447cd81';
-import { htmlReport, csvTracker, excelTracker, trackerStatuses } from './analyzer-export.js?v=621051e512';
+import { analyzeMapped, resolveMapping, cancelMapping } from './mapping.js?v=bb3dc11d3a';
+import { renderDashboard, executiveReport } from './dashboard.js?v=f427cd2f9e';
+import { saveReview, openReview, MAX_REVIEW } from './local-review.js?v=4f2d52232f';
+import { htmlReport, csvTracker, excelTracker, trackerStatuses } from './analyzer-export.js?v=1fce73f118';
 
 const $ = id => document.getElementById(id);
 const headers = 'Name,Source,Destination,Service,Action,Enabled,Logging,Owner,Justification,Hits,Expiry';
@@ -24,7 +26,22 @@ const scopeLabels = {enabled:'rule status', logging:'logging', hits:'hit counts'
 const stateLabels = {disabled:'Disabled rule', deny:'Deny rule', unknown:'Missing or unclear rule details', active:'No issues found in the fields checked'};
 const pageSize = 20;
 let current = null, selected = null, page = 0, generation = 0;
-let ordered = [];
+let ordered = [], dirty = false, operation = 0;
+function changed() {
+  dirty=true;
+  $('session-note').hidden=true;
+}
+function clearVault() {
+  operation++;
+  for(const id of ['password','repeat','review-file']) $(id).value='';
+  $('vault-error').hidden=true;
+  $('vault-error').textContent='';
+  $('vault-submit').disabled=false;
+}
+function announce(text) {
+  $('session-note').textContent=text;
+  $('session-note').hidden=false;
+}
 const downloads = new Set();
 
 function element(tag, text, className) {
@@ -74,6 +91,13 @@ function mode(isFile) {
   if (!isFile) $('paste').focus({preventScroll:true});
 }
 function wipe() {
+  dirty=false;
+  cancelMapping();
+  clearVault();
+  $('map-toggle').checked=false;
+  $('session-note').hidden=true;
+  $('session-note').textContent='';
+  $('dashboard').replaceChildren();
   current = null;
   ordered = [];
   page = 0;
@@ -92,12 +116,25 @@ function wipe() {
   for (const url of downloads) URL.revokeObjectURL(url);
   downloads.clear();
 }
-function runAnalysis(data, sample = false) {
-  let result;
-  try { result = analyze(data); }
-  catch (e) { error(e.message); return; }
+async function runAnalysis(data, sample = false) {
+  const token=++generation;
+  try {
+    const choice=resolveMapping(data,!sample && $('map-toggle').checked);
+    const mapping=choice instanceof Promise || typeof choice?.then==='function' ? await choice : choice;
+    if (!mapping || generation!==token) return;
+    display({...analyzeMapped(data,mapping),data,mapping,sample,date:new Date().toISOString().slice(0,10)});
+  } catch (e) {
+    if(generation===token) error(e.message);
+    else if(current) throw e;
+  } finally {
+    if(generation===token) $('browse').disabled=false;
+  }
+}
+function display(result) {
   wipe();
-  current = {...result, sample, date:new Date().toISOString().slice(0,10)};
+  current=result;
+  if (current.saved) announce('Reopened the review saved on '+current.saved+'. We checked the original export again today.'+
+    (current.reopened ? ' Decisions reopened for follow-up — '+current.reopened+'.' : ''));
   ordered = [...current.rows].sort((a,b) => priorities.indexOf(a.priority) - priorities.indexOf(b.priority) || a.line - b.line);
   $('intro').hidden = true;
   $('report').hidden = false;
@@ -146,6 +183,7 @@ function summary() {
   $('breakdown').textContent = active ?
     number(active) + ' enabled allow ' + (active===1?'rule':'rules') + ' checked · ' + number(active-flagged) + ' without flags · ' + exclusions :
     'No rules checked · ' + exclusions + '. Choose New analysis and include enabled allow rules with a clear action, source, destination and service.';
+  refreshDashboard();
   reviewPrompt(active, flagged, byPriority.High);
   const missing = Object.keys(scopeLabels).filter(key=> !coverage[key]).map(key=>scopeLabels[key]);
   $('coverage-title').textContent = missing.length || warnings.length ? 'What the analyzer couldn’t check' : 'How to read these results';
@@ -155,6 +193,16 @@ function summary() {
   for (const warning of warnings) $('coverage-body').append(element('p',warning));
   $('coverage-body').append(element('p','Each rule counts once at its highest priority. Select a rule to see what the analyzer found and what we recommend checking. A rule with no flags may still allow more access than your team needs.'));
   $('live').textContent = number(rows.length) + (rows.length === 1 ? ' total rule, ' : ' total rules, ') + number(flagged) + ' flagged.';
+}
+function refreshDashboard() {
+  renderDashboard($('dashboard'),current,code=>{
+    $('search').value='';
+    $('filter').value='case-'+code;
+    page=0;
+    showRows();
+    $('list-title').scrollIntoView({block:'start'});
+    $('filter').focus({preventScroll:true});
+  });
 }
 function reviewControl(r, label) {
   const panel = element('div', undefined, 'decision');
@@ -186,10 +234,34 @@ function reviewControl(r, label) {
   select.value = r.reviewStatus || 'Open';
   select.onchange = () => {
     r.reviewStatus = trackerStatuses.includes(select.value) ? select.value : 'Open';
+    changed();
     refresh();
+    refreshDashboard();
   };
   refresh();
   panel.append(title,select,note);
+  if (r.previousStatus) panel.append(element('p','Previous status was “'+r.previousStatus+'”. The findings changed or the next review date arrived. Confirm the decision again.','due'));
+  const items=element('div',undefined,'entry-fields');
+  const notesLabel=element('label','Decision notes (optional)');
+  const memo=element('textarea');
+  memo.rows=2;
+  memo.maxLength=600;
+  memo.setAttribute('autocomplete','off');
+  memo.spellcheck=false;
+  memo.placeholder='Reason, reviewer or approval reference. Included in trackers.';
+  memo.value=r.memo || '';
+  memo.oninput=()=>{ r.memo=memo.value; changed(); };
+  notesLabel.append(memo);
+  const dateLabel=element('label','Next review (optional)');
+  const date=element('input');
+  date.type='date';
+  date.max='9999-12-31';
+  date.setAttribute('autocomplete','off');
+  date.value=r.nextDate || '';
+  date.oninput=()=>{ r.nextDate=date.value; changed(); };
+  dateLabel.append(date);
+  items.append(notesLabel,dateLabel);
+  panel.append(items);
   return panel;
 }
 function renderRule(r) {
@@ -204,6 +276,9 @@ function renderRule(r) {
   const body = element('div',undefined,'detail');
   const facts = element('dl');
   for (const key of ['Source','Destination','Service','Action']) facts.append(element('dt',key),element('dd',r[key.toLowerCase()] || 'Missing'));
+  for (const [name,field] of [['Rule ID','id'],['Source zone','sourceZone'],['Destination zone','destinationZone'],['Application','application']]) {
+    if (r[field]) facts.append(element('dt',name),element('dd',r[field]));
+  }
   body.append(facts);
   for (const f of r.findings) {
     const block = element('div',undefined,'finding');
@@ -225,10 +300,10 @@ function showRows() {
   const value = $('filter').value, query = $('search').value.trim().toLowerCase();
   for (const btn of $('stats').children) btn.setAttribute('aria-pressed',String(btn.dataset.filter===value));
   const rows = ordered.filter(r=>{
-    const match = value==='all' || value===r.priority || (value==='flagged' && r.findings.length) ||
+    const match = (value.startsWith('case-') && r.findings.some(f=>f.code===value.slice(5))) || value==='all' || value===r.priority || (value==='flagged' && r.findings.length) ||
       (value==='clean' && r.state==='active' && !r.findings.length) || (value==='unknown' && r.state==='unknown') ||
       (value==='skipped' && ['deny','disabled'].includes(r.state));
-    return match && (!query || [r.name,r.source,r.destination,r.service,r.action,...r.findings.map(f=>f.title)].some(x=>x.toLowerCase().includes(query)));
+    return match && (!query || [r.name,r.id,r.sourceZone,r.destinationZone,r.application,r.source,r.destination,r.service,r.action,...r.findings.map(f=>f.title)].some(x=>x.toLowerCase().includes(query)));
   });
   const size = rows.length;
   page = Math.max(0,Math.min(page, Math.ceil(size/pageSize)-1));
@@ -265,7 +340,7 @@ $('browse').onclick = async ()=>{
   try {
     const bytes = await selected.arrayBuffer();
     if (token !== generation) return;
-    runAnalysis(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    await runAnalysis(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   } catch {
     if (token===generation) error('Your browser couldn’t read this file. Save it as UTF-8 CSV or TSV and try again.');
   } finally {
@@ -285,12 +360,15 @@ $('drop').ondrop = e=>{ e.preventDefault(); $('drop').classList.remove('over'); 
 $('paste').oninput = ()=>{ $('run').disabled = !$('paste').value.trim(); error(); };
 $('run').onclick = ()=>runAnalysis($('paste').value);
 $('clear').onclick = ()=>{ $('paste').value=''; $('run').disabled=true; error(); $('paste').focus(); };
-$('reset').onclick = ()=>{
+$('reset').onclick = ()=>dirty ? $('discard').showModal() : resetReview();
+$('discard-ok').onclick=resetReview;
+$('keep').onclick=()=>{ $('discard').close(); showVault(true); };
+function resetReview() {
   wipe();
   if (window.location.hash === '#demo') window.history.replaceState(null, '', window.location.pathname);
   window.scrollTo(0,0);
   $('file-mode').focus({preventScroll:true});
-};
+}
 $('search').oninput = $('filter').onchange = ()=>{ page=0; showRows(); };
 for (const [id,delta] of [['prev',-1],['next',1]]) $(id).onclick = ()=>{ page+=delta; showRows(); $('list-title').scrollIntoView({block:'start'}); };
 for (const b of document.querySelectorAll('[data-guide]')) b.onclick = ()=>$('guide').showModal();
@@ -300,6 +378,57 @@ $('export').onclick = ()=>{ $('names').checked=false; $('exports').showModal(); 
 $('download').onclick = ()=>download(htmlReport(current,$('names').checked),'text/html',(current.sample?'sample-':'')+'firewall-review-'+current.date+'.html');
 $('csv').onclick = ()=>download(csvTracker(current,$('names').checked),'text/csv',(current.sample?'sample-':'')+'firewall-tracker-'+current.date+'.csv');
 $('xlsx').onclick = ()=>download(excelTracker(current,$('names').checked),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',(current.sample?'sample-':'')+'firewall-tracker-'+current.date+'.xlsx');
+$('executive').onclick=()=>download(executiveReport(current),'text/html',(current.sample?'sample-':'')+'firewall-summary-'+current.date+'.html');
+function showVault(saving) {
+  clearVault();
+  $('vault-title').textContent=saving?'Save review':'Resume a review';
+  $('vault-intro').textContent=saving ?
+    'This encrypted .frr file includes your entire original export, even skipped columns, plus your matches, decisions, dates and notes. Choose a new passphrase of at least 12 characters.' :
+    'Select a trusted .frr file and enter its passphrase. Your browser rechecks the original rules today and restores your decisions.';
+  $('file-label').hidden=saving;
+  $('repeat-label').hidden=!saving;
+  $('vault-submit').textContent=saving?'Download encrypted review':'Open review';
+  $('vault-submit').onclick=()=>processFile(saving);
+  $('vault').showModal();
+  $(saving?'password':'review-file').focus();
+}
+async function processFile(saving) {
+  const id=++operation;
+  const password=$('password').value;
+  $('vault-submit').disabled=true;
+  $('vault-error').hidden=true;
+  try {
+    if (saving) {
+      if (password!==$('repeat').value) throw new Error('The passphrases don’t match. Enter the same one twice.');
+      const file=await saveReview(current,password);
+      if (id!==operation || !$('vault').open) return;
+      download(file,'application/octet-stream',(current.sample?'sample-':'')+'firewall-review-'+current.date+'.frr');
+      dirty=false;
+      $('vault').close();
+      announce('Review download requested. Confirm the .frr file is on your device before leaving. Save again after any edits.');
+    } else {
+      const file=$('review-file').files?.[0];
+      if (!file || !/\.frr$/i.test(file.name) || !file.size || file.size>MAX_REVIEW) throw new Error('Select a .frr review file up to 32 MiB.');
+      const bytes=await file.arrayBuffer();
+      if (id!==operation) return;
+      const result=await openReview(bytes,password);
+      if (id===operation && $('vault').open) display(result);
+    }
+  } catch(e) {
+    if(id===operation) {
+      $('vault-error').textContent=e.message;
+      $('vault-error').hidden=false;
+    }
+  } finally {
+    if (id===operation) $('vault-submit').disabled=false;
+  }
+}
+$('vault').onclose=clearVault;
+$('save').onclick=()=>showVault(true);
+$('resume').onclick=()=>showVault(false);
+window.addEventListener('beforeunload',event=>{
+  if(dirty) { event.preventDefault();event.returnValue=true; }
+});
 window.addEventListener('pagehide',wipe);
 // A shareable link can load only the built-in example, never a visitor's data.
 function start() {

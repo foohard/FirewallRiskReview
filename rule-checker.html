@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Firewall Rule Checker | Firewall Risk Review</title>
+  <meta name="description" content="Check a proposed firewall rule in your browser. See what to verify, who should approve it and how to limit access. Copy the review into a change ticket or save a PDF.">
+  <link rel="canonical" href="https://firewallriskreview.com/rule-checker">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/analyzer.css?v=508dba9c48">
+  <link rel="stylesheet" href="/rule-checker.css?v=14714012d2">
+  <script type="module" src="/rule-checker.js?v=3848d82801"></script>
+</head>
+<body id="demo">
+  <a class="skip" href="#main">Skip to rule checker</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span>Firewall Risk Review</a>
+      <nav aria-label="Main"><a class="plain how" href="/analyzer">Analyze an export</a><a class="plain how" href="/compare">Compare policies</a><a class="outline" href="/pilot#review" target="_blank" rel="noopener noreferrer">Request a review<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="checker-lead">
+      <p class="eyebrow"><span></span> Free <b>·</b> No account required</p>
+      <h1>Firewall Rule <em>Checker</em></h1>
+      <p class="lede">Before you approve a firewall change, check who would get access and what your team should verify. Your rule stays in this browser.</p>
+    </div>
+    <noscript>Enable JavaScript to check a rule on this device.</noscript>
+    <div class="examples" role="group" aria-label="Fictional examples">
+      <strong>Try a sample</strong>
+      <button class="sample" id="vendor">Vendor RDP</button>
+      <button class="sample" id="website">Public website</button>
+      <button class="sample" id="backup">Backup service</button>
+    </div>
+    <div class="checker-grid">
+      <form class="panel" id="rule-form" autocomplete="off" spellcheck="false" translate="no" method="post">
+        <div class="row"><h2>Proposed rule</h2><button class="link" type="button" id="clear">Clear all</button></div>
+        <p class="hint">Use labels in place of sensitive names and addresses. Leave out credentials and personal information.</p>
+        <fieldset>
+          <legend>Connection</legend>
+          <div class="pair">
+            <label>Source zone<select id="from" required></select></label>
+            <label>Destination zone<select id="to" required></select></label>
+            <label>Source address or group<input id="source" autocapitalize="off" maxlength="160" placeholder="Any or Support hosts" required></label>
+            <label>Destination address or group<input id="destination" autocapitalize="off" maxlength="160" placeholder="Application server" required></label>
+            <label>Protocol<select id="protocol"><option>TCP</option><option>UDP</option><option>ICMP</option><option>Any</option></select></label>
+            <label>Destination port or service<input id="service" maxlength="15" autocapitalize="off" placeholder="443, HTTPS or Any" aria-describedby="service-help" required></label>
+          </div>
+          <p class="hint" id="service-help">Use one port from 1 to 65535, a supported service name or Any.</p>
+          <div class="pair">
+            <label>Action<select id="action"><option>Allow</option><option>Deny</option></select></label>
+            <label>Logging<select id="logging"><option>Unknown</option><option>Enabled</option><option>Disabled</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Business need</legend>
+          <div class="pair">
+            <label>Purpose<select id="purpose" required></select></label>
+            <label>Expiration date <span>(optional)</span><input id="expiry" type="date" min="0001-01-01" max="9999-12-31"></label>
+            <label class="wide">Business justification <span>(optional)</span><textarea id="reason" rows="2" maxlength="400" placeholder="What depends on this connection?"></textarea></label>
+          </div>
+        </fieldset>
+        <fieldset id="safeguards">
+          <legend>Which safeguards have you verified?</legend>
+          <div class="pair">
+            <label class="tick"><input type="checkbox" id="mfa">Multifactor authentication</label>
+            <label class="tick"><input type="checkbox" id="gateway">Managed gateway or VPN</label>
+            <label class="tick"><input type="checkbox" id="segment">Network segmentation</label>
+            <label class="tick"><input type="checkbox" id="ddos">Upstream DDoS protection</label>
+            <label class="tick wide"><input type="checkbox" id="waf">Web application firewall</label>
+          </div>
+        </fieldset>
+        <p id="error" role="alert" hidden></p>
+        <button type="submit" class="primary" id="check" disabled>Check this rule <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="checker-side">
+        <section class="panel insights" id="welcome" aria-labelledby="welcome-title">
+          <p class="eyebrow">A common question</p>
+          <h2 id="welcome-title">Is “Any” too broad?</h2>
+          <p>It depends on who needs the service. Here’s how we’d look at two requests from the same source.</p>
+          <div class="example-path">
+            <span class="example-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-5 0h10"/></svg></span>
+            <div><h3>Any → Remote Desktop</h3><p>Which support hosts need access? We’d restrict administration to an approved path.</p></div>
+          </div>
+          <div class="example-path">
+            <span class="example-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span>
+            <div><h3>Any → Public website</h3><p>Visitors may need HTTPS from anywhere. We’d check what the web server can reach internally.</p></div>
+          </div>
+          <p class="fresh" id="fresh" role="status" hidden>We’ve cleared the previous result. Check the updated rule to see a new assessment.</p>
+          <div class="quiet-note">You can copy the assessment into a change ticket or save it as a PDF. We leave out your addresses and notes by default.</div>
+        </section>
+        <section class="panel insights" id="assessment" aria-labelledby="result-title" hidden>
+          <p class="eyebrow" id="dataset"></p>
+          <div class="verdict"><span class="badge" id="priority"></span><span id="action-note"></span></div>
+          <h2 tabindex="-1" id="result-title"></h2>
+          <p id="context"></p>
+          <div id="guidance"></div>
+          <p class="quiet-note" id="scope"></p>
+          <div class="private-details" id="details" translate="no" hidden></div>
+          <div class="export-actions">
+            <label class="tick"><input type="checkbox" id="include">Include my addresses and justification in the copy and PDF</label>
+            <p class="hint">The summary includes zones, service, purpose and safeguards. Protect all copies.</p>
+            <div class="actions"><button class="primary" id="copy">Copy for ticket</button><button class="outline" id="print">Print / Save PDF</button></div>
+            <p id="copied" role="status"></p>
+            <label id="manual" hidden>Copy this text manually<textarea id="manual-text" readonly></textarea></label>
+            <button class="link" id="edit">Edit rule</button>
+          </div>
+        </section>
+        <aside class="expert">
+          <h3>Need a second opinion?</h3>
+          <p>We can review your rules with your team and recommend what to change. Opening the form leaves this rule here.</p>
+          <a class="link" href="/pilot#review" target="_blank" rel="noopener noreferrer">Request a professional review <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+        </aside>
+      </div>
+    </div>
+    <div class="other-tools"><a class="link" href="/analyzer">Analyze a policy export →</a><a class="link" href="/compare">Compare two policies →</a></div>
+  </main>
+  <footer><div class="wrap row"><a href="/">Firewall Risk Review</a><a href="/privacy">Privacy</a></div></footer>
+</body>
+</html>

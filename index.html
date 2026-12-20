@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://firewallriskreview.com/">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=5314f2bf18">
+  <link rel="stylesheet" href="/styles.css?v=d37bbe72fb">
   <script src="/app.js?v=4567f7d01b" defer></script>
 </head>
 <body id="top">
@@ -23,7 +23,7 @@
       <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span><span>Firewall Risk Review</span></a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#pilot">Services &amp; pricing</a>
-        <a href="#sample">Sample report</a>
+        <a href="#tools">Free tools</a>
         <a href="#governance">Ongoing reviews</a>
         <a href="#providers">For MSPs</a>
         <a class="btn small-btn" href="/analyzer">Free analyzer <span aria-hidden="true">↗</span></a>
@@ -36,14 +36,14 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">We analyze your firewall rules and <span>identify risks to your organization.</span></h1>
-          <p class="lead">Our free analyzer checks your rules for common issues and gives you a report and a remediation tracker. Your rules stay in your browser.</p>
+          <p class="lead">You can check a proposed rule, review a firewall export or compare two policies for free. Your rules stay in your browser.</p>
           <p class="lead">If you’d like a second opinion, our security engineer works with your team to understand who needs access, what you can restrict and which changes could interrupt your business.</p>
           <div class="hero-actions">
             <a class="btn" href="/analyzer">Analyze your rules for free <span aria-hidden="true">→</span></a>
             <a class="btn secondary" href="/pilot#review">Request a professional review</a>
           </div>
-          <p class="caption">The free analyzer requires no registration, email address or credit card.</p>
-          <div class="hero-links"><a href="/analyzer#demo">Try 12 sample rules</a><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">View a sample report</a><a href="#pilot">Compare services</a></div>
+          <p class="caption">Our free tools require no registration, email address or credit card.</p>
+          <div class="hero-links"><a href="/rule-checker">Check one rule</a><a href="/compare">Compare two policies</a><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">View a sample report</a></div>
         </div>
 
         <aside class="card preview" aria-labelledby="preview-title">
@@ -53,6 +53,15 @@
           <div class="finding"><span class="priority-dot evidence" aria-hidden="true"></span><div><span class="finding-label">R-004 · Public website</span><h3>Should your website be open to everyone?</h3><p>Yes, if the site is public. We recommend allowing only the required web traffic, isolating the public server in a DMZ and limiting its access to your internal network. We’d also verify DDoS protection and web application controls.</p></div></div>
           <div class="preview-footer"><span>Four fictional rules</span><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">Read the full sample <span aria-hidden="true">↗</span></a></div>
         </aside>
+      </div>
+    </section>
+
+    <section class="toolstrip container" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">What would you like to check?</h2>
+      <div class="grid-3">
+        <article><h3><a href="/rule-checker">One proposed rule <span aria-hidden="true">→</span></a></h3><p>See what to verify before approving access. Copy the assessment into a change ticket or save a PDF.</p><a class="tool-link" href="/rule-checker#demo">Try a vendor access request</a></article>
+        <article><h3><a href="/analyzer">Your firewall rules <span aria-hidden="true">→</span></a></h3><p>Check an export, review the dashboard and download a summary for management. Save your work and continue later.</p><a class="tool-link" href="/analyzer#demo">Try 12 sample rules</a></article>
+        <article><h3><a href="/compare">Changes since your last review <span aria-hidden="true">→</span></a></h3><p>Compare two exports. See which rules changed and which previously accepted risks need another look.</p><a class="tool-link" href="/compare#demo">See a quarterly comparison</a></article>
       </div>
     </section>
 
@@ -69,7 +78,7 @@
                   <span class="service-name">Free analyzer</span>
                   <span class="service-price">$0</span>
                   <span class="service-scope">Run it yourself in your browser</span>
-                  <span class="service-brief">Check for common issues, download your report and track fixes and accepted risks.</span>
+                  <span class="service-brief">Check a rule or a policy, compare exports, download your summary and track fixes and accepted risks.</span>
                   <a class="btn secondary small-btn" href="/analyzer">Use the analyzer</a>
                 </th>
                 <th scope="col" abbr="Professional review">
@@ -89,15 +98,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Automated checks for common rule issues</th><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
+              <tr><th scope="row">Automated rule checks, dashboard and policy comparison</th><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">Downloadable report and remediation tracker</th><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">A record of decisions, including accepted risks</th><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">An independent security engineer’s review of who needs access and why</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">A check for false positives using the traffic and usage records you provide</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">Least-privilege recommendations for each application we review</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
-              <tr><th scope="row">A management summary and a prioritized plan for your IT team</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
+              <tr><th scope="row">An engineer’s assessment for management and a prioritized plan for your IT team</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">Periodic rule recertification with your team</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
-              <tr><th scope="row">A comparison of new and modified rules since the last review</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
+              <tr><th scope="row">An engineer’s review of new and modified rules each cycle</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">Follow-up on open findings and risk approvals due to expire</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">A progress report for management showing how risk has changed</th><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td class="omitted"><span class="sr-only">Not included</span><span aria-hidden="true">—</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
             </tbody>
@@ -177,6 +186,7 @@
       <div class="container faq-layout">
         <div><h2 id="faq-title">Questions you may have</h2><p class="section-copy">Have a question about your firewall? <a class="tool-link" href="/pilot#request">Contact us</a>.</p></div>
         <div class="faq-list">
+          <details><summary>Can I save a review and finish it later?</summary><p>Yes. In the <a class="tool-link" href="/analyzer">analyzer</a>, choose Save review. Your browser downloads an encrypted .frr file that includes your original export. Keep it secure. Use Resume a review with your passphrase to continue. We can’t retrieve the file or recover your passphrase.</p></details>
           <details><summary>Do you receive my rules when I request a review?</summary><p>No. The analyzer keeps your rules and results in your browser. Opening our request form doesn’t send us your file, findings or rule count. You choose which details to share on the form.</p></details>
           <details><summary>Do I have to use the free analyzer first?</summary><p>No. You can <a class="tool-link" href="/pilot#review">request a professional review</a> directly. If your team can investigate the findings and document the decisions on its own, the <a class="tool-link" href="/analyzer">free analyzer</a> may be all you need.</p></details>
           <details><summary>Does ongoing governance include continuous monitoring?</summary><p>No. We review the information you share at agreed intervals. We’ll confirm the schedule, scope and cost with you before we start.</p></details>

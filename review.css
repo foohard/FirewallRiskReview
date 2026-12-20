@@ -1,0 +1,38 @@
+.other-tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px}
+.other-tools a{color:var(--blue);font-size:.87rem;font-weight:580}
+.other-tools a:hover{text-decoration:underline;text-underline-offset:4px}
+.aligned-tools{justify-content:center;margin-top:24px}
+.resume-box{margin-top:20px;padding-top:19px;border-top:1px solid #30415a}
+.resume-box p,.map-choice p{font-size:.8rem;margin:5px 0 0;line-height:1.5}
+.resume-box .outline{margin-top:14px;font-size:.82rem;min-height:39px;padding:8px 13px}
+.map-choice .opt{margin:16px 0 3px;gap:8px;font-size:.83rem}
+.map-choice p{margin-left:25px}
+.review-actions{flex-wrap:wrap;gap:12px}
+#report .session-notice{background:#103044;color:#b8f4ee;font-size:.9rem;padding:10px 14px;border-radius:8px;margin-top:14px}
+.decision .entry-fields{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.entry-fields label{min-width:0;display:grid;gap:6px;font-size:.84rem;align-content:start}
+.entry-fields input{min-width:0;width:100%}
+.entry-fields textarea{min-height:65px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;resize:vertical}
+.decision .due{color:#ffd5a5}
+#vault label{display:grid;gap:7px;margin-top:15px;font-size:.88rem;font-weight:650}
+#vault input{width:100%;min-width:0}
+#vault .vault-help{color:#f7cf9b;font-size:.85rem}
+#vault-error{color:#ffb6a0}
+#vault .primary{margin-top:17px;width:100%;white-space:normal}
+#discard .actions{gap:18px;flex-wrap:wrap;margin-top:20px}
+#exports{max-width:490px}
+#exports>p{font-size:.84rem}
+#exports>h3{padding-top:17px;border-top:1px solid #35485e;margin-top:15px}
+#exports #executive{margin-top:14px}
+#exports .opt{gap:7px;font-size:.84rem}
+@media(max-width:830px){
+  .reporttop{flex-direction:column;align-items:stretch}
+  .review-actions{gap:9px;justify-content:flex-start}
+  .decision .entry-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:530px){
+  .review-actions #reset{flex:1 0 100%;justify-content:flex-start;font-size:.8rem}
+  .review-actions :is(.outline,.primary){min-width:0;white-space:normal}
+  .entry-fields textarea,.entry-fields input,#vault input{font-size:1rem}
+  .other-tools{gap:8px 15px}
+}

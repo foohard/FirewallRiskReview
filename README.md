@@ -6,7 +6,23 @@ Cloudflare Pages serves the repository root. The production branch is `main`. No
 - The paid review request form stays at `/pilot` to preserve existing links. The corresponding verification action remains `pilot_inquiry`. A page view or download does not establish purchase intent.
 - Pages runs `_worker.js` only on `/api/*`. Static downloads stay independent of the inquiry service.
 
-## Free analyzer
+## Free tools
+
+- [/rule-checker](https://firewallriskreview.com/rule-checker#demo) assesses one proposed rule. The sample links contain no input. Enter a single service or port. Copy the findings to a ticket or use the browser print dialog to save a PDF. Addresses and justification are omitted unless the reviewer opts in.
+- [/analyzer](https://firewallriskreview.com/analyzer#demo) checks a policy, tracks decisions and exports an aggregate executive summary, a technical HTML report and remediation trackers.
+- [/compare](https://firewallriskreview.com/compare#demo) takes two flat exports of the same policy and optionally the earlier analyzer CSV tracker with rule names and IDs included. Up to 5,000 rules and 2 MiB per policy. The previous tracker supports 5,000 rows and 32 MiB. Verify stable IDs first. Unique names are weaker evidence. Reused IDs, a renamed rule without an identifier, partial exports and missing columns require manual confirmation. The comparison detects changes to mapped fields, relative rule order and wildcard changes. Counter changes alone are separate from configuration changes. Never assume an absent rule was fixed or a past acceptance is still valid.
+
+The tools are local static modules with no request API or analytics. Keep the three page policies in the HTML and _headers synchronized. When changing an asset, refresh its SHA-256 query string (first ten hex digits), including in modules which import it, working up to the HTML pages. Tests use Node.js 24 and the native test runner. Smoke-test the three #demo links, encrypted file save and reopen, mapping cancellation, and the downloads after deployment.
+
+### Column matching and scoring
+
+The analyzer and comparison accept CSV and TSV including common Palo Alto and FortiGate column aliases, with an editable field preview. Select matching columns explicitly if labels are ambiguous. Source and destination are address columns. Zones and applications are contextual. Native configuration files, group expansion and traffic-path verification are outside the scope. The dashboard reports the percentage of checked rules without flags, rounded down. It omits a score when supporting fields are unavailable, warnings exist, rules are unassessed or no allow rule is eligible. Review decisions do not alter the original score. A high score cannot guarantee low risk.
+
+### Continuing a review
+
+Choose Save review to download an encrypted .frr file. It includes the entire source, including extra columns, mappings, decisions, notes and next review dates. Store the passphrase separately. There is no recovery mechanism. The browser uses Web Crypto with PBKDF2-SHA-256 and AES-GCM. A saved review opens locally via Resume a review. Rerunning the original data on the current UTC day can reopen a decision when flags change or a review date arrives. The exported CSV and Excel trackers include reviewer-entered notes and dates and are unencrypted. Handle all downloads as confidential.
+
+## Analyzer maintenance
 
 Share [the interactive demo](https://firewallriskreview.com/analyzer#demo) to open the 12 fictional rules directly. The link never includes visitor data. **New analysis** clears the example and removes the fragment. The request form opens separately so visitors can refer to the results. Leaving or refreshing the analyzer clears imported data.
 
@@ -20,7 +36,7 @@ The sample contains 12 rows with 10 assessed and 7 flagged (2 high, 3 medium, 2 
 
 The analyzer assigns High review priority to enabled allow rules with an unrestricted source and an explicit RDP name or port 3389 token. The port suggests the service but cannot prove its identity or external reachability. Public HTTPS has its own review guidance. Denied and disabled rows are excluded.
 
-Open a flagged rule to select a review status. The choice stays in the current tab and is included in exported reports and trackers. Excel offers a dropdown and a decision guide. CSV retains the decision as text. An approved design, a verified fix and an authorized acceptance of remaining risk are separate outcomes. Selecting a status never changes the finding, acts as approval or alters a firewall.
+Open a flagged rule to select a review status. The choice stays in the current tab until the reviewer saves a copy. It is included in exported reports and trackers. Excel offers a dropdown and a decision guide. CSV retains the decision as text. An approved design, a verified fix and an authorized acceptance of remaining risk are separate outcomes. Selecting a status never changes the finding, acts as approval or alters a firewall.
 
 ## Services and inquiries
 

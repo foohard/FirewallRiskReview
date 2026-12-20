@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare Firewall Policies | Firewall Risk Review</title>
+  <meta name="description" content="Compare two firewall rule exports in your browser. Review changes, check previous risk decisions and print an executive summary for your next meeting.">
+  <link rel="canonical" href="https://firewallriskreview.com/compare">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/analyzer.css?v=508dba9c48">
+  <link rel="stylesheet" href="/compare.css?v=eb6e7d4a1b">
+  <link rel="stylesheet" href="/mapping.css?v=6f2c2c3b3e">
+  <script type="module" src="/compare.js?v=0c3bd3212c"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to comparison</a>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span>Firewall Risk Review</a>
+    <nav aria-label="Tools"><a class="plain how" href="/rule-checker">Check one rule</a><a class="outline" href="/analyzer">Analyzer</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <section id="start">
+      <div class="row lead">
+        <div><p class="eyebrow"><span></span> Free tool · Runs in your browser</p>
+        <h1>Compare <em>firewall policies</em></h1>
+        <p class="lede">What changed since your last review? We’ll show you which rules changed, where access may have expanded and which decisions to revisit.</p></div>
+        <button class="sample" id="demo" disabled>Try a sample comparison <span aria-hidden="true">→</span></button>
+      </div>
+      <noscript>Enable JavaScript to compare your rules locally.</noscript>
+      <div id="inputs" hidden translate="no">
+        <div class="columns">
+
+          <section class="panel source" aria-labelledby="prior-title">
+            <div class="row"><h2 id="prior-title"><small>01</small> Previous export</h2><button class="plain" id="prior-clear">Clear<span class="sr"> previous export</span></button></div>
+            <label for="prior-file">Choose a CSV or TSV file</label>
+            <input type="file" autocomplete="off" id="prior-file" accept=".csv,.tsv">
+            <label for="prior-text">Or paste previous rules with column headings</label>
+            <textarea id="prior-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Rule ID,Source,Destination,Service,Action&#10;301,Support hosts,Portal,TCP/3389,Allow"></textarea>
+          </section>
+          <section class="panel source" aria-labelledby="latest-title">
+            <div class="row"><h2 id="latest-title"><small>02</small> Current export</h2><button class="plain" id="latest-clear">Clear<span class="sr"> current export</span></button></div>
+            <label for="latest-file">Choose a CSV or TSV file</label>
+            <input type="file" autocomplete="off" id="latest-file" accept=".csv,.tsv">
+            <label for="latest-text">Or paste current rules with column headings</label>
+            <textarea id="latest-text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Rule ID,Source,Destination,Service,Action&#10;301,Any,Portal,TCP/3389,Allow"></textarea>
+          </section>
+        </div>
+        <details class="tracker">
+          <summary>Add a previous remediation tracker <span>(optional)</span></summary>
+          <p>Use the previous analyzer CSV tracker (up to 5,000 rows and 32 MiB) with “Include rule names and IDs” enabled. We check earlier decisions against the previous policy. We never carry approvals forward.</p>
+          <div class="row"><input type="file" aria-label="Previous tracker CSV" id="tracker" accept=".csv" autocomplete="off"><button class="plain" id="no-tracker">Remove tracker</button></div>
+        </details>
+        <div class="row runbar">
+          <label class="opt"><input type="checkbox" id="map" autocomplete="off"> Review both column mappings before comparing</label>
+          <button class="primary" id="run">Compare policies <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <p class="scope">Use two exports from the same policy. Each needs Source, Destination, Service and Action, plus a stable Rule ID or a unique Name for matching. Each policy file can contain up to 5,000 rows and 2 MiB. We process CSV and TSV files locally. Remove sensitive details first.</p>
+        <p class="scope">Only have one file? <a class="link" href="/analyzer">Analyze one policy</a></p>
+      </div>
+    </section>
+    <section id="report" hidden translate="no" aria-labelledby="title">
+      <div class="row reporttop"><div><p class="eyebrow" id="kind"></p><h2 tabindex="-1" id="title">Firewall policy comparison</h2></div>
+        <div class="actions"><button class="outline" id="reset">New comparison</button><button class="primary" id="print">Print summary / Save PDF</button></div>
+      </div>
+      <div id="stats" class="stats"></div>
+      <p id="overview"></p>
+      <div class="panel briefing">
+        <h3>Executive summary</h3>
+        <p id="brief"></p><ul id="tasks"></ul>
+        <p id="decisions"></p>
+      </div>
+      <details id="trend-details">
+        <summary>Compare finding counts</summary>
+        <table class="trend-table">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Previous</th><th scope="col">Current</th><th scope="col">Change</th></tr></thead>
+          <tbody id="trend-rows"></tbody>
+        </table>
+        <p>Each row counts rules, so one rule may appear in several categories. A dash means there wasn’t enough information to count. Check differences in coverage before interpreting a trend.</p>
+      </details>
+      <p id="limitations">We compare the mapped fields and relative rule order. “Missing” means absent from the current export. Confirm the scope and change record before closing an item. This comparison cannot verify traffic paths, object contents or effective access.</p>
+      <details class="notice" id="notes"><summary>Matching and coverage</summary><div id="warnings"></div></details>
+      <div class="panel list-panel">
+        <div class="tools row">
+          <h3 id="list">Rule changes</h3>
+          <div class="filters"><input type="search" id="search" placeholder="Search rules" aria-label="Search by rule name, ID, source, destination or service" spellcheck="false" autocomplete="off">
+            <select id="filter" aria-label="Filter changes">
+              <option value="all">All rows</option><option value="changed">Changed</option><option value="added">New</option>
+              <option value="missing">Missing</option><option value="manual">Unmatched</option><option value="unchanged">Unchanged</option>
+              <option value="prior">Revisit decisions</option><option value="unknown">Unassessed</option><option value="high">High priority now</option><option value="delta">Different findings</option>
+            </select>
+          </div>
+        </div>
+        <div class="rule-header" aria-hidden="true"><span>Rule</span><span>Result</span><span>What to check</span></div>
+        <div id="rows"></div>
+        <div class="page row"><p id="count" role="status"></p><div class="actions"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
+      </div>
+      <div class="row runbar">
+        <label class="opt"><input type="checkbox" id="identify" autocomplete="off"> Include rule names and IDs in the CSV</label>
+        <button class="outline" id="csv">Download changes CSV</button>
+      </div>
+      <p class="scope">The CSV includes every row, its findings, earlier decisions and changed field names. Raw addresses and service fields are omitted. Keep your downloads secure.</p>
+      <aside class="expert row"><div><h3>Would you like an independent review?</h3><p>We can compare your policies with your team and follow up on exceptions each quarter. The form opens separately and receives none of your comparison data.</p></div>
+        <a href="/pilot#governance" class="outline" rel="noopener noreferrer" target="_blank">Discuss ongoing reviews ↗</a></aside>
+    </section>
+  </main>
+  <footer class="wrap row"><span>© 2026 Firewall Risk Review</span><div><a href="/rule-checker">Check one rule</a><a href="/privacy">Privacy</a></div></footer>
+</body>
+</html>

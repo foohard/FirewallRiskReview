@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://firewallriskreview.com/privacy">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=5314f2bf18">
+  <link rel="stylesheet" href="/styles.css?v=d37bbe72fb">
   <script src="/app.js?v=4567f7d01b" defer></script>
 </head>
 <body>
@@ -18,11 +18,13 @@
     <a class="back-link" href="/">← Back to Firewall Risk Review</a>
     <h1>How we handle your information</h1>
     <p class="caption">Privacy notice · Updated December 19, 2026</p>
-    <p>You can try our analyzer and read our sample reports without giving us your name or email address. If you hire us to review your firewall rules, we’ll agree on how to handle the information for that review separately.</p>
+    <p>You can use our free tools and read our sample reports without giving us your name or email address. If you hire us to review your firewall rules, we’ll agree on how to handle the information for that review separately.</p>
     <h2>What stays in your browser?</h2>
-    <p>When you use our <a href="/analyzer">free analyzer</a>, your browser reads the file you select or the rows you paste. We don’t receive your rules, searches, results or review decisions. The analyzer doesn’t save them to browser storage. The page blocks analytics scripts and outbound data connections. Cloudflare still handles the requests needed to load the page and its files.</p>
-    <p>We recommend using a browser you trust and removing sensitive information before you start. Choosing <strong>New analysis</strong> clears your results and review decisions. Any files you downloaded or information you copied to the clipboard remain on your device.</p>
-    <p>Your downloads include the review status you selected and identify rules by line number unless you also choose to include rule names. Findings may identify a service such as Remote Desktop. Keep the files and any approval details you add to your tracker in a secure location. Our <a href="/#sample">public sample report and tracker</a> use fictional data.</p>
+    <p>The <a href="/rule-checker">rule checker</a>, <a href="/analyzer">analyzer</a> and <a href="/compare">policy comparison</a> run on your device. We don’t receive your rules, trackers, searches, results, decisions, notes or passphrases. These tools do not save your work in browser storage. Their pages block analytics scripts and outbound data connections. Cloudflare handles the requests needed to load the pages and their files.</p>
+    <p>Use a browser you trust. Remove confidential information before you start. Clearing a tool or leaving the page clears the review in that tab. Copies you downloaded, printed or placed on the clipboard remain under your control.</p>
+    <h2>What happens when you save a review?</h2>
+    <p>If you choose Save review in the analyzer, your browser creates an encrypted .frr file containing the entire source export, including unmapped columns, your column matches, review decisions, notes and next review dates. Resume a review opens this file locally and checks the rules again. Store the file in an approved location and keep your passphrase separately. We can’t recover either one.</p>
+    <p>Reports, spreadsheets, comparison files and ticket text are separate from the encrypted review. These outputs can include sensitive information. Trackers include your decision notes and next review dates. Names and IDs are optional in tracker exports. The rule checker can include endpoints and justification if you select that option. Check all output before you share it. Our <a href="/#sample">public samples</a> use fictional data.</p>
     <h2>What do we receive when you contact us?</h2>
     <p>Our form asks for your name, work email and organization type. You can also tell us which services interest you, roughly how many rules you have, how often you want a review, your organization’s name and the firewall you use. You can include a short message. Opening the form from the analyzer doesn’t transfer your rules, findings, counts or decisions. We use those details to understand what you need and to respond. Sending us a request doesn’t add you to a marketing list.</p>
     <p>Keep passwords, firewall exports, IP addresses and confidential information out of your initial email or form submission. We’ll agree with you on how to transfer any files we need for the review.</p>

@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { analyze } from '../../analyzer-core.js';
+import { analyzeMapped, resolveMapping, cancelMapping } from '../../mapping.js';
+import { renderDashboard, executiveReport } from '../../dashboard.js';
+import { saveReview, openReview, MAX_REVIEW } from '../../local-review.js';
 import { htmlReport,csvTracker,excelTracker,trackerStatuses } from '../../analyzer-export.js';
 
 const source = name => readFileSync(new URL('../../'+name,import.meta.url),'utf8');
@@ -33,7 +35,7 @@ function session(hash=''){
     click(){if(this.tag==='a')downloads.push([this.download,blobs.get(this.href)]);else return this.onclick?.();}
     setAttribute(key,value){this[key]=value;}
     showModal(){this.open=true;}
-    close(){this.open=false;}
+    close(){this.open=false;this.onclose?.();}
     focus(){}
     scrollIntoView(){}
     remove(){}
@@ -54,7 +56,8 @@ function session(hash=''){
     addEventListener(evt,handler){events[evt]=handler;},scrollTo(){}
   };
   const URL={createObjectURL(blob){const id='blob:local'+blobs.size;blobs.set(id,blob);return id;},revokeObjectURL(id){blobs.delete(id);}};
-  vm.runInNewContext(app,{document,window,analyze,htmlReport,csvTracker,excelTracker,trackerStatuses,Blob,TextDecoder,URL,setTimeout(){},fetch:()=>assert.fail('network call')});
+  nodes.dashboard.ownerDocument = document;
+  vm.runInNewContext(app,{document,window,renderDashboard,executiveReport,openReview,saveReview,MAX_REVIEW,cancelMapping,analyzeMapped,resolveMapping,htmlReport,csvTracker,excelTracker,trackerStatuses,Blob,TextDecoder,URL,setTimeout(){},fetch:()=>assert.fail('network call')});
   const click=id=>nodes[id].click();
   const input=(id,value)=>{nodes[id].value=value;nodes[id].oninput();};
   const upload=(...files)=>nodes.picker.onchange({target:{files}});
@@ -288,6 +291,41 @@ test('Reviewer decisions survive filtering and exports without suppressing the o
   input('search','');
   assert.equal(chooser().value,'Reviewed and risk accepted');
   assert.equal(n.live.textContent,'12 total rules, 7 flagged.');
-  click('reset');click('sample');
+  click('reset');assert.equal(n.discard.open,true);click('discard-ok');click('sample');
   assert.equal(chooser().value,'Open');
+});
+
+test('Dashboard, encrypted download, resume and tracker edits work together',async()=>{
+  const {n,click,paste,location,events,blobs,download}=session();
+  paste(header+'Private-Rule-A,Any,Admin,3389,Allow\nOffice,Staff,App,HTTPS,Allow');
+  assert.match(n.dashboard.textContent,/Withheld/);
+  const fields=n.rows.children[0].children[1].children.at(-1).children;
+  const select=fields.find(n=>n.tag==='select');
+  select.value='Reviewed and risk accepted';select.onchange();
+  const memo=fields.at(-1).children[0].children.at(-1);
+  memo.value='Private ticket';memo.oninput();
+  assert.match(await download('csv'),/Private ticket/);
+  assert.doesNotMatch(await download('executive'),/Private ticket|Private-Rule-A/);
+  click('save');
+  assert.equal(n.vault.open,true);
+  const pass='fictional phrase for unit tests';
+  n.password.value=pass;
+  await click('vault-submit');assert.match(n['vault-error'].textContent,/match/);
+  n.repeat.value=pass;
+  await click('vault-submit');
+  assert.equal(n.vault.open,false);
+  assert.equal(n.password.value,'');
+  const file=new File([[...blobs.values()].at(-1)],'local.frr');
+  assert.doesNotMatch(await file.text(),/Private ticket|Private-Rule-A/);
+  click('reset');assert.equal(n.report.hidden,true);
+  assert.equal(n.dashboard.textContent,'');
+  click('resume');
+  n['review-file'].files=[file];n.password.value=pass;
+  await click('vault-submit');
+  assert.match(n['session-note'].textContent,/Reopened/);
+  assert.match(n.rows.textContent,/Private-Rule-A/);
+  assert.match(await download('csv'),/Reviewed and risk accepted.*Private ticket/);
+  assert.equal(n.password.value,'');
+  assert.equal(location.hash,'');
+  events.pagehide();assert.equal(n.rows.textContent,'');
 });

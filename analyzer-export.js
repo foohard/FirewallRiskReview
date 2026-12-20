@@ -1,4 +1,4 @@
-// All exports are generated in memory. Only the optional name may come from a policy cell.
+// All exports are generated in memory. Names and IDs are opt-in. Tracker notes are explicitly entered by the reviewer.
 import { trackerXlsx, trackerStatuses } from './tracker-xlsx.js?v=fcb0a4d17d';
 export { trackerStatuses };
 const priorities = ['High', 'Medium', 'Low', 'Unassessed'];
@@ -14,7 +14,7 @@ function reviewItems(rows) {
       const unknown = row.state === 'unknown';
       return {
         line: row.line,
-        name: row.name,
+        name: row.name, id:row.id, memo:row.memo, nextDate:row.nextDate,
         status: trackerStatuses.includes(row.reviewStatus) ? row.reviewStatus : 'Open',
         priority: unknown ? 'Unassessed' : row.priority,
         findings: unknown ? [unclear] : row.findings
@@ -36,13 +36,13 @@ function csvCell(value) {
 }
 
 function trackerTable(result, includeNames) {
-  const table = [['Review date (UTC)', 'Dataset', 'Input line', ...(includeNames ? ['Rule name'] : []),
+  const table = [['Review date (UTC)', 'Dataset', 'Input line', ...(includeNames ? ['Rule name','Rule ID'] : []),
     'Review priority', 'Findings', 'Evidence', 'Next steps', 'Reviewer', 'Target date', 'Status', 'Decision and evidence',
     'Risk owner', 'Business justification', 'Compensating controls', 'Approval reference', 'Approval date', 'Next review date']];
   for (const item of reviewItems(result.rows)) {
     const list = field => item.findings.map(f => f[field]).join(' | ');
-    table.push([result.date, result.sample ? 'Sample' : 'Policy', String(item.line), ...(includeNames ? [plain(item.name)] : []),
-      item.priority, list('title'), list('reason'), list('next'), '', '', item.status, '', '', '', '', '', '', '']);
+    table.push([result.date, result.sample ? 'Sample' : 'Policy', String(item.line), ...(includeNames ? [plain(item.name),plain(item.id)] : []),
+      item.priority, list('title'), list('reason'), list('next'), '', '', item.status, plain(item.memo), '', '', '', '', '', plain(item.nextDate)]);
   }
   return table;
 }
@@ -56,7 +56,7 @@ export function csvTracker(result, includeNames = false) {
 export function excelTracker(result, includeNames = false) {
   const table = trackerTable(result, includeNames);
   const headings = table[0];
-  const first = ['Input line', ...(includeNames ? ['Rule name'] : []), 'Status', 'Review priority', 'Findings'];
+  const first = ['Input line', ...(includeNames ? ['Rule name','Rule ID'] : []), 'Status', 'Review priority', 'Findings'];
   const order = [...first, ...headings.filter(key => !first.includes(key))].map(key => headings.indexOf(key));
   return trackerXlsx(table.map(row => order.map(i => row[i])));
 }

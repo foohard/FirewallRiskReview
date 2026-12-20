@@ -1,0 +1,48 @@
+#dashboard {margin-block:16px}
+.dash-panel {background:linear-gradient(125deg,#0d2438,#0c1b2d);border:1px solid #2a485f;border-radius:14px}
+.dash-panel summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;gap:18px;padding:16px 21px;border-radius:14px;list-style:none}
+.dash-panel summary::-webkit-details-marker {display:none}
+.dash-panel summary:hover {background:#18354d55}
+.dash-metric {display:grid;gap:3px;color:#d5e5f6;font-size:.82rem;font-weight:550}
+.dash-metric + .dash-metric {border-left:1px solid #2b485f;padding-left:22px}
+.dash-metric strong {font-size:1.32rem;font-weight:680;line-height:1.26;color:var(--white);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dash-metric small {font-size:.74rem;color:var(--soft);font-weight:400}
+.dash-trigger {display:flex;gap:12px;align-items:center;color:var(--blue);font-weight:620;font-size:.855rem}
+.dash-trigger::after {content:'';width:7px;height:7px;margin-right:3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dash-panel[open] .dash-trigger::after {transform:rotate(225deg)}
+.dash-panel[open] .dash-open,.dash-close {display:none}
+.dash-panel[open] .dash-close {display:block}
+.dash-body {display:grid;grid-template-columns:1fr 1.15fr;gap:32px;padding:22px;border-top:1px solid #2a485f;font-size:.85rem;line-height:1.55}
+.dash-body h4 {margin-top:16px;font-size:.93rem}
+.dash-body p {margin-top:7px;color:#b2c6dc}
+.dash-body .dash-warning {color:#ffd084}
+.dash-body ol {color:#d4e6f7;margin:10px 0;padding-left:20px}
+.dash-body li {padding-left:3px}
+.dash-body li+li {margin-top:6px}
+.dash-body li::marker {color:var(--blue);font-weight:650}
+.dash-category {display:grid;grid-template-columns:1.35fr 1fr 5ch;gap:10px;align-items:center;text-align:left;min-height:44px;border-bottom:1px solid #2a485f;width:100%;padding:9px 1px}
+.dash-category:first-of-type {margin-top:8px}
+.dash-category:hover span {text-decoration:underline;text-underline-offset:4px}
+.dash-category b {font-variant-numeric:tabular-nums;text-align:right;color:var(--tone)}
+.dash-category progress {appearance:none;min-width:0;width:100%;height:7px;border:none;border-radius:8px;overflow:hidden;background:#253e54;accent-color:var(--tone)}
+.dash-category progress::-webkit-progress-bar {background:#253e54}
+.dash-category progress::-webkit-progress-value {background:var(--tone);border-radius:8px}
+.dash-category progress::-moz-progress-bar {background:var(--tone);border-radius:8px}
+@media(max-width:960px){
+  .dash-panel summary {grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .dash-trigger {grid-column:1/-1;justify-content:center;border-top:1px solid #2a485f;padding-top:10px}
+  .dash-body {gap:21px}
+}
+@media(max-width:760px){
+  .dash-body {grid-template-columns:100%;padding:16px}
+  .dash-panel summary {padding:14px;gap:11px}
+  .dash-metric + .dash-metric {padding-left:12px}
+  .dash-metric strong {font-size:1.06rem}
+}
+@media(max-width:520px){
+  .dash-panel summary {grid-template-columns:100%;gap:8px}
+  .dash-metric {grid-template-columns:1fr auto;align-items:center;gap:0 8px}
+  .dash-metric + .dash-metric {padding-left:0;border:0}
+  .dash-metric strong {font-size:.99rem;grid-column:2;grid-row:1/3}
+  .dash-metric small {font-size:.72rem}
+}
