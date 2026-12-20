@@ -79,7 +79,8 @@ function wipe() {
   page = 0;
   fileState(null);
   for (const id of ['paste','search']) $(id).value = '';
-  for (const id of ['stats','rows','coverage-body','breakdown','dataset','live','count','coverage-title']) $(id).replaceChildren();
+  for (const id of ['stats','rows','coverage-body','breakdown','dataset','live','count','coverage-title','expert-title','expert-context']) $(id).replaceChildren();
+  $('expert').hidden = $('larger-export').hidden = $('review-hint').hidden = true;
   $('names').checked = false;
   $('coverage').open = false;
   $('run').disabled = true;
@@ -105,23 +106,47 @@ function runAnalysis(data, sample = false) {
   $('results-title').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
+const number = n => n.toLocaleString('en-US');
+function reviewPrompt(active, flagged, high) {
+  $('review-hint').hidden = !flagged;
+  if (!active) return;
+  $('expert').hidden = false;
+  $('larger-export').hidden = current.rows.length <= 500;
+  let question, context;
+  if (flagged) {
+    question = flagged === 1 ? 'Does the flagged rule need to change?' :
+      'Which of the ' + number(flagged) + ' flagged rules' + (current.sample ? ' in this sample' : '') + ' need to change?';
+    if (!high) context = 'A flag alone doesn’t mean you should remove a rule.';
+    else if (flagged === 1) context = 'The analyzer marked it as high priority.';
+    else context = number(high) + (high === 1 ? ' is' : ' are') + ' high priority.';
+  } else {
+    question = 'Who still needs this access?';
+    context = 'The analyzer found no flags in the ' + (active === 1 ? 'rule' : number(active) + ' rules') + ' it checked.';
+  }
+  $('expert-title').textContent = question;
+  $('expert-context').textContent = context;
+}
 function summary() {
   const {rows, warnings, coverage, sample} = current;
   const count = state => rows.filter(r=>r.state === state).length;
   const active = count('active'), unknown = count('unknown'), skipped = rows.length - active - unknown;
   const flagged = rows.filter(r=>r.findings.length).length;
   $('dataset').textContent = sample ? 'Sample policy · Fictional data' : 'Your policy · Processed locally';
-  const stats = [['all','Total rules',rows.length],['flagged','Flagged rules',flagged],...priorities.slice(0,3).map(p=>[p,p+' priority',rows.filter(r=>r.priority === p).length])];
+  const byPriority = {High:0, Medium:0, Low:0};
+  for (const row of rows) if (row.priority !== 'None') byPriority[row.priority]++;
+  const stats = [['all','Total rules',rows.length],['flagged','Flagged rules',flagged],...Object.entries(byPriority).map(([p,n])=>[p,p+' priority',n])];
   for (const [id,label,value] of stats) {
     const btn = element('button',undefined,'stat ' + id);
     btn.dataset.filter = id;
-    btn.append(element('span',label),element('strong',value.toLocaleString('en-US')));
+    btn.append(element('span',label),element('strong',number(value)));
     btn.addEventListener('click',()=>{ $('search').value=''; $('filter').value=id; page=0; showRows(); });
     $('stats').append(btn);
   }
+  const exclusions = number(skipped) + ' disabled or denied · ' + number(unknown) + ' unassessed';
   $('breakdown').textContent = active ?
-    active + ' enabled allow ' + (active===1?'rule':'rules') + ' reviewed · ' + (active-flagged) + ' without flags · ' + skipped + ' disabled or denied · ' + unknown + ' unassessed' :
-    'There were no enabled allow rules with enough information to check. Each rule needs an action, source, destination and service.';
+    number(active) + ' enabled allow ' + (active===1?'rule':'rules') + ' checked · ' + number(active-flagged) + ' without flags · ' + exclusions :
+    'No rules checked · ' + exclusions + '. Choose New analysis and include enabled allow rules with a clear action, source, destination and service.';
+  reviewPrompt(active, flagged, byPriority.High);
   const missing = Object.keys(scopeLabels).filter(key=> !coverage[key]).map(key=>scopeLabels[key]);
   $('coverage-title').textContent = missing.length || warnings.length ? 'What the analyzer couldn’t check' : 'How to read these results';
   $('coverage').open = !active || !!unknown || (!flagged && !!(missing.length || warnings.length));
@@ -129,7 +154,7 @@ function summary() {
   if (missing.length) $('coverage-body').append(element('p', 'Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer can’t verify those details.'));
   for (const warning of warnings) $('coverage-body').append(element('p',warning));
   $('coverage-body').append(element('p','Each rule counts once at its highest priority. Select a rule to see what the analyzer found and what we recommend checking. A rule with no flags may still allow more access than your team needs.'));
-  $('live').textContent = rows.length + ' total rules, ' + flagged + ' flagged.';
+  $('live').textContent = number(rows.length) + (rows.length === 1 ? ' total rule, ' : ' total rules, ') + number(flagged) + ' flagged.';
 }
 function reviewControl(r, label) {
   const panel = element('div', undefined, 'decision');
@@ -210,7 +235,7 @@ function showRows() {
   const start = page * pageSize;
   $('rows').replaceChildren(...rows.slice(start,start+pageSize).map(renderRule));
   if (!size) $('rows').append(element('p','No rules match this selection. Try another filter or search.','empty'));
-  $('count').textContent = size ? (start+1)+'–'+Math.min(start+pageSize,size)+' of '+size+' rules' : '0 rules';
+  $('count').textContent = size === 1 ? '1 rule' : size ? (start+1)+'–'+Math.min(start+pageSize,size)+' of '+size+' rules' : '0 rules';
   $('prev').disabled = page===0;
   $('next').disabled = start+pageSize>=size;
   $('prev').parentElement.hidden = size<=pageSize;

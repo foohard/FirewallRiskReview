@@ -22,6 +22,16 @@ The analyzer assigns High review priority to enabled allow rules with an unrestr
 
 Open a flagged rule to select a review status. The choice stays in the current tab and is included in exported reports and trackers. Excel offers a dropdown and a decision guide. CSV retains the decision as text. An approved design, a verified fix and an authorized acceptance of remaining risk are separate outcomes. Selecting a status never changes the finding, acts as approval or alters a firewall.
 
+## Services and inquiries
+
+The homepage compares the free analyzer, a professional review starting at $1,500 for one export of up to 500 rules, and ongoing governance by agreement. The five-business-day delivery target applies to the base professional review after scope and information are complete.
+
+Links to `/pilot#review`, `/pilot#governance` and `/pilot#msp` suggest one editable service. The analyzer links only to a fixed destination. It passes no rule data, counts or decisions. Review requests can include optional service choices, estimated size and preferred frequency. The API validates these selections and stores readable labels with any notes in the existing D1 `message` column. No migration or alert changes are required.
+
+For a professional review, agree on the scope and a secure transfer method before collecting the export. Request only the supporting business context and usage evidence the review needs. Document assumptions, unknowns, recommended changes and what the customer should test. Keep risk acceptance with the customer's authorized owner.
+
+For ongoing governance, agree on scope, schedule, retention and price separately. Establish a baseline, compare later exports and work with the customer to recertify access. Revisit unresolved findings and expiring exceptions. Deliver an updated tracker and a summary of changes each cycle. The form starts an inquiry only. It does not enroll a customer, schedule work, charge a payment method or monitor their firewall.
+
 ## Contact options
 
 Set the production variable `CONTACT_EMAIL` to a monitored address that may be published. This enables direct email even when the database form is disabled. The Pages form stores inquiries. A separate scheduled Worker sends a reference and a private dashboard link to the operator.

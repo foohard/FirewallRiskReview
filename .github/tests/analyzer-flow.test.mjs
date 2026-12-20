@@ -88,14 +88,75 @@ test('Both pilot links preserve the analyzer tab with no data in the destination
   const links = html.match(/<a\b[^>]*href="\/pilot[^"]*"[^>]*>.*?<\/a>/g);
   assert.equal(links.length,2);
   for(const link of links) {
-    assert.match(link,/href="\/pilot"/);
+    assert.match(link,/href="\/pilot#review"/);
     assert.match(link,/target="_blank"/);
     assert.match(link,/rel="noopener noreferrer"/);
-    assert.match(link,/opens in a new tab/);
   }
+  assert.match(links[0],/opens in a new tab/);
+  assert.match(links[1],/aria-describedby="review-privacy">Request a professional review/);
+  assert.match(html,/id="review-privacy">Opens in a new tab\. Your rules and results stay here\./);
+  assert.match(html,/id="stats"[\s\S]+id="breakdown"[\s\S]+id="expert"[\s\S]+id="rows"/);
+  assert.match(html,/\$1,500<\/strong> for one export of up to 500 rules/);
   const pilotIntro=source('pilot.html').split('id="sample-fallback"')[0];
   assert.match(pilotIntro,/five business days/);
   assert.match(pilotIntro,/Firewall_Risk_Review_Tracker\.csv/);
+});
+test('The review prompt uses the original rule totals, never search, filter or individual finding counts',()=>{
+  const {n,click,input,paste,events}=session('#demo');
+  assert.equal(n.expert.hidden,false);
+  assert.match(n['expert-title'].textContent,/7 flagged rules in this sample/);
+  assert.match(n['expert-context'].textContent,/2 are high priority/);
+  assert.match(n.breakdown.textContent,/10 enabled allow rules checked · 3 without flags · 2 disabled or denied/);
+  n.stats.children.find(b=>b.dataset.filter==='High').click();
+  input('search','Migration');
+  assert.equal(n.rows.children.length,1);
+  assert.match(n['expert-context'].textContent,/2 are high priority/);
+  click('reset');
+  assert.equal(n.expert.hidden,true);
+  assert.equal(n['expert-title'].textContent,'');
+  paste(header+'Private,Any,Any,RDP,Allow\nOther,Any,Portal,HTTPS,Allow\nUnknown,A,B,T,Maybe\nDefault,Any,Any,Any,Deny');
+  assert.match(n['expert-title'].textContent,/2 flagged rules/);
+  assert.doesNotMatch(n['expert-title'].textContent,/sample|Private/);
+  assert.match(n['expert-context'].textContent,/1 is high priority/);
+  assert.match(n.breakdown.textContent,/2 enabled allow rules checked · 0 without flags · 1 disabled or denied · 1 unassessed/);
+  assert.equal(n['review-hint'].hidden,false);
+  events.pagehide();
+  assert.equal(n['expert-title'].textContent,'');
+  assert.equal(n['expert-context'].textContent,'');
+});
+test('Review wording follows single, clean, unassessed and skipped rules without giving false reassurance',()=>{
+  const {n,paste,click}=session();
+  paste(header+'Private,Any,Portal,RDP,Allow');
+  assert.match(n['expert-title'].textContent,/the flagged rule need/);
+  assert.match(n['expert-context'].textContent,/marked it as high priority/);
+  assert.equal(n.live.textContent,'1 total rule, 1 flagged.');
+  assert.equal(n.count.textContent,'1 rule');
+  click('reset');
+  paste(header+'Public,Any,Portal,HTTPS,Allow');
+  assert.match(n['expert-context'].textContent,/flag alone/);
+  assert.doesNotMatch(n['expert-context'].textContent,/high priority/);
+  click('reset');
+  paste(header+'Allowed,A,B,T,Allow\nInvalid,A,B,T,Unknown\nBlocked,A,B,T,Deny');
+  assert.match(n['expert-context'].textContent,/no flags in the rule it checked/);
+  assert.match(n.breakdown.textContent,/1 enabled allow rule checked · 1 without flags · 1 disabled or denied · 1 unassessed/);
+  assert.equal(n['review-hint'].hidden,true);
+  assert.equal(n.coverage.open,true);
+  click('reset');
+  paste(header+'Blocked,A,B,T,Deny\nInvalid,A,B,T,Unknown');
+  assert.match(n.breakdown.textContent,/No rules checked · 1 disabled or denied · 1 unassessed/);
+  assert.equal(n['review-hint'].hidden,true);
+  assert.equal(n.expert.hidden,true);
+  assert.equal(n['expert-context'].textContent,'');
+  assert.equal(n.coverage.open,true);
+});
+test('The scope note uses all exported rows, including skipped rules',()=>{
+  const {n,paste,click}=session();
+  for(const count of [500,501,5000]){
+    paste(header+'Portal,A,B,T,Allow\n'+'Default,Any,Any,Any,Deny\n'.repeat(count-1));
+    assert.equal(n['larger-export'].hidden,count<=500);
+    assert.match(n['expert-context'].textContent,/no flags in the rule it checked/);
+    click('reset');
+  }
 });
 test('Offline application has local resources, strict CSP, no telemetry or persistence APIs',()=>{
   assert.match(html,/connect-src 'none'/);

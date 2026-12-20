@@ -159,8 +159,15 @@ dd{unicode-bidi:plaintext}
 .page{padding:14px 23px;border-top:1px solid var(--line)}
 .page button{font-size:.78rem;padding:7px 11px;min-height:34px}
 .empty{padding:25px;text-align:center}
-.expert{padding:22px 24px;background:#0d2439;border:1px solid #25425c;margin:22px 0 16px;border-radius:14px}
-.expert p{margin-top:5px}
+.expert{padding:18px 22px;background:linear-gradient(115deg,#0e2b40,#0d1e33);border:1px solid #28516b;margin:16px 0;border-radius:14px;gap:24px}
+.expert h3{line-height:1.35}
+.expert p{margin-top:5px;line-height:1.55;color:#b4c9dd}
+.expert strong{color:#def6ff;font-weight:600}
+.expert-action{display:grid;gap:7px;flex:0 0 275px;text-align:center}
+.expert-action .outline{color:#98e3ff;background:#0b3049;border-color:#357b9c;white-space:normal}
+.expert-action .outline:hover{border-color:#64cdff;background:#113e5d}
+.expert-action small{font-size:.78rem;color:#a7bfd6;line-height:1.4;text-wrap:balance}
+.scope{margin-top:16px}
 .scope .link{margin-left:5px}
 @media(max-width:960px){
   .wrap{width:calc(100% - 58px)}
@@ -189,7 +196,8 @@ dd{unicode-bidi:plaintext}
   .checks h2{margin-top:0}
   .check-list{gap:16px}
   .reporttop,.tools,.expert{flex-direction:column;align-items:stretch}
-  .expert .outline{align-self:start}
+  .expert{gap:13px}
+  .expert-action{flex-basis:auto;max-width:100%}
   .stats{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:22px}
   .stat{grid-column:span 2;gap:6px}
   .stat:nth-child(-n+2){grid-column:span 3}

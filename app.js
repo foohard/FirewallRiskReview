@@ -15,6 +15,29 @@
   const heading = document.getElementById("request-title");
   const fallback = document.getElementById("sample-fallback");
   const contact = document.getElementById("contact-fallback");
+  const services = Array.from(document.querySelectorAll('input[name="services"]'));
+  const requestedService = new Map([
+    ["#review", "review"],
+    ["#governance", "governance"],
+    ["#msp", "msp"]
+  ]).get(window.location.hash);
+
+  // Preserve restored choices when someone returns to the form.
+  if (requestedService && !services.some(choice => choice.checked)) {
+    const preset = services.find(choice => choice.value === requestedService);
+    if (preset) preset.checked = true;
+  }
+  for (const choice of services) {
+    choice.addEventListener("change", () => {
+      if (!choice.checked) return;
+      for (const other of services) {
+        if (choice !== other && (choice.value === "unsure" || other.value === "unsure")) {
+          other.checked = false;
+        }
+      }
+    });
+  }
+
   let config = null;
   let widgetId = null;
   let verificationToken = "";
@@ -127,6 +150,9 @@
       company: String(values.get("company") || "").trim(),
       companyType: String(values.get("company_type") || ""),
       platform: String(values.get("platform") || "").trim(),
+      services: values.getAll("services"),
+      ruleCount: String(values.get("ruleCount") || ""),
+      frequency: String(values.get("frequency") || ""),
       message: String(values.get("message") || "").trim(),
       website: String(values.get("website") || ""),
       turnstileToken: verificationToken

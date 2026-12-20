@@ -4,6 +4,23 @@ const PRODUCTION_HOSTS = ["firewallriskreview.com", "www.firewallriskreview.com"
 const COMPANY_TYPES = new Set([
   "MSP", "MSSP", "Security consultant", "Internal IT/security team", "Other",
 ]);
+const SERVICES = new Map([
+  ["review", "Independent firewall risk review"],
+  ["optimization", "Optimization and least privilege"],
+  ["audit", "Audit readiness"],
+  ["migration", "Migration and policy cleanup"],
+  ["governance", "Ongoing firewall governance"],
+  ["msp", "MSP/MSSP reviews"],
+  ["unsure", "Unsure, seeking advice"],
+]);
+const RULE_COUNTS = new Map([
+  ["1-100", "1–100"], ["101-500", "101–500"], ["501-1000", "501–1,000"],
+  ["1001-5000", "1,001–5,000"], ["5001+", "5,001+"], ["unsure", "Unsure"],
+]);
+const FREQUENCIES = new Map([
+  ["once", "One-time"], ["quarterly", "Quarterly"], ["semiannual", "Every six months"],
+  ["annual", "Annually"], ["unsure", "Unsure"],
+]);
 
 class RequestError extends Error {
   constructor(status, code, message) {
@@ -120,6 +137,29 @@ function textField(data, key, max, required = false) {
   return value;
 }
 
+// Keep the original inbox schema and preserve notes from older form clients.
+function inquiryMessage(data) {
+  const { services = [], ruleCount = "", frequency = "" } = data;
+  if (!Array.isArray(services) || services.length > SERVICES.size
+    || services.some((key) => !SERVICES.has(key)) || new Set(services).size !== services.length
+    || (services.includes("unsure") && services.length !== 1)
+    || (ruleCount !== "" && !RULE_COUNTS.has(ruleCount))
+    || (frequency !== "" && !FREQUENCIES.has(frequency))) {
+    throw new RequestError(400, "invalid_fields", "Check your service, rule count and review frequency selections.");
+  }
+  const details = [];
+  if (services.length) details.push("Services — " + services.map((key) => SERVICES.get(key)).join(", "));
+  if (ruleCount) details.push("Estimated rules — " + RULE_COUNTS.get(ruleCount));
+  if (frequency) details.push("Preferred frequency — " + FREQUENCIES.get(frequency));
+  const notes = textField(data, "message", 2000);
+  if (!details.length) return notes;
+  const message = details.join("\n") + (notes ? "\n\nNotes\n" + notes : "");
+  if (message.length > 2000) {
+    throw new RequestError(400, "invalid_fields", "Shorten your notes and try again.");
+  }
+  return message;
+}
+
 function validateFields(data) {
   if (textField(data, "website", 500)) {
     throw new RequestError(400, "invalid_fields", "The inquiry could not be accepted. Refresh the page and try again.");
@@ -130,7 +170,7 @@ function validateFields(data) {
     company: textField(data, "company", 160),
     companyType: textField(data, "companyType", 60, true),
     platform: textField(data, "platform", 120),
-    message: textField(data, "message", 2000),
+    message: inquiryMessage(data),
     turnstileToken: textField(data, "turnstileToken", 2048, true),
   };
   if (!validEmail(fields.email) || !COMPANY_TYPES.has(fields.companyType)) {

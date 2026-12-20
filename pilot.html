@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Request a Firewall Risk Review</title>
-  <meta name="description" content="We review up to 500 rules from one firewall policy export for $1,500. Tell us about your firewall and what you would like us to review.">
+  <meta name="description" content="Request an independent firewall risk review starting at $1,500 or ask us about ongoing firewall governance for your organization or clients.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://firewallriskreview.com/pilot">
   <meta property="og:title" content="Request a Firewall Risk Review">
-  <meta property="og:description" content="We review your firewall rules, explain the risks and recommend changes. A review of up to 500 rules from one policy export costs $1,500.">
+  <meta property="og:description" content="Our professional review starts at $1,500 for up to 500 rules from one policy export. We also offer ongoing firewall governance.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://firewallriskreview.com/pilot">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=3fab7385f9">
-  <script src="/app.js?v=55d7df6913" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=5314f2bf18">
+  <script src="/app.js?v=4567f7d01b" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -23,22 +23,28 @@
     <a class="btn small-btn" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">Sample report <span aria-hidden="true">↗</span></a>
   </div></header>
   <main id="main" class="container pilot-page">
-    <a class="back-link" href="/#pilot">← What’s included in the review</a>
+    <a class="back-link" href="/#pilot">← What’s included in a professional review</a>
     <div class="request-layout">
-      <div>
-        <p class="overline">Firewall risk review · $1,500 USD</p>
-        <h1>How can we help your organization?</h1>
-        <p class="lead">Whether you’re preparing for an audit or trying to understand why a rule is still in place, tell us what you’d like us to look at.</p>
-        <p class="tool-note">We review up to 500 rules from one firewall policy export. We aim to send you the report within <strong>five business days</strong> once we agree on the scope and receive all the information we need.</p>
+      <div class="request-intro">
+        <p class="overline">Firewall risk review</p>
+        <h1>What would you like us to review?</h1>
+        <p class="lead">Tell us what you need. We’ll confirm what we’ll cover, how long it will take and what it will cost before we start.</p>
+        <p class="tool-note"><strong>Our professional review starts at $1,500 USD</strong> for up to 500 rules from one firewall policy export. We aim to send you the report within <strong>five business days</strong> once we agree on the scope and receive all the information we need.</p>
+        <p class="tool-note"><strong>For ongoing firewall governance,</strong> we’ll quote you based on how many policies you have and how often you’d like us to review them. We can review them quarterly, every six months or on a schedule that works for your team.</p>
+      </div>
+      <div class="request-details">
         <ul class="check-list">
-          <li>We’ll explain the main risks in a summary for management.</li>
-          <li>Your IT team will receive recommendations for each rule we flag and a remediation tracker. <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download>View the Excel sample with status options</a> or <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>download the CSV</a>.</li>
+          <li>We’ll explain the main risks to management and recommend which changes your IT team should prioritize.</li>
+          <li>We’ll give you a tracker to record what you’ve fixed and which risks your organization has accepted. View a sample in <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download>Excel</a> or <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>CSV</a>.</li>
           <li>If you manage firewalls for others, we can prepare the report under your company’s name.</li>
         </ul>
-        <div class="request-note"><strong>We don’t need your firewall configuration yet.</strong><p>Leave out passwords, IP addresses, firewall exports and confidential information about your organization or customers. We’ll agree on how to share the information before you send it.</p></div>
+        <div class="request-note"><strong>Keep your firewall configuration private.</strong><p>We don’t receive any rules or results from the free analyzer. We’ll agree on how to share the information we need before you send it.</p></div>
         <p class="tool-note">Want to check a few rules yourself? <a class="tool-link" href="/analyzer">Try our free analyzer</a>.</p>
       </div>
       <section class="card form-card" id="request" aria-labelledby="request-title">
+        <span class="request-anchor" id="review" aria-hidden="true"></span>
+        <span class="request-anchor" id="governance" aria-hidden="true"></span>
+        <span class="request-anchor" id="msp" aria-hidden="true"></span>
         <h2 id="request-title">What your report will look like</h2>
         <div id="sample-fallback">
           <p class="section-copy">We used four fictional rules to show you what we check and what we’d recommend.</p>
@@ -47,12 +53,24 @@
             <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download><span class="download-type">XLSX</span><span><strong>Download the Excel tracker</strong><span>Record each decision and the date of your next review.</span></span><span class="arrow" aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <p class="contact-fallback" id="contact-fallback" hidden>You can email us at <a id="contact-email" href="#request">our contact address</a>.</p>
+        <p class="contact-fallback" id="contact-fallback" hidden>You can email us at <a id="contact-email" href="#request">our contact address</a>. Leave out firewall configurations and confidential information.</p>
         <p id="availability-status" class="form-status" role="status" aria-live="polite" hidden></p>
         <noscript><p class="caption">You’ll need JavaScript to use this form.</p></noscript>
           <form id="inquiry-form" hidden action="/api/inquiries" method="post" aria-describedby="form-privacy">
             <fieldset id="inquiry-fields" disabled>
               <legend class="sr-only">Firewall review request</legend>
+              <fieldset class="service-options">
+                <legend>Which services interest you? <span>Choose any that apply (optional).</span></legend>
+                <div class="service-choices">
+                  <label><input type="checkbox" name="services" value="review">Independent firewall risk review</label>
+                  <label><input type="checkbox" name="services" value="optimization">Rule optimization and least privilege</label>
+                  <label><input type="checkbox" name="services" value="audit">Audit readiness</label>
+                  <label><input type="checkbox" name="services" value="migration">Migration and policy cleanup</label>
+                  <label><input type="checkbox" name="services" value="governance">Ongoing firewall governance</label>
+                  <label><input type="checkbox" name="services" value="msp">Client reviews for MSPs and MSSPs</label>
+                  <label><input type="checkbox" name="services" value="unsure">I’m not sure yet. I’d like your advice.</label>
+                </div>
+              </fieldset>
               <div class="form-grid">
                 <div><label for="name">Name <span class="required">(required)</span></label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
                 <div><label for="email">Work email <span class="required">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@company.com" required></div>
@@ -60,7 +78,32 @@
                 <div><label for="company-type">Organization type <span class="required">(required)</span></label><select id="company-type" name="company_type" required><option value="">Select one</option><option value="MSP">Managed service provider (MSP)</option><option value="MSSP">Managed security service provider (MSSP)</option><option value="Security consultant">Security consultant</option><option value="Internal IT/security team">Internal IT or security team</option><option value="Other">Other</option></select></div>
               </div>
               <div><label for="platform">Which firewall do you use? <span class="optional">(optional)</span></label><input id="platform" name="platform" maxlength="120" placeholder="For example, Palo Alto, Fortinet or Cisco"></div>
-              <div><label for="message">What would you like us to review? <span class="optional">(optional)</span></label><textarea id="message" name="message" rows="4" maxlength="2000" placeholder="We have about 300 rules and want to review vendor access before our next audit."></textarea><p class="field-help">A rough rule count is helpful. Leave out configuration details and confidential information. Up to 2,000 characters.</p></div>
+              <div class="form-grid">
+                <div>
+                  <label for="rule-count">Estimated rule count <span class="optional">(optional)</span></label>
+                  <select id="rule-count" name="ruleCount">
+                    <option value="">Select a range</option>
+                    <option value="1-100">1–100</option>
+                    <option value="101-500">101–500</option>
+                    <option value="501-1000">501–1,000</option>
+                    <option value="1001-5000">1,001–5,000</option>
+                    <option value="5001+">5,001 or more</option>
+                    <option value="unsure">I’m not sure</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="frequency">Review frequency <span class="optional">(optional)</span></label>
+                  <select id="frequency" name="frequency">
+                    <option value="">Select a frequency</option>
+                    <option value="once">One time</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="semiannual">Every six months</option>
+                    <option value="annual">Annually</option>
+                    <option value="unsure">I’m not sure</option>
+                  </select>
+                </div>
+              </div>
+              <div><label for="message">Anything else we should know? <span class="optional">(optional)</span></label><textarea id="message" name="message" rows="3" maxlength="1500" aria-describedby="message-help" placeholder="We’d like to review vendor access before our next audit."></textarea><p class="field-help" id="message-help">Leave out IP addresses, passwords, firewall rules and confidential information. Up to 1,500 characters.</p></div>
               <div class="honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <div id="verification" class="verification"></div>
               <p id="form-privacy" class="form-privacy">We’ll use your details to respond to your request. Read our <a href="/privacy">privacy notice</a>.</p>

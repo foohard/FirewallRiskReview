@@ -39,3 +39,107 @@ html{scroll-padding-top:94px}section[id]{scroll-margin-top:0}
 @media(max-width:930px){.nav-links{gap:12px}.nav-links>a[href="#process"]{display:none}}
 @media(max-width:820px){.hero-copy h1{font-size:clamp(2.05rem,7.1vw,3.05rem)}}
 @media(max-width:600px){.hero-copy h1{font-size:clamp(1.95rem,8.3vw,2.6rem);text-wrap:pretty}.hero{padding-block:35px}.preview-heading .file-mark{display:none}.hero-copy .caption{font-size:.82rem}.preview-intro{font-size:.9rem}.finding p{font-size:.86rem}.hero-actions{margin-top:21px}.nav-inner{gap:8px}.footer-inner{gap:14px}}
+
+/* Service comparison and review schedule */
+.hero-copy .lead + .lead { margin-top: 1rem; color: #d5e5f3 }
+.hero-links { display:flex; gap:10px 19px; flex-wrap:wrap; margin-top:20px; font-size:.87rem }
+.hero-links a { color:var(--accent); text-decoration:underline; text-underline-offset:4px }
+.hero-actions .btn { padding-inline:16px; font-size:.92rem }
+.service-section { border-top:1px solid var(--line) }
+.comparison { margin-top:30px; overflow:hidden; background:#0d1b2c }
+.comparison table { width:100%; table-layout:fixed; border-spacing:0; line-height:1.45 }
+.comparison :is(th,td) { padding:12px 16px; text-align:center }
+.comparison tr > :first-child { width:36%; padding-inline:24px; text-align:left }
+.comparison thead th { padding-block:25px; vertical-align:top; font-size:1rem }
+.comparison thead th:first-child { vertical-align:bottom; font-size:1.15rem }
+.comparison .service-name { display:block; font-weight:650; line-height:1.35 }
+.comparison .service-price { display:block; margin-top:12px; font-weight:760; font-size:clamp(1.25rem,2.2vw,1.65rem); letter-spacing:-.035em }
+.comparison .service-scope { display:block; max-width:185px; margin:6px auto 16px; min-height:3em; font-weight:400; font-size:.84rem; color:var(--muted) }
+.comparison .service-brief { display:none }
+.comparison tr > :nth-child(3) { background:#112f45; border-inline:1px solid #2d627a }
+.comparison thead th:nth-child(3) { box-shadow:inset 0 3px var(--accent) }
+.comparison th:nth-child(3) .service-name, .comparison td { color:var(--accent) }
+.comparison tbody :is(th,td) { border-top:1px solid var(--line) }
+.comparison tbody th { font-size:.89rem; font-weight:460; color:#d5e5f3 }
+.comparison td { font-size:1.06rem; font-weight:bold }
+.comparison td.omitted { color:#7e94a9; font-weight:400 }
+.service-timing { margin-top:20px; font-size:.9rem; max-width:94ch }
+.service-timing strong { color:var(--text) }
+#sample .section-copy + .section-copy { margin-top:12px }
+#sample .section-copy:first-of-type { color:var(--text); font-weight:600 }
+#process, #governance { padding-top:12px }
+.governance-layout { display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,7vw,95px); align-items:center; padding:clamp(26px,4vw,52px) }
+.governance-layout .btn { margin-top:26px }
+.governance-details h3 { font-size:1.02rem }
+.governance-details h3:not(:first-child) { margin-top:20px; border-top:1px solid var(--line); padding-top:20px }
+.governance-details p { font-size:.91rem; margin-top:6px }
+@media(max-width:1050px) {
+  .comparison tr > :first-child { width:33%; padding-inline:16px }
+  .comparison :is(th,td) { padding-inline:9px }
+  .comparison .small-btn { font-size:.8rem; padding-inline:10px }
+  .comparison .service-name { min-height:2.7em; text-wrap:balance }
+  .governance-layout .btn { font-size:.88rem; padding-inline:12px }
+}
+@media(min-width:821px) and (max-width:930px) { .nav-links a[href="#providers"] { display:none } }
+@media(max-width:820px) {
+  .governance-layout { grid-template-columns:1fr; gap:32px }
+  .comparison.card { background:none; border:0; border-radius:0; overflow:visible }
+  .comparison :is(table,thead) { display:block }
+  .comparison thead tr { display:grid; grid-template-columns:1fr; gap:16px }
+  .comparison thead th:first-child,.comparison tbody { display:none }
+  .comparison thead th { display:block; text-align:left; padding:22px; background:var(--panel); border:1px solid var(--line); border-radius:16px }
+  .comparison thead th:nth-child(3) { background:#112f45; border-color:#2d627a }
+  .comparison .service-name { min-height:0; font-size:1.05rem }
+  .comparison .service-price { font-size:1.45rem; margin-top:7px }
+  .comparison .service-scope { margin:2px 0 0; max-width:none; min-height:0; font-size:.9rem }
+  .comparison .service-brief { display:block; margin:14px 0 18px; font-size:.92rem; line-height:1.65; font-weight:400; color:#d5e5f3 }
+  .comparison .small-btn { font-size:.9rem; padding-inline:16px }
+}
+@media(max-width:600px) {
+  .hero-links { gap:10px 16px; font-size:.81rem }
+  .governance-layout { padding:22px }
+  .governance-layout .btn, .comparison .small-btn { width:100% }
+}
+
+/* Review requests */
+.pilot-page .request-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-areas: "intro form" "details form" ". form";
+  grid-template-rows: auto auto 1fr;
+  row-gap: 0;
+}
+.request-intro {grid-area:intro}
+.request-intro strong {color:var(--text)}
+.request-details {grid-area:details}
+.pilot-page .form-card {grid-area:form;position:relative}
+.request-anchor {position:absolute;top:0;left:0}
+.service-options legend {padding:0;font-size:.92rem;font-weight:700;line-height:1.5}
+.service-options legend span {display:block;color:var(--muted);font-size:.82rem;font-weight:400}
+.service-choices {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.service-choices label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:9px 11px;
+  border:1px solid #3a4c63;
+  border-radius:9px;
+  background:#0b1728;
+  font-size:.83rem;
+  line-height:1.4;
+  font-weight:550;
+  cursor:pointer;
+}
+.service-choices label:last-child {grid-column:1 / -1}
+.service-choices label:hover,.service-choices label:focus-within {border-color:var(--accent)}
+.service-choices label:has(:checked) {border-color:var(--accent);background:rgba(85,204,246,.1);color:var(--text)}
+.service-choices input {margin:0;padding:0;flex:none;width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.service-choices input:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:820px) {
+  .pilot-page .request-layout {grid-template-columns:100%;grid-template-areas:"intro" "form" "details";grid-template-rows:auto;row-gap:24px}
+  .request-details .check-list {margin-top:0}
+}
+@media (max-width:600px),(min-width:821px) and (max-width:925px) {
+  .service-choices,.pilot-page .form-grid {grid-template-columns:100%}
+  .pilot-page input:not([type="checkbox"]),.pilot-page textarea,.pilot-page select {font-size:1rem}
+}

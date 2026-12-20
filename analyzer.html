@@ -10,8 +10,8 @@
   <link rel="canonical" href="https://firewallriskreview.com/analyzer">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/analyzer.css?v=248a44e4e6">
-  <script type="module" src="/analyzer.js?v=058e7ce759"></script>
+  <link rel="stylesheet" href="/analyzer.css?v=508dba9c48">
+  <script type="module" src="/analyzer.js?v=b7b68a443e"></script>
 </head>
 <body id="demo">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -34,7 +34,7 @@
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark">FR</span>Firewall Risk Review</a>
-      <nav aria-label="Main"><button class="plain how" data-guide>How it works</button><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Request a review<span class="sr"> (opens in a new tab)</span> <svg aria-hidden="true" class="tilt"><use href="#ic-arrow"/></svg></a></nav>
+      <nav aria-label="Main"><button class="plain how" data-guide>How it works</button><a class="outline" href="/pilot#review" target="_blank" rel="noopener noreferrer">Request a review<span class="sr"> (opens in a new tab)</span> <svg aria-hidden="true" class="tilt"><use href="#ic-arrow"/></svg></a></nav>
     </div>
   </header>
   <main class="wrap" id="main">
@@ -109,7 +109,18 @@
       </div>
       <div id="stats" class="stats"></div>
       <p id="breakdown"></p>
-      <p class="review-hint">Open a flagged rule to record your decision. Export the tracker before leaving to keep your changes.</p>
+      <section class="row expert" id="expert" aria-labelledby="expert-title" hidden>
+        <div>
+          <h3 id="expert-title"></h3>
+          <p><strong id="expert-context"></strong> Our security engineer reviews your business requirements and any traffic logs you provide. We explain which rules we recommend keeping, restricting or removing, and why.</p>
+          <p>Independent reviews start at <strong>$1,500</strong> for one export of up to 500 rules.<span id="larger-export" hidden> We’ll quote your larger export separately.</span></p>
+        </div>
+        <div class="expert-action">
+          <a class="outline" href="/pilot#review" target="_blank" rel="noopener noreferrer" aria-describedby="review-privacy">Request a professional review <svg class="tilt" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+          <small id="review-privacy">Opens in a new tab. Your rules and results stay here.</small>
+        </div>
+      </section>
+      <p class="review-hint" id="review-hint">Open a flagged rule to record your decision. Export the tracker before leaving to keep your changes.</p>
       <details class="notice" id="coverage"><summary id="coverage-title">What the analyzer checked</summary><div id="coverage-body"></div></details>
       <div class="panel list-panel">
         <div class="row tools">
@@ -121,7 +132,6 @@
         <div id="rows"></div>
         <div class="row page"><p id="count" role="status"></p><div class="actions"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
       </div>
-      <div class="row expert"><div><h3>Would you like us to review your firewall rules?</h3><p>For $1,500, a security engineer reviews up to 500 rules from one policy export. We give you a report and a remediation tracker. Your results stay in this tab when you contact us.</p></div><a class="outline" href="/pilot" target="_blank" rel="noopener noreferrer">Request a review<span class="sr"> (opens in a new tab)</span> <svg class="tilt" aria-hidden="true"><use href="#ic-arrow"/></svg></a></div>
       <p class="scope">These automated checks can’t tell you whether traffic can reach a system, who still needs access or whether you meet compliance requirements. <button class="link" data-guide>How it works</button></p>
     </section>
   </main>
