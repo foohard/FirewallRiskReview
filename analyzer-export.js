@@ -1,0 +1,139 @@
+// Both exports are generated in memory. Only the optional name may come from a policy cell.
+const priorities = ['High', 'Medium', 'Low', 'Unassessed'];
+const unclear = {
+  title: 'Unclear rule data',
+  reason: 'The action, status or scope could not be interpreted.',
+  next: 'Verify the action, enabled status, source, destination and service. Correct the export and repeat the analysis.'
+};
+
+function reviewItems(rows) {
+  return rows.filter(row => row.state === 'unknown' || row.findings.length)
+    .map(row => {
+      const unknown = row.state === 'unknown';
+      return {
+        line: row.line,
+        name: row.name,
+        priority: unknown ? 'Unassessed' : row.priority,
+        findings: unknown ? [unclear] : row.findings
+      };
+    })
+    .sort((a, b) => priorities.indexOf(a.priority) - priorities.indexOf(b.priority) || a.line - b.line);
+}
+
+// Keep a single line per field and remove invisible formatting controls, including bidi overrides.
+function plain(value) {
+  return String(value ?? '').replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').trim();
+}
+
+function csvCell(value) {
+  const text = plain(value);
+  // Protect formula-like text before CSV quoting, including full-width operators.
+  const guard = /^[=+@-]/u.test(text.normalize('NFKC').trimStart()) ? "'" : '';
+  return '"' + guard + text.replaceAll('"', '""') + '"';
+}
+
+export function csvTracker(result, includeNames = false) {
+  const lines = [];
+  const add = cells => lines.push(cells.map(csvCell).join(','));
+  add(['Review date (UTC)', 'Dataset', 'Input line', ...(includeNames ? ['Rule name'] : []),
+    'Review priority', 'Findings', 'Evidence', 'Next steps', 'Reviewer', 'Target date', 'Status', 'Decision and evidence']);
+  for (const item of reviewItems(result.rows)) {
+    const list = field => item.findings.map(f => f[field]).join(' | ');
+    add([result.date, result.sample ? 'Sample' : 'Policy', item.line, ...(includeNames ? [item.name] : []),
+      item.priority, list('title'), list('reason'), list('next'), '', '', 'Open', '']);
+  }
+  return '\uFEFF' + lines.join('\r\n') + '\r\n';
+}
+
+const entities = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+const escape = value => plain(value).replace(/[&<>"']/g, char => entities[char]);
+
+const reportStyle = `
+  *{box-sizing:border-box}
+  body{margin:0;background:#edf2f7;color:#1a3349;font:15px/1.55 system-ui,sans-serif}
+  main{margin:28px auto;padding:36px 44px;background:white;max-width:920px;border-top:5px solid #00759c;overflow-wrap:anywhere}
+  header,footer,.label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  header,footer{font-size:13px;color:#48607a}
+  header b{color:#0a6586;font-size:15px}
+  h1,h2,h3,p,ul{margin:0}
+  h1,h2,h3{color:#0c253f;line-height:1.2;letter-spacing:-.02em}
+  h1{font-size:30px;margin:28px 0 10px}
+  h2{font-size:19px;margin:24px 0 8px}
+  h3{font-size:16px;flex:1 1 180px}
+  ul{padding-left:20px}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 12px}
+  .metrics div{border-top:3px solid;padding:7px 10px;background:#f5f8fc;font-weight:600;font-size:13px}
+  .metrics b{display:block;font-size:25px;line-height:1.2}
+  .p0{color:#a12640}.p1{color:#8a5003}.p2{color:#096499}.p3{color:#495d71}
+  article{border:1px solid #cedbe5;border-radius:8px;margin-top:14px;padding:14px 18px}
+  .label{border-bottom:1px solid #dae5ee;padding-bottom:8px}
+  .label strong{font-size:13px}
+  .finding{margin-top:10px}
+  .finding p{margin-top:2px}
+  .note{color:#405a70;font-size:14px;margin-top:6px}
+  footer{margin-top:24px;border-top:1px solid #ccd9e6;padding-top:12px}
+  @media screen and (max-width:640px){main{margin:0;padding:22px 16px}.metrics{grid-template-columns:1fr 1fr}}
+  @page{margin:16mm}
+  @media print{
+    body{background:white;font-size:10pt;line-height:1.4}
+    main{margin:0;padding:8pt 0 0;max-width:none}
+    h1{font-size:21pt;margin-top:16pt}h2{font-size:14pt}h3{font-size:11pt}
+    header,footer,.note,.metrics div,.label strong{font-size:9pt}
+    article{padding:8pt 10pt}
+    h1,h2,h3,.label{break-after:avoid}
+    .metrics,article,.finding{break-inside:avoid}
+    p,li{orphans:2;widows:2}
+  }
+`;
+
+function itemMarkup(item, includeNames) {
+  const name = includeNames && item.name ? ' · <bdi>' + escape(item.name) + '</bdi>' : '';
+  const findings = item.findings.map(f => `
+      <div class="finding"><b>${escape(f.title)}</b>
+      <p>${escape(f.reason)}</p><p><strong>Next step</strong> · ${escape(f.next)}</p></div>`).join('');
+  return `<article>
+    <div class="label"><h3>Line ${escape(item.line)}${name}</h3>
+    <strong class="p${priorities.indexOf(item.priority)}">${escape(item.priority)}</strong></div>
+    ${findings}
+  </article>`;
+}
+
+export function htmlReport(result, includeNames = false) {
+  const {rows, coverage, warnings} = result;
+  const items = reviewItems(rows);
+  const counts = priorities.map(priority => items.filter(item => item.priority === priority).length);
+  const flagged = counts[0] + counts[1] + counts[2];
+  const active = rows.filter(row => row.state === 'active').length;
+  const skipped = rows.length - active - counts[3];
+  const missing = ['logging', 'owner', 'justification', 'hits', 'expiry'].filter(key => !coverage[key]);
+  const gaps = [...warnings];
+  if (missing.length) gaps.push('The export lacks populated fields for ' + missing.join(', ') + '. Related checks were unavailable.');
+  const scope = !active ? 'No rules were eligible for these checks.' :
+    flagged ? `${flagged} of ${active} assessed allow ${active === 1 ? 'rule' : 'rules'} flagged for review.` :
+    'No findings on assessed allow rules within the available checks.';
+  const metrics = priorities.map((key, i) => `<div class="p${i}"><b>${counts[i]}</b>${key}</div>`).join('');
+  const findings = items.map(item => itemMarkup(item, includeNames)).join('\n');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firewall policy review${result.sample ? ' · Sample' : ''}</title>
+<style>${reportStyle}</style>
+</head>
+<body><main>
+<header><b>Firewall Risk Review</b><span>${result.sample ? 'Fictional sample' : 'Local analysis'} · ${escape(result.date)} UTC</span></header>
+<h1>Firewall policy review</h1>
+<p><strong>${scope}</strong></p>
+<div class="metrics">${metrics}</div>
+<p>${rows.length} imported · ${active} assessed · ${skipped} disabled or deny · ${counts[3]} unassessed</p>
+<p class="note">Each flagged rule counts once at its highest review priority. Unassessed rows need clarification.</p>
+<h2>Coverage and limits</h2>
+${gaps.length ? '<ul>' + gaps.map(gap => '<li>' + escape(gap) + '</li>').join('') + '</ul>' : ''}
+<p class="note">Checks use values from the export. They cannot resolve object groups, rule order, address translation or actual reachability. Confirm business need, dependencies and approvals before making changes.</p>
+${items.length ? '<h2>Items to review</h2><p class="note">Line numbers refer to the first line of each record in the original input, including the header in the count.</p>' + findings : ''}
+<footer><span>Firewall Risk Analyzer · Automated review</span><span>${includeNames ? 'Rule names included' : 'Rule names omitted'}</span></footer>
+</main></body>
+</html>`;
+}

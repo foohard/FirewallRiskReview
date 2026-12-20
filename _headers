@@ -10,3 +10,10 @@
 
 /downloads/Firewall_Risk_Review_Tracker.csv
   Content-Disposition: attachment; filename="Firewall_Risk_Review_Tracker.csv"
+
+/analyzer
+  Cache-Control: public, no-transform
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
