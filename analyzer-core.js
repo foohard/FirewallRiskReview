@@ -127,7 +127,7 @@ function review(row, coverage, gaps, today) {
   if (broad.length) {
     const several = broad.length > 1;
     add('scope', several ? 'High' : 'Medium', several ? 'Multiple broad fields' : 'Broad rule scope',
-      `The allow rule uses a broad value in ${broad.join(', ')}.`,
+      `The ${broad.length===3?'source, destination and service':broad.join(' and ')} ${several?'fields have unrestricted values':'field has an unrestricted value'}.`,
       'Confirm the intended endpoints and services with the owner. Check any other limits before proposing a narrower scope.');
   }
   if (coverage.expiry && !absent(row.expiry) && !/^(?:never|permanent|no expiry)$/i.test(row.expiry)) {

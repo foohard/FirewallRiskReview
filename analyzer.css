@@ -64,7 +64,9 @@ h1 em{color:var(--blue);font-style:normal}
 .modes [aria-pressed=true]{background:#1a334c;color:var(--white);border-color:#295273;box-shadow:0 2px 6px #03112180}
 .modes [aria-pressed=true] svg{color:var(--blue)}
 #file-pane,#paste-pane{flex:1}
-.drop{border-radius:12px;flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px dashed #42789c;background:radial-gradient(ellipse at center,#0e2a41b8,transparent 80%),#0a192a;min-height:233px;padding:23px 16px;transition:background .2s}
+.drop{border-radius:12px;flex:1;display:flex;flex-direction:column;min-width:0;align-items:center;justify-content:center;text-align:center;border:1.5px dashed #42789c;background:radial-gradient(ellipse at center,#0e2a41b8,transparent 80%),#0a192a;min-height:233px;padding:23px 16px;transition:background .2s}
+.drop:not(.chosen){cursor:pointer}
+.drop:not(.chosen):hover{border-color:var(--blue)}
 .drop.over,.drop.chosen{border-color:#60d6ff;background:#103049}
 .drop.chosen{padding-block:15px}
 .drop.chosen .file-art{display:none}
@@ -140,6 +142,7 @@ dialog p strong{color:#e3f2ff;font-weight:600}
 .rule[open] summary:after{transform:rotate(225deg)}
 .ruleid{display:grid;min-width:0}
 .ruleid strong{font-weight:600;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;unicode-bidi:plaintext}
+.rule[open] .ruleid strong{white-space:normal;overflow-wrap:anywhere}
 .ruleid small{color:var(--soft);margin-top:2px}
 .issue{color:#c8dbef}
 .badge{background:var(--pale,#20344a);color:var(--tone,#bfd1e1);font-size:.735rem;font-weight:660;border-radius:6px;justify-self:start;padding:4px 9px;white-space:nowrap}

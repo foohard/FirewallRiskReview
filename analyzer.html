@@ -51,13 +51,13 @@
       <div id="loader" role="status">Loading the local analyzer…</div>
       <div id="ready" hidden>
         <div class="workbench">
-          <section class="panel input" aria-labelledby="input-title">
+          <section class="panel input" aria-labelledby="input-title" translate="no">
             <div class="row">
               <h2 id="input-title">Import rules</h2>
               <button class="sample" id="sample"><svg aria-hidden="true"><use href="#ic-play"/></svg>Run sample</button>
             </div>
             <div class="modes" role="group" aria-label="Input method">
-              <button id="file-mode" aria-pressed="true" aria-controls="file-pane"><svg aria-hidden="true"><use href="#ic-upload"/></svg>Choose file</button>
+              <button id="file-mode" aria-pressed="true" aria-controls="file-pane"><svg aria-hidden="true"><use href="#ic-upload"/></svg>Import file</button>
               <button id="paste-mode" aria-pressed="false" aria-controls="paste-pane"><svg aria-hidden="true"><use href="#ic-paste"/></svg>Paste data</button>
             </div>
             <div id="file-pane">
@@ -78,7 +78,7 @@
               </div>
             </div>
             <div id="paste-pane" hidden>
-              <label for="paste">Paste comma- or tab-separated rows with a header.</label>
+              <label for="paste">Paste CSV or tab-separated rows with a header.</label>
               <textarea id="paste" translate="no" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Source,Destination,Service,Action&#10;Office,Portal,HTTPS,Allow"></textarea>
               <div class="row"><button class="plain" id="clear">Clear</button><button class="primary" id="run" disabled>Analyze rules <svg aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
             </div>
@@ -102,7 +102,7 @@
         <div class="privacy"><svg aria-hidden="true"><use href="#ic-lock"/></svg><p><strong>Processed on your device.</strong> Use a sanitized export. Your rules stay in this tab and are never uploaded.</p></div>
       </div>
     </div>
-    <section id="report" hidden aria-labelledby="results-title">
+    <section id="report" hidden aria-labelledby="results-title" translate="no">
       <div class="reporttop row">
         <div><p class="eyebrow" id="dataset"></p><h2 id="results-title" tabindex="-1">Review summary</h2></div>
         <div class="actions"><button class="outline" id="reset">New analysis</button><button class="primary" id="export"><svg aria-hidden="true"><use href="#ic-download"/></svg>Export report</button></div>
@@ -131,8 +131,9 @@
     <p>Use UTF-8 CSV or tab-separated text with a single header row. Include <strong>Source, Destination, Service, Action</strong>. Keep one rule per row. Quote fields containing commas. Use Allow or Deny for the action.</p>
     <p>Replace client names, addresses and internal labels with placeholders. Preserve wildcard values. Exclude credentials, keys, comments containing sensitive data and raw device configurations.</p>
     <h3>Optional fields</h3>
-    <p>Add Name, Enabled (Yes/No), Logging (Yes/No), Owner, Justification, Hits (whole number) or Expiry (YYYY-MM-DD). A blank expiry is allowed. Without an enabled column, allow rules are assumed active. Checks depend on available fields.</p>
+    <p>Add Name, Enabled (Yes/No), Logging (Yes/No), Owner, Justification, Hits (whole number) or Expiry (YYYY-MM-DD). A blank expiry is allowed. Expiry is evaluated at the end of the listed day in UTC. Without an enabled column, allow rules are assumed active. Checks depend on available fields.</p>
     <h3>How priority is assigned</h3>
+    <p>The scope check recognizes Any, All, * and explicit all-address or full-port ranges. It checks Source, Destination and Service separately. Named groups are treated as labels.</p>
     <p><strong>High</strong> means at least two unrestricted fields. <strong>Medium</strong> covers one unrestricted field, explicit logging gaps or an expired rule. <strong>Low</strong> covers missing ownership, missing justification or zero recorded hits. Each rule counts once at its highest priority.</p>
     <p>Only enabled allow rules receive findings. This is a deterministic review of exported values. It cannot resolve groups, exceptions, rule order, NAT or actual network paths. A zero hit count alone never justifies removal.</p>
     <button class="outline" id="template-guide"><svg aria-hidden="true"><use href="#ic-download"/></svg>Download CSV template</button>

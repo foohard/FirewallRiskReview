@@ -146,3 +146,18 @@ test('An outstanding read cannot overwrite a manual reset or a different selecti
   assert.equal(n.report.hidden,true);
   assert.equal(n.rows.children.length,0);
 });
+
+test('analyzer loads only local code, blocks connections and uses unique element IDs',()=>{
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size);
+  const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+  for (const rule of ["default-src 'none'","script-src 'self'","connect-src 'none'","form-action 'none'","frame-src 'none'"]) {
+    assert.ok(policy?.includes(rule));
+    assert.ok(source('_headers').split('\n/analyzer\n')[1].includes(rule));
+  }
+  assert.match(source('_headers'),/\/analyzer\n +Cache-Control: public, no-transform/);
+  assert.ok(!/<form\b|src="https?:/i.test(html));
+  for(const file of ['analyzer.js','analyzer-core.js','analyzer-export.js']){
+    assert.doesNotMatch(source(file),/\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|EventSource|localStorage|sessionStorage|indexedDB|innerHTML)\b/);
+  }
+});

@@ -55,7 +55,7 @@ test('matches only explicit broad scope tokens and classifies the maximum priori
     '0.0.0.0,office,sync,allow,true');
   assert.deepEqual(rows.map(r=>r.priority),['None','Medium','High','High','Medium','None']);
   assert.deepEqual(codes(rows[2]),['scope','logging']);
-  assert.match(rows[2].findings[0].reason,/source, destination/);
+  assert.match(rows[2].findings[0].reason,/source and destination/);
   for (const row of rows) for (const f of row.findings) {
     for (const k of ['code','priority','title','reason','next']) assert.ok(f[k]);
   }

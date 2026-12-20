@@ -124,7 +124,7 @@ function summary() {
     'No enabled allow rules could be reviewed. Check the actions, scope and status values in your export.';
   const missing = Object.keys(scopeLabels).filter(key=> !coverage[key]).map(key=>scopeLabels[key]);
   $('coverage-title').textContent = missing.length || warnings.length ? 'Review limits and missing data' : 'How to read these results';
-  $('coverage').open = !active || !!unknown;
+  $('coverage').open = !active || !!unknown || (!flagged && !!(missing.length || warnings.length));
   $('coverage').classList.toggle('limited',!!(missing.length || warnings.length));
   if (missing.length) $('coverage-body').append(element('p', 'Missing or empty fields include ' + missing.join(', ') + '. These checks have limited coverage.'));
   for (const warning of warnings) $('coverage-body').append(element('p',warning));
@@ -214,6 +214,9 @@ $('remove').onclick = ()=>{fileState(null);$('browse').focus();};
 for (const event of ['dragover','drop']) window.addEventListener(event,e=>{
   if (e.dataTransfer?.types.includes('Files')) e.preventDefault();
 });
+$('drop').onclick = e=>{
+  if (!selected && !e.target.closest('button')) $('picker').click();
+};
 $('drop').ondragover = e=>{ e.preventDefault(); $('drop').classList.add('over'); };
 $('drop').ondragleave = ()=>$('drop').classList.remove('over');
 $('drop').ondrop = e=>{ e.preventDefault(); $('drop').classList.remove('over'); choose(e.dataTransfer.files); };
