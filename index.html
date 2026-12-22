@@ -11,97 +11,205 @@
   <meta property="og:description" content="Use our free analyzer or have a security engineer review your firewall rules with your team. Compare services and read a sample report.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://firewallriskreview.com/">
-  <meta name="theme-color" content="#07111f">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=50ce197da7">
-  <script src="/app.js?v=e886802281" defer></script>
+  <meta name="theme-color" content="#081d49">
+  <meta property="og:image" content="https://firewallriskreview.com/review-shield.webp">
+  <meta property="og:image:alt" content="A blue shield protecting a stack of servers">
+  <link rel="icon" href="/favicon.svg?v=5a16fd67d9" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff" href="/dm-700Bold.woff?v=b728c16b07" crossorigin>
+  <link rel="stylesheet" href="/home.css?v=714a0b7910">
+  <script src="/home.js?v=53041d0088" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true">FR</span><span>Firewall Risk Review</span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Firewall Risk Review home"><img src="/favicon.svg?v=5a16fd67d9" width="36" height="40" alt="">Firewall Risk Review</a>
+      <button class="toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" hidden><svg class="icon menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg> <svg class="icon close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m-14 0L19 5"/></svg></button>
+      <nav id="navigation" aria-label="Main">
+        <details class="dropdown">
+          <summary>Free tools <svg class="icon down" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="pop">
+            <a href="/rule-checker"><svg class="icon checker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="16" rx="3"/><path d="M2 8h20m-15 5 2.5 2.5L15 10.8M8 22h8"/></svg> Single-rule checker</a>
+            <a href="/analyzer"><svg class="icon analyzer" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="15" height="19" rx="2.5"/><path d="M7 7h7m-7 4h3m-3 4h1m10.8 3.8L22 22"/><circle cx="15.8" cy="15.8" r="4.2" fill="var(--soft,white)"/></svg> Firewall Risk Analyzer</a>
+            <a href="/compare"><svg class="icon compare" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="12" rx="2"/><rect x="14" y="9" width="8" height="12" rx="2"/><path d="M14 4h6l-2-2m-8 18H4l2 2"/></svg> Policy comparison</a>
+          </div>
+        </details>
+        <a href="#sample">Sample review</a>
         <a href="#pilot">Services &amp; pricing</a>
-        <a href="#tools">Free tools</a>
-        <a href="#governance">Ongoing reviews</a>
         <a href="#providers">For MSPs</a>
-        <a class="btn small-btn" href="/analyzer">Free analyzer <span aria-hidden="true">↗</span></a>
+        <details class="dropdown">
+          <summary>Resources <svg class="icon down" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="pop">
+            <a href="/firewall-change-request-template"><svg class="icon file" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg> Change request template</a>
+            <a href="/firewall-rule-review-checklist"><svg class="icon calendar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="17" rx="3"/><path d="M3 9h18M8 2v4m8-4v4m-9 8 3 3 6-5"/></svg> Quarterly review checklist</a>
+            <a href="#faq"><svg class="icon people" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 3a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6"/></svg> Common questions</a>
+          </div>
+        </details>
+        <a class="mobile-review" href="/pilot#review">Request a review <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </nav>
+      <a class="btn head-btn" href="/pilot#review">Request a review <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </header>
-
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 id="hero-title">We analyze your firewall rules and <span>identify risks to your organization.</span></h1>
-          <p class="lead">You can check a proposed rule, review a firewall export or compare two policies for free. Your rules stay in your browser.</p>
-          <p class="lead">If you’d like a second opinion, our security engineer works with your team to understand who needs access, what you can restrict and which changes could interrupt your business.</p>
-          <div class="hero-actions">
-            <a class="btn" href="/analyzer">Analyze your rules for free <span aria-hidden="true">→</span></a>
-            <a class="btn secondary" href="/pilot#review">Request a professional review</a>
+      <div class="wrap hero-inner">
+        <div class="pitch">
+          <p class="eyebrow"><span></span>Independent firewall reviews</p>
+          <h1 id="hero-title">What do your<br>firewall rules<br><em>really allow?</em></h1>
+          <p class="intro">We review your firewall rules and give you a report that explains which rules to keep, restrict or remove.</p>
+          <div class="actions">
+            <a class="btn mint" href="/analyzer">Analyze rules for free <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            <a class="btn ghost" href="#sample"><svg class="icon play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.6v8.8l7-4.4z"/></svg> See an example</a>
           </div>
-          <p class="caption">Our free tools require no registration, email address or credit card.</p>
-          <div class="hero-links"><a href="/rule-checker">Check one rule</a><a href="/compare">Compare two policies</a><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">View a sample report</a></div>
+          <p class="privacy"><svg class="icon lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v1.5"/></svg> Your rules stay in your browser. No sign-up.</p>
         </div>
-
-        <aside class="card preview" aria-labelledby="preview-title">
-          <div class="preview-heading"><div><p class="overline">From our sample report</p><h2 id="preview-title">Is “Any” always a problem?</h2></div><span class="file-mark" aria-hidden="true">PDF</span></div>
-          <p class="preview-intro">Two rules in this example allow traffic from any source. We’d treat them differently.</p>
-          <div class="finding"><span class="priority-dot urgent" aria-hidden="true"></span><div><span class="finding-label">R-001 · Remote Desktop</span><h3>Should we allow RDP from any source?</h3><p>No. We recommend restricting Remote Desktop to approved administrative systems and blocking direct RDP from the internet. Remote users should connect through a managed gateway or VPN with multifactor authentication.</p></div></div>
-          <div class="finding"><span class="priority-dot evidence" aria-hidden="true"></span><div><span class="finding-label">R-004 · Public website</span><h3>Should your website be open to everyone?</h3><p>Yes, if the site is public. We recommend allowing only the required web traffic, isolating the public server in a DMZ and limiting its access to your internal network. We’d also verify DDoS protection and web application controls.</p></div></div>
-          <div class="preview-footer"><span>Four fictional rules</span><a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">Read the full sample <span aria-hidden="true">↗</span></a></div>
-        </aside>
+        <div class="art">
+          <div class="canvas" aria-hidden="true">
+            <img fetchpriority="high" src="/review-shield.webp?v=64ed1ab4dd" width="1536" height="1024" alt="">
+            <div class="light"></div>
+            <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+          </div>
+          <a class="float risk" href="/rule-checker#demo" aria-label="Open the sample Remote Desktop rule in the checker">
+            <span class="symbol"><svg class="icon alert" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 4.2a2 2 0 0 1 3.6 0l8 14A1.9 1.9 0 0 1 20 21H4a1.9 1.9 0 0 1-1.8-2.8ZM12 9v5m0 3v.1"/></svg></span><span><small>Sample rule</small><strong>RDP from any source</strong></span>
+          </a>
+          <a class="float score" href="/analyzer#demo" aria-label="Open the sample analysis of 12 rules">
+            <span class="symbol"><svg class="icon bars" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.7" d="M5 19v-5m7 5V5m7 14V9"/></svg></span><span><small>Sample analysis</small><strong>7 rules flagged</strong></span>
+          </a>
+          <button type="button" class="motion" aria-label="Pause animation" hidden><svg class="icon pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.7" d="M9 6v12m6-12v12"/></svg> <svg class="icon play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.6v8.8l7-4.4z"/></svg></button>
+        </div>
       </div>
     </section>
 
-    <section class="toolstrip container" id="tools" aria-labelledby="tools-title">
-      <h2 id="tools-title">What would you like to check?</h2>
-      <div class="grid-3">
-        <article><h3><a href="/rule-checker">One proposed rule <span aria-hidden="true">→</span></a></h3><p>See what to verify before approving access. Copy the assessment into a change ticket or save a PDF.</p><a class="tool-link" href="/rule-checker#demo">Try a vendor access request</a></article>
-        <article><h3><a href="/analyzer">Your firewall rules <span aria-hidden="true">→</span></a></h3><p>Check an export, review the dashboard and download a summary for management. Save your work and continue later.</p><a class="tool-link" href="/analyzer#demo">Try 12 sample rules</a></article>
-        <article><h3><a href="/compare">Changes since your last review <span aria-hidden="true">→</span></a></h3><p>Compare two exports. See which rules changed and which previously accepted risks need another look.</p><a class="tool-link" href="/compare#demo">See a quarterly comparison</a></article>
+    <section id="tools" class="block wrap" aria-labelledby="tools-title">
+      <div class="center"><p class="tag">Free tools</p><h2 id="tools-title">What would you like to check?</h2></div>
+      <div class="trio tools">
+        <article class="tile">
+          <div class="tool-face"><svg class="icon checker" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="16" rx="3"/><path d="M2 8h20m-15 5 2.5 2.5L15 10.8M8 22h8"/></svg></div>
+          <h3><a href="/rule-checker">Check one rule <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
+          <p>See what a proposed rule allows and what to ask before you approve the request.</p>
+          <a class="example" href="/rule-checker#demo">Try a vendor request <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </article>
+        <article class="tile">
+          <div class="tool-face"><svg class="icon analyzer" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="15" height="19" rx="2.5"/><path d="M7 7h7m-7 4h3m-3 4h1m10.8 3.8L22 22"/><circle cx="15.8" cy="15.8" r="4.2" fill="var(--soft,white)"/></svg></div>
+          <h3><a href="/analyzer">Analyze a policy <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
+          <p>Review a firewall export, prioritize findings and download a report and remediation tracker.</p>
+          <a class="example" href="/analyzer#demo">Try 12 sample rules <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </article>
+        <article class="tile">
+          <div class="tool-face"><svg class="icon compare" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="12" rx="2"/><rect x="14" y="9" width="8" height="12" rx="2"/><path d="M14 4h6l-2-2m-8 18H4l2 2"/></svg></div>
+          <h3><a href="/compare">Compare policies <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
+          <p>Compare two exports to see what changed and which accepted risks need another look.</p>
+          <a class="example" href="/compare#demo">See a quarterly comparison <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </article>
       </div>
-      <div class="guide-links" aria-label="Free resources">
-        <strong>Free resources for your team</strong>
-        <a class="tool-link" href="/firewall-change-request-template">Firewall change request template</a>
-        <a class="tool-link" href="/firewall-rule-review-checklist">Quarterly firewall rule review checklist</a>
+      <div class="resources">
+        <a href="/firewall-change-request-template"><svg class="icon file" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"/></svg> Firewall change request template <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        <a href="/firewall-rule-review-checklist"><svg class="icon calendar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="17" rx="3"/><path d="M3 9h18M8 2v4m8-4v4m-9 8 3 3 6-5"/></svg> Quarterly firewall review checklist <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
-
-    <section id="pilot" class="section service-section" aria-labelledby="pilot-title">
-      <div class="container">
-        <p class="overline">Services &amp; pricing</p>
-        <h2 id="pilot-title">How much help do you need?</h2>
-        <div class="comparison card">
-          <table aria-labelledby="pilot-title">
-            <thead>
-              <tr>
-                <th scope="col">What’s included</th>
-                <th scope="col" abbr="Free analyzer">
-                  <span class="service-name">Free analyzer</span>
-                  <span class="service-price">$0</span>
-                  <span class="service-scope">Run it yourself in your browser</span>
-                  <span class="service-brief">Check a rule or a policy, compare exports, download your summary and track fixes and accepted risks.</span>
-                  <a class="btn secondary small-btn" href="/analyzer">Use the analyzer</a>
-                </th>
-                <th scope="col" abbr="Professional review">
-                  <span class="service-name">Professional review</span>
-                  <span class="service-price">From $1,500</span>
-                  <span class="service-scope">One export with up to 500 rules</span>
-                  <span class="service-brief">We review the business need and available traffic records with your team, check for false positives and recommend specific access changes. You receive a management summary, prioritized findings and a tracker.</span>
-                  <a class="btn small-btn" href="/pilot#review">Request a review</a>
-                </th>
-                <th scope="col" abbr="Ongoing governance">
-                  <span class="service-name">Ongoing governance</span>
-                  <span class="service-price">Contact us</span>
-                  <span class="service-scope">A schedule we agree on with you</span>
-                  <span class="service-brief">We repeat the professional review, compare rule changes and confirm which access is still needed. We follow up on open findings and expiring exceptions and report progress to management.</span>
-                  <a class="btn secondary small-btn" href="#governance">How it works</a>
-                </th>
-              </tr>
-            </thead>
+    <section id="sample" class="block sample">
+      <div class="wrap duo">
+        <div class="sample-copy">
+          <p class="tag">Inside a review</p>
+          <h2>When is “Any” a&nbsp;problem?</h2>
+          <p>Your public website and your admin server both allow traffic from any source. We’d recommend a change to one of those rules.</p>
+          <p>Explore four examples from our sample report to see what we’d check with your team and why.</p>
+          <div id="deliverables" class="files">
+            <a href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26"><span>PDF</span>Read the sample report <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download><span>XLSX</span>Get the remediation tracker <svg class="icon download" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg></a>
+            <a href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>Download the tracker as a CSV</a>
+          </div>
+        </div>
+        <div class="viewer">
+          <div class="chooser" role="group" aria-label="Select a sample rule" hidden><button type="button" aria-pressed="true" aria-controls="finding-R-001">Remote Desktop</button>
+<button type="button" aria-pressed="false" aria-controls="finding-R-004">Public website</button>
+<button type="button" aria-pressed="false" aria-controls="finding-R-003">Vendor access</button>
+<button type="button" aria-pressed="false" aria-controls="finding-R-002">Internal traffic</button></div>
+          <div class="results" aria-live="polite" aria-atomic="true">
+            <article id="finding-R-001" class="finding urgent">
+              <div class="report-head"><span>R-001 &nbsp; / &nbsp; Remote Desktop</span><strong>Restrict access</strong></div>
+              <div class="pathway">
+                <div><svg class="icon globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Any source</span></div>
+                <div class="route"><b>TCP 3389</b><i></i></div>
+                <div><svg class="icon server" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2m0 11h.2M15 6.5h3m-3 11h3"/></svg><span>Admin server</span></div>
+              </div>
+              <h3>Who needs Remote Desktop access?</h3><p>The rule allows RDP from any source. We’d check whether the server is reachable from the internet, block direct internet RDP and limit access to approved administrators through a managed gateway or VPN with multifactor authentication.</p>
+            </article>
+            <article id="finding-R-004" class="finding intended" hidden>
+              <div class="report-head"><span>R-004 &nbsp; / &nbsp; Public website</span><strong>Expected access</strong></div>
+              <div class="pathway">
+                <div><svg class="icon globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Any source</span></div>
+                <div class="route"><b>TCP 443</b><i></i></div>
+                <div><svg class="icon server" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2m0 11h.2M15 6.5h3m-3 11h3"/></svg><span>Public website</span></div>
+              </div>
+              <h3>Your customers need to reach your website.</h3><p>Allowing HTTPS from any source makes sense here. We’d verify that the server sits in a segmented DMZ, confirm that it can reach only the internal systems it needs and check its DDoS protection and web application firewall.</p>
+            </article>
+            <article id="finding-R-003" class="finding verify" hidden>
+              <div class="report-head"><span>R-003 &nbsp; / &nbsp; Vendor access</span><strong>Confirm usage</strong></div>
+              <div class="pathway">
+                <div><svg class="icon globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Vendor VPN</span></div>
+                <div class="route"><b>TCP 1433</b><i></i></div>
+                <div><svg class="icon server" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2m0 11h.2M15 6.5h3m-3 11h3"/></svg><span>Database</span></div>
+              </div>
+              <h3>Zero hits. Can you remove the rule?</h3><p>Your vendor may only connect during scheduled maintenance. We’d check when the counter was reset and ask the application owner when the vendor last needed access. If it’s no longer needed, disable the rule with approval and monitor before removing it.</p>
+            </article>
+            <article id="finding-R-002" class="finding verify" hidden>
+              <div class="report-head"><span>R-002 &nbsp; / &nbsp; Internal traffic</span><strong>Narrow the scope</strong></div>
+              <div class="pathway">
+                <div><svg class="icon globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>Corporate</span></div>
+                <div class="route"><b>All services</b><i></i></div>
+                <div><svg class="icon server" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.2m0 11h.2M15 6.5h3m-3 11h3"/></svg><span>Production</span></div>
+              </div>
+              <h3>Does every device need every service?</h3><p>This rule lets the entire corporate network use any service across the production network. We’d identify the applications and ports your team uses, then recommend narrower rules to test in stages with a rollback plan.</p>
+            </article>
+          </div>
+          <div class="report-foot"><span>Fictional data</span><a href="/rule-checker">Check your own rule <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+    <section id="pilot" class="block wrap">
+      <div class="center pricing-heading">
+        <p class="tag">Services &amp; pricing</p>
+        <h2>Where can we help?</h2>
+        <p>Our analyzer can flag a rule with zero hits. Your application may only use it during a failover. We work with your team to verify what depends on that rule before recommending a change.</p>
+      </div>
+      <div class="trio plans">
+        <article class="plan">
+          <h3>Free analyzer</h3>
+          <p class="rate">$0</p><p>Run your own review in your browser.</p>
+          <ul>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Check rules and compare policies</li>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Save your review and resume later</li>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Track fixes and accepted risks</li>
+          </ul>
+          <a class="btn light" href="/analyzer">Open the analyzer <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article class="plan featured">
+          <h3>Professional review</h3>
+          <p class="rate"><small>From</small> $1,500</p><p>One export with up to 500 rules.</p>
+          <ul>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Work with a security engineer</li>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Verify access needs and traffic history</li>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Get a management summary, prioritized findings and a tracker</li>
+          </ul>
+          <a class="btn mint" href="/pilot#review">Request a review <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </article>
+        <article id="governance" class="plan">
+          <h3>Ongoing governance</h3>
+          <p class="rate">Custom quote</p><p>Quarterly, twice a year or on your schedule.</p>
+          <ul>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Review new and changed rules</li>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Revisit open findings and expiring exceptions with your team</li>
+            <li><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Report progress to management</li>
+          </ul>
+          <a class="btn light" href="/pilot#governance">Discuss ongoing reviews <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </article>
+      </div>
+      <details class="compare-plans">
+        <summary>Compare all features <svg class="icon down" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="matrix" tabindex="0" role="region" aria-label="Feature comparison">
+          <table>
+            <thead><tr><th scope="col">What’s included</th><th scope="col">Free analyzer</th><th scope="col">Professional review</th><th scope="col">Ongoing governance</th></tr></thead>
             <tbody>
               <tr><th scope="row">Automated rule checks, dashboard and policy comparison</th><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
               <tr><th scope="row">Downloadable report and remediation tracker</th><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td><td><span class="sr-only">Included</span><span aria-hidden="true">✓</span></td></tr>
@@ -117,80 +225,40 @@
             </tbody>
           </table>
         </div>
-        <p class="service-timing">For a professional review of up to 500 rules, we aim to deliver your report within <strong>five business days</strong> after we agree on the scope and receive the information we need. For larger exports or multiple firewalls, <a class="tool-link" href="/pilot#request">ask us for a quote</a>.</p>
-      </div>
-    </section>
-
-    <section id="request" class="section sample-section" aria-labelledby="sample-title">
-      <div id="sample" class="container sample-layout">
-        <div>
-          <h2 id="sample-title">Why would I pay for a review if the analyzer is free?</h2>
-          <p class="section-copy">The analyzer can flag a rule with zero hits. It can’t tell you what would stop working if you removed it.</p>
-          <p class="section-copy">Suppose you see no traffic on a rule for 90 days. Your application may only use it during a failover to your disaster recovery site. Removing the rule could prevent you from restoring service when you need it most.</p>
-          <p class="section-copy">We’d check when the counter was reset, review the last failover test with your team and confirm which systems need access. If the rule is still needed, we’ll explain how to limit it and what to test before you make a change.</p>
-        </div>
-        <div class="sample-downloads">
-          <a class="download-card" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26"><span class="download-type">PDF</span><span><strong>Read our sample report</strong><span>Our findings and recommendations for four fictional rules</span></span><span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="download-card" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download><span class="download-type">XLSX</span><span><strong>Download the Excel remediation tracker</strong><span>Choose a status for each rule and record approvals and follow-up dates.</span></span><span class="arrow" aria-hidden="true">↓</span></a>
-          <p class="caption">You can also <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>download the tracker as a CSV</a> without dropdowns.</p>
-          <p class="caption">You don’t need to provide your email address to see these examples.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="deliverables" class="section" aria-labelledby="deliverables-title">
-      <div class="container">
-        <div class="section-head"><div><h2 id="deliverables-title">What you receive from our professional review</h2></div><p>We write for the people who approve the work and the engineers who make the changes.</p></div>
-        <div class="grid-3">
-          <article class="card feature"><span class="item-number" aria-hidden="true">01</span><h3>A summary for management</h3><p>We explain which issues deserve attention first and how the access could affect your organization.</p><span class="format-tag">Executive summary</span></article>
-          <article class="card feature"><span class="item-number" aria-hidden="true">02</span><h3>Findings for your IT team</h3><p>For each rule we flag, we explain what it allows, why we flagged it and what your team should confirm before making a change.</p><span class="format-tag">Technical report</span></article>
-          <article class="card feature"><span class="item-number" aria-hidden="true">03</span><h3>A remediation tracker</h3><p>Your team can assign each finding to an owner, document a fix or record who accepted the remaining risk and when to review it again.</p><span class="format-tag">Excel with a Status dropdown · CSV</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="process" class="section" aria-labelledby="process-title">
-      <div class="container">
-        <div class="section-head"><div><h2 id="process-title">How we review your firewall rules</h2></div><p>We work from a copy of your rules. We don’t need to sign in to your firewall or make changes to your network.</p></div>
-        <ol class="grid-3 steps">
-          <li class="step"><span class="step-number" aria-hidden="true">1</span><h3>We agree on what to review</h3><p>We ask which firewall you use, how many rules you have and what prompted the review. We agree on how you’ll share the information before you send us anything confidential.</p></li>
-          <li class="step"><span class="step-number" aria-hidden="true">2</span><h3>We examine your rules</h3><p>We compare what each rule allows with the business reason for that access. If we need an application owner to confirm a dependency, we explain exactly what to ask.</p></li>
-          <li class="step"><span class="step-number" aria-hidden="true">3</span><h3>We send you our findings</h3><p>We tell you what we recommend changing and why. Your team decides which changes to approve, how to test them and when to put them in place.</p></li>
+      </details>
+      <div id="process" class="process duo">
+        <div><p class="tag">How we work</p><h2>What happens when you request a review?</h2>
+          <p>We work from a copy of your rules. We don’t need access to your firewall and we don’t make changes to your network.</p></div>
+        <ol>
+          <li><h3>We agree on the scope.</h3><p>Tell us which firewall you use, roughly how many rules you have and what prompted the review. We’ll agree on a secure way to share the export.</p></li>
+          <li><h3>We check what your applications need.</h3><p>We review the rules and available traffic records with your team. We’ll point out where we need an application owner to confirm a dependency.</p></li>
+          <li><h3>We send you our recommendations.</h3><p>For up to 500 rules, we aim to deliver your report within <strong>five business days</strong> of agreeing on the scope and receiving the information we need.</p></li>
         </ol>
       </div>
     </section>
-
-    <section id="governance" class="section" aria-labelledby="governance-title">
-      <div class="container card governance-layout">
+    <section id="providers" class="providers">
+      <div class="wrap duo">
         <div>
-          <p class="overline">Ongoing firewall governance</p>
-          <h2 id="governance-title">Who follows up after the review?</h2>
-          <p class="section-copy">A vendor needed access for 30 days. Six months later, is the rule still there? We can review your firewall rules with you every quarter, twice a year or on a schedule that works for your team.</p>
-          <a class="btn" href="/pilot#governance">Discuss ongoing firewall governance <span aria-hidden="true">→</span></a>
+          <p class="tag">For MSPs and MSSPs</p>
+          <h2>Our review, under your company’s name.</h2>
+          <p>If you manage firewalls for customers, we can review their rules and prepare a report with your branding. Your team presents the findings and manages the changes.</p>
+          <a class="btn mint" href="/pilot#msp">Discuss a client review <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
-        <div class="governance-details">
-          <h3>What changed?</h3>
-          <p>We compare each new export with the previous one, identify new or modified rules and work with your team to confirm which access is still needed.</p>
-          <h3>What’s still open?</h3>
-          <p>We revisit outstanding fixes with your team and flag exceptions that are due to expire. Your risk owners decide whether to renew or close them.</p>
-          <h3>What can we show management and auditors?</h3>
-          <p>We update your tracker and summarize what your team resolved, what still needs attention and how the findings have changed since the last review.</p>
+        <div class="sheets" aria-hidden="true">
+          <div class="paper">
+            <div><span><svg class="icon people" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 3a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6"/></svg> Your company</span>Sample</div>
+            <strong>Firewall rule review</strong>
+            <div class="figure"><i></i><span><b></b><b></b><b></b></span></div>
+            <div class="lines"></div>
+          </div>
+          <div class="stamp"><svg class="icon check" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5 11-11"/></svg> Reviewed</div>
         </div>
       </div>
     </section>
-
-    <section id="providers" class="section sample-section" aria-labelledby="providers-title">
-      <div class="container sample-layout">
-        <div><p class="overline">For MSPs and MSSPs</p><h2 id="providers-title">We can prepare the report under your company’s name.</h2></div>
-        <div><p>If you manage firewalls for your customers, we can review their rules and prepare the report using your branding. Your team presents the findings to your customer and manages any changes you agree on.</p>
-          <p class="tool-note"><a class="tool-link" href="/pilot#msp">Ask us about a review for your customer</a></p></div>
-      </div>
-    </section>
-
-    <section class="section faq-section" aria-labelledby="faq-title">
-      <div class="container faq-layout">
-        <div><h2 id="faq-title">Questions you may have</h2><p class="section-copy">Have a question about your firewall? <a class="tool-link" href="/pilot#request">Contact us</a>.</p></div>
-        <div class="faq-list">
+    <section id="faq" class="block wrap duo faq">
+      <div><p class="tag">Common questions</p><h2>What else would you like to know?</h2>
+        <p>Have a question about your firewall? <a class="tool-link" href="/pilot#request">Contact&nbsp;us</a>.</p></div>
+      <div class="faq-list">
           <details><summary>Can I save a review and finish it later?</summary><p>Yes. In the <a class="tool-link" href="/analyzer">analyzer</a>, choose Save review. Your browser downloads an encrypted .frr file that includes your original export. Keep it secure. Use Resume a review with your passphrase to continue. We can’t retrieve the file or recover your passphrase.</p></details>
           <details><summary>Do you receive my rules when I request a review?</summary><p>No. The analyzer keeps your rules and results in your browser. Opening our request form doesn’t send us your file, findings or rule count. You choose which details to share on the form.</p></details>
           <details><summary>Do I have to use the free analyzer first?</summary><p>No. You can <a class="tool-link" href="/pilot#review">request a professional review</a> directly. If your team can investigate the findings and document the decisions on its own, the <a class="tool-link" href="/analyzer">free analyzer</a> may be all you need.</p></details>
@@ -204,10 +272,20 @@
           <details><summary>Will you change our firewall rules?</summary><p>No. We provide recommendations. Your team confirms the business need, approves changes and takes care of testing, implementation and rollback planning.</p></details>
           <details><summary>Can we give the report to our own customers?</summary><p>Yes. If you’re a service provider, we can agree on the branding and format with you before we begin. Your team handles the conversation with your customer.</p></details>
         </div>
+    </section>
+    <section id="request">
+      <div class="wrap">
+        <h2>Need a second opinion?</h2>
+        <a class="btn" href="/pilot#review">Request a review <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
   </main>
-
-  <footer class="footer"><div class="container footer-inner"><p>© <span data-year>2026</span> Firewall Risk Review</p><a href="/pilot#request">Contact us</a><a href="/privacy">Privacy</a></div></footer>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Firewall Risk Review home"><img src="/favicon.svg?v=5a16fd67d9" width="36" height="40" alt="">Firewall Risk Review</a>
+      <div><a href="#tools">Free tools</a><a href="/pilot#request">Contact us</a><a href="/privacy">Privacy</a></div>
+      <p>© <span data-year>2026</span> Firewall Risk Review</p>
+    </div>
+  </footer>
 </body>
 </html>
