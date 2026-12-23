@@ -41,7 +41,9 @@
     }
   });
 
+  one('[data-year]').textContent = new Date().getFullYear();
   const chooser = one('.chooser');
+  if (!chooser) return;
   const options = Array.from(chooser.querySelectorAll('button'));
   chooser.addEventListener('click', event => {
     const active = event.target.closest('button');
@@ -58,5 +60,4 @@
     motion.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
   });
   motion.hidden = false;
-  one('[data-year]').textContent = new Date().getFullYear();
 })();

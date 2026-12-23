@@ -91,3 +91,28 @@ The form stays disabled until the production hostname, keys, binding and table a
 SELECT created_at, reference, company_type, status
 FROM inquiries ORDER BY created_at DESC LIMIT 50;
 ```
+
+## Measuring organic demand
+
+The homepage and public guides point to /firewall-rule-review-service, /msp-firewall-reviews and /quarterly-firewall-rule-review. The latter links to a printable report based on the same fictional exports as the comparison demo. /zero-hit-firewall-rules answers the operational question behind many cleanup reviews. Keep the live sitemap current when adding or retiring a resource.
+
+The quarterly quote link uses /pilot#quarterly. It suggests ongoing governance and a quarterly schedule when there are no existing choices. The customer can edit either. Asking for a quote never starts a subscription or grants access to a firewall.
+
+The public pages post only predefined page and action codes to /api/interest. Each type of action counts once per page load. No counter runs on /analyzer, /rule-checker or /compare. The script suppresses counting for browsers signaling DNT or GPC and sends only the site origin as the request referrer. It classifies a small set of search hosts in the browser without sending their names, referrer URLs or queries. Page loads may include bots, staff and repeat visits. Privacy settings and blocked requests can undercount. There is no cross-page identity or attribution. A tool click is not a completed analysis. A search referrer does not prove the visit was unpaid. Use Search Console for actual Google search impressions and clicks.
+
+On the first accepted event the Worker initializes a daily counter and two private reporting views in the existing D1 binding. No public read API is available. There are no customer identifiers in the daily counter. The Worker does not alter the inquiries schema. An analytics outage must not block a quote. Open D1 Studio on the bound database to inspect these views.
+
+```sql
+SELECT * FROM acquisition_28d;
+SELECT * FROM interest_by_page_28d ORDER BY quote_clicks DESC, search_entries DESC;
+SELECT * FROM interest_daily ORDER BY day DESC, page, action LIMIT 100;
+```
+
+The rolling period uses UTC today and the preceding 27 dates. The counts_since field shows the first day public counts were available. The same period can include older inbox submissions from before counters went live. Skip launch-day QA traffic when benchmarking. Saved requests come from the actual inbox. Quarterly requests and self-reported search are indicators based on the optional lines in the saved message. Check them against genuine inquiries. Tests, spam and duplicates can appear. A form start means focus in the inquiry form, and an email click cannot confirm delivery.
+
+### Weekly review
+
+1. In Search Console, review indexing and compare non-brand search clicks and impressions by landing page and query. Inspect an important missing page before rewriting it. Keep /pilot for contact, with the primary pricing answer on /firewall-rule-review-service.
+2. In D1 compare tool, sample and quote interest by page. If engaged pages rarely generate quote clicks, improve the nearby offer. If many forms start with no genuine inquiries, verify mobile, validation and delivery before adding traffic.
+3. Review genuine requests privately. Mark an inquiry qualified only after confirming a buyer, a real scope and a plausible timeline. Confirm the source in the reply if unknown. Count a sale only once the first payment is received. Reconcile by request reference privately, keeping payment records outside this public repository. Closed can mean won or lost.
+4. Offer a one-time baseline when a buyer has only one export. For a quarterly quote, separate that initial review from the recurring scope, evidence, delivery dates, per-cycle price and next review date. Agree on each item before work starts. Do not treat a past acceptance as automatic renewal.

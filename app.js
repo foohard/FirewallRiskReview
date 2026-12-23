@@ -19,22 +19,43 @@
   const requestedService = new Map([
     ["#review", "review"],
     ["#governance", "governance"],
+    ["#quarterly", "governance"],
     ["#msp", "msp"]
   ]).get(window.location.hash);
 
   // Preserve restored choices when someone returns to the form.
   if (requestedService && !services.some(choice => choice.checked)) {
     const preset = services.find(choice => choice.value === requestedService);
-    if (preset) preset.checked = true;
+    if (preset) {
+      preset.checked = true;
+      const frequency = document.getElementById("frequency");
+      if (window.location.hash === "#quarterly" && !frequency.value) {
+        frequency.value = "quarterly";
+      }
+    }
   }
+  const schedule = document.getElementById("frequency");
+  const picker = document.getElementById("service-picker");
+  const summary = document.getElementById("service-summary");
+  function updateServiceLabel() {
+    const chosen = services.filter(service => service.checked);
+    const label = chosen.length === 1 ? chosen[0].labels?.[0]?.textContent.trim() : "";
+    const quarterly = chosen.length === 1 && chosen[0].value === "governance" && schedule.value === "quarterly";
+    summary.textContent = quarterly ? "Quarterly firewall review · Edit" : label ? label + " · Edit"
+      : chosen.length ? chosen.length + " services selected · Edit" : "Choose a service (optional)";
+  }
+  schedule.addEventListener("change", updateServiceLabel);
+  picker.open = !services.some(choice => choice.checked);
+  updateServiceLabel();
   for (const choice of services) {
     choice.addEventListener("change", () => {
-      if (!choice.checked) return;
+      if (!choice.checked) { updateServiceLabel(); return; }
       for (const other of services) {
         if (choice !== other && (choice.value === "unsure" || other.value === "unsure")) {
           other.checked = false;
         }
       }
+      updateServiceLabel();
     });
   }
 
@@ -122,7 +143,7 @@
         return;
       }
 
-      heading.textContent = "Tell us about your firewall";
+      heading.textContent = "Get a quote by email";
       fallback.hidden = true;
       availability.textContent = "We’re getting the form ready…";
       availability.hidden = false;

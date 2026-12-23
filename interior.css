@@ -107,3 +107,16 @@
 @media screen and (prefers-reduced-motion: reduce) {
   .btn:hover { transform: none }
 }
+@media screen {
+  .pilot-page #service-picker{border:1px solid #456789;border-radius:12px;background:#0b2038;padding:13px 15px}
+  .pilot-page #service-picker summary{cursor:pointer;color:#7aefda;font-size:.93rem;font-weight:650;line-height:1.55}
+  .pilot-page #service-picker .service-options{margin-top:15px}
+  .pilot-page #service-picker summary:focus-visible{outline:2px solid #62d6ff;outline-offset:3px}
+  .pilot-page .form-card .field-help{color:#b7cbe1}
+}
+@media screen {
+  .pilot-page #service-picker summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pilot-page #service-picker summary::-webkit-details-marker{display:none}
+  .pilot-page #service-picker summary::after{content:"";border:solid currentColor;border-width:0 1.8px 1.8px 0;display:block;width:7px;height:7px;transform:rotate(45deg);flex:none;margin:0 2px 4px}
+  .pilot-page #service-picker[open] summary::after{transform:rotate(225deg);margin:4px 2px 0}
+}

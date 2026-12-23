@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Independent Firewall Rule Review Service | Firewall Risk Review</title>
+  <title>Request a Firewall Review Quote | Firewall Risk Review</title>
   <meta name="description" content="We review firewall rules with your team and recommend which to keep, restrict or remove. From $1,500 for one export of up to 500 rules. Request a quote.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://firewallriskreview.com/pilot">
@@ -14,8 +14,9 @@
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="/favicon.svg?v=5a16fd67d9" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=50ce197da7">
-  <script src="/app.js?v=e886802281" defer></script>
-  <link rel="stylesheet" href="/interior.css?v=e9df022c71">
+  <script src="/app.js?v=090d5b6784" defer></script>
+  <link rel="stylesheet" href="/interior.css?v=23f7796776">
+  <script src="/interest.js?v=7b3745eb76" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,26 +25,27 @@
     <a class="btn small-btn" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">Sample report <span aria-hidden="true">↗</span></a>
   </div></header>
   <main id="main" class="container pilot-page">
-    <a class="back-link" href="/#pilot">← What’s included in a professional review</a>
+    <a class="back-link" href="/firewall-rule-review-service">← What’s included in a professional review</a>
     <div class="request-layout">
       <div class="request-intro">
         <p class="overline">Firewall risk review</p>
-        <h1>Request an independent firewall rule review</h1>
-        <p class="lead">Tell us what you need. We’ll confirm what we’ll cover, how long it will take and what it will cost before we start.</p>
+        <h1>Request a firewall review quote</h1>
+        <p class="lead">Tell us what you need. We’ll email you to confirm the scope, timing and cost. You can request a quote without sharing an export or booking a call.</p>
         <p class="tool-note"><strong>Our professional review starts at $1,500 USD</strong> for up to 500 rules from one firewall policy export. We aim to send you the report within <strong>five business days</strong> once we agree on the scope and receive all the information we need.</p>
-        <p class="tool-note"><strong>For ongoing firewall governance,</strong> we’ll quote you based on how many policies you have and how often you’d like us to review them. We can review them quarterly, every six months or on a schedule that works for your team.</p>
+        <p class="tool-note"><strong>For <a class="tool-link" href="/quarterly-firewall-rule-review">quarterly reviews</a> and other schedules,</strong> we’ll quote you based on how many policies you have and how often you’d like us to review them. We can review them quarterly, every six months or on a schedule that works for your team.</p>
       </div>
       <div class="request-details">
         <ul class="check-list">
           <li>We’ll explain the main risks to management and recommend which changes your IT team should prioritize.</li>
           <li>We’ll give you a tracker to record what you’ve fixed and which risks your organization has accepted. View a sample in <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.xlsx?v=bf28c9715f" download>Excel</a> or <a class="tool-link" href="/downloads/Firewall_Risk_Review_Tracker.csv?v=2bf4b9f300" download>CSV</a>.</li>
-          <li>If you manage firewalls for others, we can prepare the report under your company’s name.</li>
+          <li>If you manage firewalls for others, we offer <a class="tool-link" href="/msp-firewall-reviews">reviews under your company’s name</a>.</li>
         </ul>
         <div class="request-note"><strong>Keep your firewall configuration private.</strong><p>We don’t receive any rules or results from the free analyzer. We’ll agree on how to share the information we need before you send it.</p></div>
         <p class="tool-note">Want to check a few rules yourself? <a class="tool-link" href="/analyzer">Try our free analyzer</a>.</p>
       </div>
       <section class="card form-card" id="request" aria-labelledby="request-title">
         <span class="request-anchor" id="review" aria-hidden="true"></span>
+        <span class="request-anchor" id="quarterly" aria-hidden="true"></span>
         <span class="request-anchor" id="governance" aria-hidden="true"></span>
         <span class="request-anchor" id="msp" aria-hidden="true"></span>
         <h2 id="request-title">What your report will look like</h2>
@@ -60,6 +62,9 @@
           <form id="inquiry-form" hidden action="/api/inquiries" method="post" aria-describedby="form-privacy">
             <fieldset id="inquiry-fields" disabled>
               <legend class="sr-only">Firewall review request</legend>
+              <p class="field-help">We need just your name, work email and organization type to reply. Leave out firewall data and passwords.</p>
+              <details id="service-picker" open>
+                <summary id="service-summary">Choose a service (optional)</summary>
               <fieldset class="service-options">
                 <legend>Which services interest you? <span>Choose any that apply (optional).</span></legend>
                 <div class="service-choices">
@@ -72,6 +77,7 @@
                   <label><input type="checkbox" name="services" value="unsure">I’m not sure yet. I’d like your advice.</label>
                 </div>
               </fieldset>
+              </details>
               <div class="form-grid">
                 <div><label for="name">Name <span class="required">(required)</span></label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
                 <div><label for="email">Work email <span class="required">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@company.com" required></div>
@@ -119,7 +125,7 @@
               <div class="honeypot" aria-hidden="true"><label for="website">Leave this field blank</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <div id="verification" class="verification"></div>
               <p id="form-privacy" class="form-privacy">We’ll use your details to respond to your request. Read our <a href="/privacy">privacy notice</a>.</p>
-              <button class="btn submit-btn" id="submit-inquiry" type="submit">Send my request <span aria-hidden="true">→</span></button>
+              <button class="btn submit-btn" id="submit-inquiry" type="submit">Request a quote by email <span aria-hidden="true">→</span></button>
             </fieldset>
           </form>
           <div id="submission-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>

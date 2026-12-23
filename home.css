@@ -445,3 +445,12 @@ footer p{color:var(--body)}
   .resources a{font-size:14px}
   .sheets{width:79%}
 }
+.offer-link:hover,.service-links a:hover,.msp-info{text-decoration:underline;text-underline-offset:4px}
+.service-links{display:flex;align-items:center;justify-content:center;gap:16px 40px;flex-wrap:wrap;margin-top:26px;color:var(--blue);font-weight:700;text-align:center}
+.msp-info{color:var(--mint);font-weight:700}
+@media(min-width:1081px){
+  .dropdown:last-of-type .pop{right:-18px;left:auto}
+}
+@media(max-width:560px){
+  .service-links{gap:14px;font-size:15px}
+}

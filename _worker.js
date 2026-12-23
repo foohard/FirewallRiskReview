@@ -244,6 +244,83 @@ async function submitInquiry(request, url, env) {
   }
 }
 
+// Counts are private to the D1 console. Only the public pages emit these labels.
+// A click can never submit an inquiry, increment a confirmed lead or trigger mail.
+const PUBLIC_PAGES = new Set(["home", "review", "quote", "msp", "quarterly", "report", "checklist", "template", "unused"]);
+const PUBLIC_ACTIONS = new Set([
+  "search_entry", "other_view", "sample_link", "sample_interaction", "report_example",
+  "sample_pdf", "tracker", "template_file", "print", "analyzer", "checker", "compare",
+  "analyzer_demo", "checker_demo", "compare_demo", "request_review", "request_quarterly",
+  "request_governance", "request_msp", "request_general", "form_start", "email_click"
+]);
+const COUNT_SCHEMA = `CREATE TABLE IF NOT EXISTS interest_daily (
+  day TEXT NOT NULL, page TEXT NOT NULL, action TEXT NOT NULL, total INTEGER NOT NULL,
+  PRIMARY KEY (day,page,action)
+) WITHOUT ROWID`;
+const COUNT_ACTION = `INSERT INTO interest_daily(day,page,action,total)
+  VALUES(date('now'),?1,?2,1)
+  ON CONFLICT(day,page,action) DO UPDATE SET total = total + 1`;
+// Operator views are read inside D1. There is deliberately no public reporting API.
+const BY_PAGE = `CREATE VIEW IF NOT EXISTS interest_by_page_28d AS
+  SELECT page, sum(CASE WHEN action IN ('other_view','search_entry') THEN total ELSE 0 END) AS views,
+    sum(CASE WHEN action='search_entry' THEN total ELSE 0 END) AS search_entries,
+    sum(CASE WHEN action IN ('checker','compare','analyzer') THEN total ELSE 0 END) AS tool_clicks,
+    sum(CASE WHEN action IN ('checker_demo','compare_demo','analyzer_demo') THEN total ELSE 0 END) AS demo_clicks,
+    sum(CASE WHEN action='sample_interaction' THEN total ELSE 0 END) AS sample_interactions,
+    sum(CASE WHEN action='sample_pdf' THEN total ELSE 0 END) AS sample_pdf_clicks,
+    sum(CASE WHEN action='report_example' THEN total ELSE 0 END) AS quarterly_report_clicks,
+    sum(CASE WHEN action GLOB 'request_*' THEN total ELSE 0 END) AS quote_clicks,
+    sum(CASE WHEN action='request_quarterly' THEN total ELSE 0 END) AS quarterly_clicks,
+    sum(CASE WHEN action='form_start' THEN total ELSE 0 END) AS form_starts,
+    sum(CASE WHEN action='email_click' THEN total ELSE 0 END) AS email_clicks
+  FROM interest_daily WHERE day>=date('now','-27 days') GROUP BY page`;
+const SUMMARY = `CREATE VIEW IF NOT EXISTS acquisition_28d AS
+  WITH totals AS (SELECT coalesce(sum(search_entries),0) AS search_entries,
+      coalesce(sum(views),0) AS public_views, coalesce(sum(tool_clicks),0) AS tool_clicks,
+      coalesce(sum(demo_clicks),0) AS demo_clicks, coalesce(sum(quote_clicks),0) AS quote_clicks,
+      coalesce(sum(form_starts),0) AS form_starts FROM interest_by_page_28d),
+    requests AS (SELECT status, char(10) ||
+        CASE WHEN instr(message,char(10)||char(10)||'Notes'||char(10))>0
+          THEN substr(message,1,instr(message,char(10)||char(10)||'Notes'||char(10))-1) ELSE message END
+          || char(10) AS labels FROM inquiries WHERE created_at>=date('now','-27 days')),
+    leads AS (SELECT count(*) AS saved_requests,
+      count(CASE WHEN instr(labels,char(10)||'Preferred frequency — Quarterly'||char(10))>0 THEN 1 END) AS quarterly_requests,
+      count(CASE WHEN instr(labels,char(10)||'How you found us — Google Search'||char(10))>0
+        OR instr(labels,char(10)||'How you found us — Bing'||char(10))>0
+        OR instr(labels,char(10)||'How you found us — Other search engine'||char(10))>0 THEN 1 END) AS self_reported_search,
+      count(CASE WHEN status='qualified' THEN 1 END) AS currently_qualified
+      FROM requests)
+  SELECT date('now','-27 days') AS from_utc, date('now') AS through_utc,
+    (SELECT min(day) FROM interest_daily) AS counts_since, totals.*, leads.* FROM totals CROSS JOIN leads`;
+const initialized = new WeakSet();
+async function countInterest(request, url, env) {
+  const empty = status => new Response(null, {status, headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+  const headers = request.headers;
+  if (request.method !== "POST") return empty(405);
+  if (url.search || headers.get("origin") !== url.origin || headers.get("sec-fetch-site") !== "same-origin") return empty(403);
+  if (headers.get("dnt") === "1" || headers.get("sec-gpc") === "1") return empty(204);
+  if (headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "text/plain") return empty(415);
+  const length = Number(headers.get("content-length"));
+  if (!Number.isInteger(length) || length < 1 || length > 48) return empty(400);
+  try {
+    const value = await request.text();
+    const [page, action] = value.split(".");
+    if (value !== page + "." + action || !PUBLIC_PAGES.has(page) || !PUBLIC_ACTIONS.has(action)
+        || (["form_start", "email_click"].includes(action) && page !== "quote")
+        || (action === "sample_interaction" && page !== "home")) return empty(400);
+    const db = env.LEADS_DB;
+    if (!db?.prepare) return empty(503);
+    const increment = db.prepare(COUNT_ACTION).bind(page, action);
+    if (!initialized.has(db)) {
+      await db.batch([db.prepare(COUNT_SCHEMA), increment]);
+      // A reporting problem must not interfere with a count or an inquiry.
+      try { await db.batch([db.prepare(BY_PAGE), db.prepare(SUMMARY)]); } catch { return empty(503); }
+      initialized.add(db);
+    } else await increment.run();
+    return empty(204);
+  } catch { return empty(503); }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -261,6 +338,7 @@ export default {
         if (request.method !== "GET") return error(405, "method_not_allowed", "Method not allowed.", { Allow: "GET" });
         return json(await configuration(env));
       }
+      if (url.pathname === "/api/interest") return countInterest(request, url, env);
       if (url.pathname === "/api/inquiries") return submitInquiry(request, url, env);
       return error(404, "not_found", "This endpoint does not exist.");
     }

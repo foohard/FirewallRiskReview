@@ -50,7 +50,7 @@ async function session(hash, restored = []) {
     choice.checked = !choice.checked;
     choice.change();
   };
-  return {selected, toggle, values, requests, send:() => nodes['inquiry-form'].submit({preventDefault(){}})};
+  return {selected, toggle, values, requests, nodes, send:() => nodes['inquiry-form'].submit({preventDefault(){}})};
 }
 
 test('Only known service links preselect an option and never submit a request', async () => {
@@ -120,4 +120,21 @@ test('Scope inputs are optional and use the supported ranges and frequencies', a
   await page.send();
   const body = page.requests[1].body;
   assert.deepEqual([body.services, body.ruleCount, body.frequency], [[], '', '']);
+});
+
+test('The quarterly request has editable service and frequency defaults, with no automatic submission', async () => {
+  const page = await session('#quarterly');
+  assert.deepEqual(page.selected(),['governance']);
+  assert.equal(page.nodes.frequency.value,'quarterly');
+  assert.equal(page.nodes['service-picker'].open,false);
+  assert.deepEqual(page.requests.map(r=>r.path),['/api/config']);
+  page.toggle('governance');
+  page.toggle('review');
+  page.values.frequency='once';
+  await page.send();
+  assert.deepEqual(page.requests[1].body.services,['review']);
+  assert.equal(page.requests[1].body.frequency,'once');
+  const restored = await session('#quarterly',['migration']);
+  assert.deepEqual(restored.selected(),['migration']);
+  assert.notEqual(restored.nodes.frequency.value,'quarterly');
 });
