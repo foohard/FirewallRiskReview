@@ -41,8 +41,8 @@
     const chosen = services.filter(service => service.checked);
     const label = chosen.length === 1 ? chosen[0].labels?.[0]?.textContent.trim() : "";
     const quarterly = chosen.length === 1 && chosen[0].value === "governance" && schedule.value === "quarterly";
-    summary.textContent = quarterly ? "Quarterly firewall review · Edit" : label ? label + " · Edit"
-      : chosen.length ? chosen.length + " services selected · Edit" : "Choose a service (optional)";
+    summary.textContent = quarterly ? "Quarterly firewall review" : label ? label
+      : chosen.length ? chosen.length + " services selected" : "Choose a service (optional)";
   }
   schedule.addEventListener("change", updateServiceLabel);
   picker.open = !services.some(choice => choice.checked);
@@ -114,7 +114,7 @@
       "error-callback": () => {
         setToken("");
         status.dataset.verificationError = "true";
-        showStatus("We couldn’t verify your request. Reload this page and try again.", "error");
+        showStatus("We couldn't verify your request. Reload this page and try again.", "error");
       }
     });
   }
@@ -145,7 +145,7 @@
 
       heading.textContent = "Get a quote by email";
       fallback.hidden = true;
-      availability.textContent = "We’re getting the form ready…";
+      availability.textContent = "Loading the form";
       availability.hidden = false;
       button.disabled = true;
       form.hidden = false;
@@ -155,7 +155,7 @@
       availability.hidden = true;
       button.disabled = Boolean(config.turnstileSiteKey && !verificationToken);
     } catch {
-      showUnavailable("We couldn’t load the form. Refresh the page to try again.");
+      showUnavailable("We couldn't load the form. Refresh the page to try again.");
     }
   }
 
@@ -196,7 +196,7 @@
     fields.disabled = true;
     button.disabled = true;
     form.setAttribute("aria-busy", "true");
-    showStatus("Sending your request…");
+    showStatus("Sending your request");
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -208,7 +208,7 @@
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true || typeof result.reference !== "string" || !result.reference) {
-        if (response.status === 429) throw new Error("We’ve received several attempts. Wait a few minutes and try again.");
+        if (response.status === 429) throw new Error("We've received several attempts. Wait a few minutes and try again.");
         if (response.status === 400 || response.status === 422) throw new Error("Check your details and complete the verification again.");
         throw new Error("We could not confirm that we received your request. Try again in a few minutes.");
       }
@@ -216,7 +216,7 @@
       form.hidden = true;
       form.reset();
       heading.textContent = "Thank you. We received your request.";
-      showStatus(`We’ll email you to discuss your review. Your reference number is ${result.reference.slice(0, 120)}.`, "success");
+      showStatus(`We'll email you to discuss your review. Your reference number is ${result.reference.slice(0, 120)}.`, "success");
       status.focus();
     } catch (error) {
       fields.disabled = false;

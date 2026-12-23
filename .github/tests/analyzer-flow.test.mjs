@@ -109,7 +109,7 @@ test('The review prompt uses the original rule totals, never search, filter or i
   assert.equal(n.expert.hidden,false);
   assert.match(n['expert-title'].textContent,/7 flagged rules in this sample/);
   assert.match(n['expert-context'].textContent,/2 are high priority/);
-  assert.match(n.breakdown.textContent,/10 enabled allow rules checked · 3 without flags · 2 disabled or denied/);
+  assert.match(n.breakdown.textContent,/10 enabled allow rules checked, 3 without flags, 2 disabled or denied/);
   n.stats.children.find(b=>b.dataset.filter==='High').click();
   input('search','Migration');
   assert.equal(n.rows.children.length,1);
@@ -121,7 +121,7 @@ test('The review prompt uses the original rule totals, never search, filter or i
   assert.match(n['expert-title'].textContent,/2 flagged rules/);
   assert.doesNotMatch(n['expert-title'].textContent,/sample|Private/);
   assert.match(n['expert-context'].textContent,/1 is high priority/);
-  assert.match(n.breakdown.textContent,/2 enabled allow rules checked · 0 without flags · 1 disabled or denied · 1 unassessed/);
+  assert.match(n.breakdown.textContent,/2 enabled allow rules checked, 0 without flags, 1 disabled or denied, 1 unassessed/);
   assert.equal(n['review-hint'].hidden,false);
   events.pagehide();
   assert.equal(n['expert-title'].textContent,'');
@@ -141,12 +141,12 @@ test('Review wording follows single, clean, unassessed and skipped rules without
   click('reset');
   paste(header+'Allowed,A,B,T,Allow\nInvalid,A,B,T,Unknown\nBlocked,A,B,T,Deny');
   assert.match(n['expert-context'].textContent,/no flags in the rule it checked/);
-  assert.match(n.breakdown.textContent,/1 enabled allow rule checked · 1 without flags · 1 disabled or denied · 1 unassessed/);
+  assert.match(n.breakdown.textContent,/1 enabled allow rule checked, 1 without flags, 1 disabled or denied, 1 unassessed/);
   assert.equal(n['review-hint'].hidden,true);
   assert.equal(n.coverage.open,true);
   click('reset');
   paste(header+'Blocked,A,B,T,Deny\nInvalid,A,B,T,Unknown');
-  assert.match(n.breakdown.textContent,/No rules checked · 1 disabled or denied · 1 unassessed/);
+  assert.match(n.breakdown.textContent,/No rules checked, 1 disabled or denied, 1 unassessed/);
   assert.equal(n['review-hint'].hidden,true);
   assert.equal(n.expert.hidden,true);
   assert.equal(n['expert-context'].textContent,'');
@@ -236,8 +236,8 @@ test('Malformed input, clear, upper limit and paging',()=>{
   assert.match(n.error.textContent,/5,000/);
   paste(header+'Office,A,B,HTTPS,Allow\n'.repeat(5000));
   assert.equal(n.rows.children.length,20);
-  click('next');assert.match(n.count.textContent,/21–40/);
-  click('prev');assert.match(n.count.textContent,/^1–20/);
+  click('next');assert.match(n.count.textContent,/21 to 40/);
+  click('prev');assert.match(n.count.textContent,/^1 to 20/);
 });
 test('An outstanding read cannot overwrite a manual reset or a different selection',async()=>{
   const {n,click,upload}=session();
@@ -281,7 +281,7 @@ test('Reviewer decisions survive filtering and exports without suppressing the o
   input('search','migration');
   assert.equal(chooser().value,'Open');
   const body=await download('download');
-  assert.match(body,/High[\s\S]+Review status · Reviewed and risk accepted[\s\S]+RDP from any source/);
+  assert.match(body,/High[\s\S]+Review status<\/strong> Reviewed and risk accepted[\s\S]+RDP from any source/);
   assert.doesNotMatch(body,/Admin server|TCP\/3389/);
   assert.match(await download('csv'),/,"Reviewed and risk accepted","","",/);
   const workbook=await download('xlsx');

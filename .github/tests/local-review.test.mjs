@@ -59,7 +59,7 @@ test('A wrong passphrase, damaged download or unrecognized file cannot restore a
   await assert.rejects(openReview(file,'wrong demo passphrase'),/passphrase/i);
   const damaged = file.slice();
   damaged[damaged.length-1] ^= 1;
-  await assert.rejects(openReview(damaged,passphrase),/couldn’t open/);
+  await assert.rejects(openReview(damaged,passphrase),/couldn't open/);
   await assert.rejects(openReview(new Uint8Array(128),passphrase),/valid .*frr/i);
   await assert.rejects(openReview(file.slice(0,16),passphrase),/valid .*frr/i);
   await assert.rejects(openReview(file,''),/passphrase/i);

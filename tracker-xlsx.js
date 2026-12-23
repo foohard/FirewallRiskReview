@@ -105,7 +105,7 @@ function sheet(table, isGuide = false) {
     tools = '<autoFilter ref="A1:'+end+'"/>' +
       missing +
       '<dataValidations count="1"><dataValidation type="list" allowBlank="0" showDropDown="0" showInputMessage="1" showErrorMessage="1" errorStyle="stop"' +
-      ' promptTitle="Review decision" prompt="Use the Decision guide. Risk acceptance requires the authorized owner’s approval." errorTitle="Choose a listed status" error="Choose a status from the dropdown."' +
+      ' promptTitle="Review decision" prompt="Use the Decision guide. The authorized owner must approve risk acceptance." errorTitle="Choose a listed status" error="Choose a status from the dropdown."' +
       ' sqref="'+key+'2:'+key+Math.max(2,table.length)+'"><formula1>"'+trackerStatuses.join(',')+'"</formula1></dataValidation></dataValidations>';
   }
   return xml + '<worksheet xmlns="'+ns+'"><dimension ref="A1:'+end+'"/><sheetViews><sheetView showGridLines="0" workbookViewId="0">' +

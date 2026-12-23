@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/mapping.css?v=6f2c2c3b3e">
   <link rel="stylesheet" href="/dashboard.css?v=8cfa0edf6d">
   <link rel="stylesheet" href="/review.css?v=75fa4cafc6">
-  <script type="module" src="/analyzer.js?v=ff1c522dd5"></script>
+  <script type="module" src="/analyzer.js?v=1d9a418c25"></script>
   <link rel="stylesheet" href="/interior.css?v=23f7796776">
 </head>
 <body id="demo">
@@ -45,7 +45,7 @@
     <div id="intro">
       <div class="hero">
         <div>
-          <p class="eyebrow"><span></span> Free <b>·</b> No account required</p>
+          <p class="eyebrow"><span></span> Free to use without an account</p>
           <h1>Firewall Risk <em>Analyzer</em></h1>
           <p class="lede">See which rules need your attention and track your decisions. We check your export in your browser. Your rules stay on your device.</p>
           <div class="other-tools"><a href="/rule-checker">Check one rule</a><a href="/compare">Compare two policies</a></div>
@@ -53,7 +53,7 @@
         <img src="/analyzer-stack.svg" alt="" width="464" height="226">
       </div>
       <noscript>Your browser needs JavaScript to analyze your rules on this device.</noscript>
-      <div id="loader" role="status">Loading the analyzer…</div>
+      <div id="loader" role="status">Loading the analyzer</div>
       <div id="ready" hidden>
         <div class="workbench">
           <section class="panel input" aria-labelledby="input-title" translate="no">
@@ -77,7 +77,7 @@
                   </svg>
                 </div>
                 <h3 id="drop-title">Drop a CSV or TSV file here</h3>
-                <p id="file-note">Up to 5,000 rules · 2 MiB max</p>
+                <p id="file-note">Up to 5,000 rules (2 MiB max)</p>
                 <button class="primary" id="browse">Browse files</button>
                 <button class="plain" id="remove" hidden>Remove file</button>
               </div>
@@ -129,7 +129,7 @@
         <div>
           <h3 id="expert-title"></h3>
           <p><strong id="expert-context"></strong> Our security engineer reviews your business requirements and any traffic logs you provide. We explain which rules we recommend keeping, restricting or removing, and why.</p>
-          <p>Independent reviews start at <strong>$1,500</strong> for one export of up to 500 rules.<span id="larger-export" hidden> We’ll quote your larger export separately.</span></p>
+          <p>Independent reviews start at <strong>$1,500</strong> for one export of up to 500 rules.<span id="larger-export" hidden> We'll quote your larger export separately.</span></p>
         </div>
         <div class="expert-action">
           <a class="outline" href="/pilot#review" target="_blank" rel="noopener noreferrer" aria-describedby="review-privacy">Request a professional review <svg class="tilt" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
@@ -154,11 +154,11 @@
         <div id="rows"></div>
         <div class="row page"><p id="count" role="status"></p><div class="actions"><button class="outline" id="prev">Previous</button><button class="outline" id="next">Next</button></div></div>
       </div>
-      <div class="other-tools aligned-tools"><a href="/rule-checker" target="_blank" rel="noopener noreferrer">Check a proposed rule ↗</a><a href="/compare" target="_blank" rel="noopener noreferrer">Compare two exports ↗</a></div>
-      <p class="scope">These automated checks can’t tell you whether traffic can reach a system, who still needs access or whether you meet compliance requirements. <button class="link" data-guide>How it works</button></p>
+      <div class="other-tools aligned-tools"><a href="/rule-checker" target="_blank" rel="noopener noreferrer">Check a proposed rule <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a><a href="/compare" target="_blank" rel="noopener noreferrer">Compare two exports <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a></div>
+      <p class="scope">These automated checks can't tell you whether traffic can reach a system, who still needs access or whether you meet compliance requirements. <button class="link" data-guide>How it works</button></p>
     </section>
   </main>
-  <footer class="wrap row"><span>© 2026 Firewall Risk Review</span><div><a href="/firewall-rule-review-checklist" target="_blank" rel="noopener noreferrer">Quarterly checklist ↗</a><a href="/firewall-rule-review-service" target="_blank" rel="noopener noreferrer">Professional review ↗</a><a href="/">Home</a><a href="/privacy">Privacy</a></div></footer>
+  <footer class="wrap row"><span>© 2026 Firewall Risk Review</span><div><a href="/firewall-rule-review-checklist" target="_blank" rel="noopener noreferrer">Quarterly checklist <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a><a href="/firewall-rule-review-service" target="_blank" rel="noopener noreferrer">Professional review <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a><a href="/">Home</a><a href="/privacy">Privacy</a></div></footer>
   <dialog id="guide" aria-labelledby="guide-title">
     <div class="row"><h2 id="guide-title">How the analyzer works</h2><button class="plain x" data-close aria-label="Close guide"><svg aria-hidden="true"><use href="#ic-close"/></svg></button></div>
     <h3>What should I include?</h3>
@@ -171,10 +171,10 @@
     <p>Without a status column, the analyzer treats every allow rule as enabled. The other checks depend on which columns you include.</p>
     <h3>Why did a rule get flagged?</h3>
     <p>The analyzer checks enabled allow rules. It looks for unrestricted values in Source, Destination and Service, including Any, All, * and ranges that cover all addresses or ports.</p>
-    <p><strong>High priority</strong> applies when two or more fields are unrestricted, or any source can use Remote Desktop (RDP) or its usual port, 3389. This check looks for explicit service names and port values. A port alone can’t confirm which application is running.</p>
+    <p><strong>High priority</strong> applies when two or more fields are unrestricted, or any source can use Remote Desktop (RDP) or its usual port, 3389. This check looks for explicit service names and port values. A port alone can't confirm which application is running.</p>
     <p><strong>Medium priority</strong> applies to other rules with one unrestricted field, logging turned off or an expiration date in the past.</p>
     <p><strong>Low priority</strong> means the rule has zero recorded hits or a missing owner or business reason.</p>
-    <p>Each rule counts once at its highest priority. The analyzer can’t see inside named groups or account for exceptions, rule order, address translation (NAT) or the path traffic takes. A rule with zero hits may still be needed, for example during a failover.</p>
+    <p>Each rule counts once at its highest priority. The analyzer can't see inside named groups or account for exceptions, rule order, address translation (NAT) or the path traffic takes. A rule with zero hits may still be needed, for example during a failover.</p>
     <h3>How do we record a decision?</h3>
     <p>Use <strong>Reviewed as intended</strong> when the rule meets the approved design and needs no exception. Choose <strong>Reviewed and risk accepted</strong> only if the authorized risk owner has approved the remaining risk. Use <strong>Remediated</strong> after a change has been verified. Decisions do not change the original priority.</p>
     <h3>How do I continue later?</h3>
@@ -199,7 +199,7 @@
     <label id="file-label" hidden>Saved review file<input id="review-file" type="file" autocomplete="off"></label>
     <label>Review passphrase<input id="password" type="password" autocomplete="new-password" maxlength="256" spellcheck="false"></label>
     <label id="repeat-label">Confirm passphrase<input id="repeat" type="password" autocomplete="new-password" maxlength="256" spellcheck="false"></label>
-    <p class="vault-help">Keep your file private and your passphrase separate. We can’t recover a lost passphrase.</p>
+    <p class="vault-help">Keep your file private and your passphrase separate. We can't recover a lost passphrase.</p>
     <p role="alert" id="vault-error" hidden></p>
     <button id="vault-submit" class="primary">Download encrypted review</button>
   </dialog>

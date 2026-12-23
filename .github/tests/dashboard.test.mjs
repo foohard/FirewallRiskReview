@@ -66,7 +66,7 @@ test('Standalone executive summary has no cell text, raw metadata, scripts or ex
   current.sample = true;
   current.date = '2026-12-19';
   const report = executiveReport(current);
-  assert.match(report,/Fictional sample · 2026-12-19 UTC/);
+  assert.match(report,/Fictional sample, 2026-12-19 UTC/);
   assert.match(report,/@media print/);
   assert.match(report,/33\/100/);
   current.date = '<script>malicious</script>';

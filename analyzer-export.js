@@ -1,10 +1,10 @@
 // All exports are generated in memory. Names and IDs are opt-in. Tracker notes are explicitly entered by the reviewer.
-import { trackerXlsx, trackerStatuses } from './tracker-xlsx.js?v=fcb0a4d17d';
+import { trackerXlsx, trackerStatuses } from './tracker-xlsx.js?v=1cbb1b03e6';
 export { trackerStatuses };
 const priorities = ['High', 'Medium', 'Low', 'Unassessed'];
 const unclear = {
   title: 'Missing or unclear rule details',
-  reason: 'The analyzer couldn’t determine what this rule allows or whether it’s enabled.',
+  reason: 'The analyzer could not determine what this rule allows or whether it is enabled.',
   next: 'Check the action, status, source, destination and service in your export. After correcting the row, run the analysis again.'
 };
 
@@ -103,15 +103,15 @@ const reportStyle = `
 `;
 
 function itemMarkup(item, includeNames) {
-  const name = includeNames && item.name ? ' · <bdi>' + escape(item.name) + '</bdi>' : '';
+  const name = includeNames && item.name ? ' (<bdi>' + escape(item.name) + '</bdi>)' : '';
   const findings = item.findings.map(f => `
       <div class="finding"><b>${escape(f.title)}</b>
-      <p>${escape(f.reason)}</p><p><strong>Next step</strong> · ${escape(f.next)}</p></div>`).join('');
+      <p>${escape(f.reason)}</p><p><strong>Next step</strong><br>${escape(f.next)}</p></div>`).join('');
   return `<article>
     <div class="label"><h3>Line ${escape(item.line)}${name}</h3>
     <strong class="p${priorities.indexOf(item.priority)}">${escape(item.priority)}</strong></div>
-    <p class="note">Review status · ${escape(item.status)}</p>
-    ${item.status === 'Reviewed and risk accepted' ? '<p class="note">Your team recorded this decision. Keep the risk owner’s approval, justification, controls and next review date with the tracker.</p>' : ''}
+    <p class="note"><strong>Review status</strong> ${escape(item.status)}</p>
+    ${item.status === 'Reviewed and risk accepted' ? '<p class="note">Your team recorded this decision. Keep the risk owner\'s approval, justification, controls and next review date with the tracker.</p>' : ''}
     ${findings}
   </article>`;
 }
@@ -125,7 +125,7 @@ export function htmlReport(result, includeNames = false) {
   const skipped = rows.length - active - counts[3];
   const missing = ['logging', 'owner', 'justification', 'hits', 'expiry'].filter(key => !coverage[key]);
   const gaps = [...warnings];
-  if (missing.length) gaps.push('Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer couldn’t verify those details.');
+  if (missing.length) gaps.push('Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer could not verify those details.');
   const scope = !active ? 'There were no enabled allow rules with enough information to check.' :
     flagged ? `The analyzer flagged ${active === 1 ? 'the only enabled allow rule' : `${flagged} of the ${active} enabled allow rules`} it checked.` :
     'The analyzer found no issues in the fields it checked for enabled allow rules.';
@@ -137,21 +137,21 @@ export function htmlReport(result, includeNames = false) {
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Firewall policy review${result.sample ? ' · Sample' : ''}</title>
+<title>Firewall policy review${result.sample ? ' (sample)' : ''}</title>
 <style>${reportStyle}</style>
 </head>
 <body><main>
-<header><b>Firewall Risk Review</b><span>${result.sample ? 'Fictional sample' : 'Local analysis'} · ${escape(result.date)} UTC</span></header>
+<header><b>Firewall Risk Review</b><span>${result.sample ? 'Fictional sample' : 'Local analysis'}, ${escape(result.date)} UTC</span></header>
 <h1>Firewall policy review</h1>
 <p><strong>${scope}</strong></p>
 <div class="metrics">${metrics}</div>
-<p>${rows.length} imported · ${active} assessed · ${skipped} disabled or denied · ${counts[3]} unassessed</p>
+<p>${rows.length} imported, ${active} assessed, ${skipped} disabled or denied, ${counts[3]} unassessed</p>
 <p class="note">Each rule counts once at its highest priority. An unassessed rule had missing or unclear information.</p>
 <h2>What this report can tell you</h2>
 ${gaps.length ? '<ul>' + gaps.map(gap => '<li>' + escape(gap) + '</li>').join('') + '</ul>' : ''}
-<p class="note">The analyzer checks the values in your export. It can’t see inside object groups or account for rule order, address translation or the path traffic takes. Before you change a rule, we recommend confirming who needs the access, what depends on it and who can approve the change.</p>
+<p class="note">The analyzer checks the values in your export. It cannot see inside object groups or account for rule order, address translation or the path traffic takes. Before you change a rule, we recommend confirming who needs the access, what depends on it and who can approve the change.</p>
 ${items.length ? '<h2>Rules that need a closer look</h2><p class="note">Each line number shows where the rule starts in your original file, counting the header.</p>' + findings : ''}
-<footer><span>Firewall Risk Analyzer · Automated review</span><span>${includeNames ? 'Rule names included' : 'Rule names omitted'}</span></footer>
+<footer><span>Automated review by Firewall Risk Analyzer</span><span>${includeNames ? 'Rule names included' : 'Rule names omitted'}</span></footer>
 </main></body>
 </html>`;
 }

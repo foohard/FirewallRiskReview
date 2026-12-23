@@ -187,7 +187,9 @@ thead th{background:#eaf1ff}
 th:first-child{text-align:left;width:46%}
 tbody th{font-weight:400}
 td{color:#06734b;font-weight:700;font-size:18px}
-.omitted{color:#687488}
+.omitted{color:#5c697f;font-size:14px;font-weight:400}
+.matrix td svg{vertical-align:middle}
+.report-head small{display:inline-block;padding:3px 7px;border-radius:5px;background:#eff4fa;color:#4d607b;font-size:.85em;margin-right:4px}
 .process{margin-top:64px;border-top:1px solid var(--border);padding-top:80px;align-items:start}
 .process ol{list-style:none;counter-reset:step;padding:0}
 .process li{counter-increment:step;position:relative;padding-left:66px}
@@ -445,7 +447,7 @@ footer p{color:var(--body)}
   .resources a{font-size:14px}
   .sheets{width:79%}
 }
-.offer-link:hover,.service-links a:hover,.msp-info{text-decoration:underline;text-underline-offset:4px}
+.offer-link,.service-links a,.msp-info{text-decoration:underline;text-underline-offset:4px}
 .service-links{display:flex;align-items:center;justify-content:center;gap:16px 40px;flex-wrap:wrap;margin-top:26px;color:var(--blue);font-weight:700;text-align:center}
 .msp-info{color:var(--mint);font-weight:700}
 @media(min-width:1081px){

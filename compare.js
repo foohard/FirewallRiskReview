@@ -1,5 +1,5 @@
-import { analyzeMapped, resolveMapping, cancelMapping } from './mapping.js?v=bb3dc11d3a';
-import { compare, labels, categories, changeCsv } from './compare-core.js?v=b24fdd2877';
+import { analyzeMapped, resolveMapping, cancelMapping } from './mapping.js?v=d683aedd90';
+import { compare, labels, categories, changeCsv } from './compare-core.js?v=4d7b4f7641';
 
 const $ = id=>document.getElementById(id);
 const node = (tag, text, cls) => {
@@ -58,7 +58,7 @@ async function read(file,tracker=false) {
     throw Error('Select a nonempty '+(tracker?'CSV':'CSV or TSV')+' file up to '+(tracker?32:2)+' MiB.');
   }
   try { return new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()); }
-  catch { throw Error('We couldn’t read this file. Save it as UTF-8 and try again.'); }
+  catch { throw Error('We couldn\'t read this file. Save it as UTF-8 and try again.'); }
 }
 async function run(sample=false) {
   const token=++generation;
@@ -89,8 +89,8 @@ async function run(sample=false) {
     report={...result,sample};
     showReport(sample);
   } catch (e) {
-    if (generation===token) error(stage+' · '+e.message);
-    else if (report) {reset();error('We couldn’t display that comparison. Check your export and try again.');}
+    if (generation===token) error('Check the '+stage.toLowerCase()+'. '+e.message);
+    else if (report) {reset();error('We couldn\'t display that comparison. Check your export and try again.');}
   } finally {
     if (token===generation) $('run').disabled=$('demo').disabled=false;
   }
@@ -114,8 +114,8 @@ function showTrends(previous,current) {
     const row=node('tr'), head=node('th',label);
     head.setAttribute('scope','row');
     const a=read(previous,key), b=read(current,key);
-    const delta=a===null || b===null ? '—' : (b>a?'+':'')+(b-a);
-    row.append(head,node('td',a??'—'),node('td',b??'—'),node('td',delta));
+    const delta=a===null || b===null ? 'N/A' : (b>a?'+':'')+(b-a);
+    row.append(head,node('td',a??'N/A'),node('td',b??'N/A'),node('td',delta));
     $('trend-rows').append(row);
   }
 }
@@ -124,7 +124,7 @@ function showReport(sample) {
   showTrends(a,b);
   $('start').hidden=true;
   $('report').hidden=false;
-  $('kind').textContent='Firewall Risk Review · '+(sample?'Fictional example':'Local comparison')+' · '+today+' UTC';
+  $('kind').textContent='Firewall Risk Review ('+(sample?'Fictional example':'Local comparison')+', '+today+' UTC)';
   for (const [id,caption] of Object.entries(categories)) {
     const stat=node('button',undefined,'stat');
     stat.dataset.filter=id;
@@ -138,11 +138,15 @@ function showReport(sample) {
     $('stats').append(stat);
   }
   const count=predicate=>items.filter(predicate).length;
-  const high=e=>e.rows.filter(r=>r.priority==='High').length;
   const byName=count(i=>i.by==='Name'), stale=count(i=>i.stale), due=count(i=>i.due);
-  $('overview').textContent='Previous rules '+a.rows.length+' · Current rules '+b.rows.length+' · '+count(i=>i.by==='ID')+' matched by ID · '+byName+' by name';
-  const trend=e=>e.rows.some(r=>r.state==='active') ? high(e) : 'none assessed';
-  $('brief').textContent='High-priority rules · Previous '+trend(a)+' · Current '+trend(b)+'. We applied today’s checks to both files. Differences in export coverage can affect these totals.';
+  $('overview').textContent='The previous export had '+a.rows.length+(a.rows.length===1?' rule':' rules')+
+    ' and the current export has '+b.rows.length+'. We matched '+count(i=>i.by==='ID')+' by ID and '+byName+' by name.';
+  const trend=(data,label)=>{
+    const high=data.rows.filter(r=>r.priority==='High').length;
+    return (data.rows.some(r=>r.state==='active') ? high+' high priority '+(high===1?'rule':'rules') :
+      'no rules to assess')+' in the '+label+' export';
+  };
+  $('brief').textContent='We found '+trend(a,'previous')+' and '+trend(b,'current')+'. We applied today\'s checks to both files. Differences in export coverage can affect these totals.';
   const task=(n,label)=>{if(n) $('tasks').append(node('li',n+(n===1?' rule ':' rules ')+label));};
   task(count(i=>i.access.includes('now unrestricted')),'with a new wildcard. Confirm who needs the broader access.');
   task(stale,'with prior risk acceptance to reassess. Confirm the scope, owner and review date.');
@@ -153,13 +157,13 @@ function showReport(sample) {
   task(counts.manual,'without a reliable match. Check for missing, conflicting or duplicate IDs and names.');
   task(count(i=>i.access.includes('no longer lists')),'where a wildcard was removed. Verify the revised scope.');
   task(byName,'matched by name only. Verify that each name still refers to the same rule.');
-  $('decisions').textContent=(tracked || unmatched) ? 'Previous tracker · '+tracked+' matched · '+unmatched+' could not be linked. Decisions are shown for reference only.' : 'No previous tracker supplied. Prior approvals were not checked.';
+  $('decisions').textContent=(tracked || unmatched) ? 'We matched '+tracked+' of '+(tracked+unmatched)+(tracked+unmatched===1?' entry':' entries')+' in the previous tracker. These decisions are for reference only.' : 'No previous tracker supplied. Prior approvals were not checked.';
   const note=t=>$('warnings').append(node('p',t));
   note('Use stable rule IDs, never sequence numbers. When an ID is unavailable we use an exact unique name. Unmatched rows are counted separately for each export. A renamed rule without an ID can look new or missing.');
   note('Unchanged means the compared policy fields and relative order match. Hit counts alone do not count as a policy change. We rerun the findings for each export. A finding that disappears still needs verification.');
   note('If a column is absent from one export, differences can reflect missing information. Only enabled allow rules receive risk findings.');
   for (const [title,data] of [['Previous',a],['Current',b]]) {
-    for (const warning of data.warnings) note(title+' · '+warning);
+    for (const warning of data.warnings) note('In the '+title.toLowerCase()+' export, '+warning.charAt(0).toLowerCase()+warning.slice(1));
   }
   $('notes').open=!!counts.manual || unmatched>0 || !!a.warnings.length || !!b.warnings.length;
   showRows();
@@ -182,8 +186,9 @@ function render(i) {
   const {a,b,decision}=i;
   const details=node('details',undefined,'rule');
   const summary=node('summary'), id=node('span',undefined,'ruleid');
-  id.append(node('strong',(b||a).name),node('small','Previous line '+(a?.line||'—')+' · Current '+(b?.line||'—')));
-  const caution=i.stale?'Reassess accepted risk · ':i.due?'Review due · ':'';
+  const lines=[a && 'Previous line '+a.line,b && 'Current line '+b.line].filter(Boolean);
+  id.append(node('strong',(b||a).name),node('small',lines.join(', ')));
+  const caution=i.stale?'Reassess accepted risk. ':i.due?'Review due. ':'';
   summary.append(id,node('span',categories[i.status],'badge '+i.status),node('span',caution+explain(i),'issue'));
   const detail=node('div',undefined,'detail');
   const note=text=>detail.append(node('p',text));
@@ -191,7 +196,7 @@ function render(i) {
   if (i.by==='ID') note('Matched by ID. Confirm both exports use the same stable identifier.');
   if (i.order) note('Relative order changed. Confirm rule precedence on the firewall.');
   if (decision) {
-    note('Earlier decision · '+decision.status+' · Tracker match by '+decision.by+(decision.due?' · Next review '+decision.due:''));
+    note('The previous tracker shows "'+decision.status+'". We matched this rule by '+(decision.by==='ID'?'ID':'name')+'.'+(decision.due?' Review due on '+decision.due+'.':''));
     if (i.stale) note('Reassess the previous risk acceptance. Verify the current scope and approval with the risk owner before recording a decision.');
     else if (i.accepted) note('Verify that the original risk acceptance still applies. No approval has been carried forward.');
   }
@@ -200,18 +205,18 @@ function render(i) {
   heading.append(row);
   function field(label,left,right,changed=false) {
     const tr=node('tr',undefined,changed?'different':'');
-    tr.append(node('th',label),node('td',left||'—'),node('td',right||'—'));
+    tr.append(node('th',label),node('td',left||'N/A'),node('td',right||'N/A'));
     body.append(tr);
   }
   for (const [key,label] of Object.entries({...labels,hits:'Hits'})) {
     if (a?.[key] || b?.[key]) field(label,a?.[key],b?.[key],i.fields.includes(key));
   }
-  const result=r=>r && (r.state==='unknown'?'Unassessed':r.state!=='active'?'Skipped':r.findings.length?r.priority+' · '+r.findings.map(f=>f.title).join(' · '):'No flags');
+  const result=r=>r && (r.state==='unknown'?'Unassessed':r.state!=='active'?'Skipped':r.findings.length?r.priority+' priority. '+r.findings.map(f=>f.title).join('. '):'No flags');
   field('Findings',result(a),result(b),different(i));
   table.append(heading,body);
   detail.append(table);
-  if (i.appeared.length) note('Now flagged · '+i.appeared.join(' · '));
-  if (i.disappeared.length) note('No longer flagged · '+i.disappeared.join(' · ')+'. Verify the change before closing the finding.');
+  if (i.appeared.length) note('New findings include '+i.appeared.join(', ')+'.');
+  if (i.disappeared.length) note('The current export no longer flags '+i.disappeared.join(', ')+'. Verify the change before closing the finding.');
   if (b?.findings.length) note(b.findings[0].next);
   details.append(summary,detail);
   return details;
@@ -230,7 +235,7 @@ function showRows() {
   const start=page*limit;
   $('rows').replaceChildren(...selected.slice(start,start+limit).map(render));
   if (!selected.length) $('rows').append(node('p','No rows match this selection. Try another filter.','empty'));
-  $('count').textContent=selected.length===1 ? '1 row' : selected.length ? (start+1)+'–'+Math.min(start+limit,selected.length)+' of '+selected.length : '0 rows';
+  $('count').textContent=selected.length===1 ? '1 row' : selected.length ? (start+1)+' to '+Math.min(start+limit,selected.length)+' of '+selected.length : '0 rows';
   $('prev').disabled=!page;
   $('next').disabled=start+limit>=selected.length;
   $('prev').parentElement.hidden=selected.length<=limit;

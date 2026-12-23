@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="A blue shield protecting a stack of servers">
   <link rel="icon" href="/favicon.svg?v=5a16fd67d9" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="/dm-700Bold.woff?v=b728c16b07" crossorigin>
-  <link rel="stylesheet" href="/home.css?v=be58f62942">
+  <link rel="stylesheet" href="/home.css?v=1cf74505b0">
   <link rel="stylesheet" href="/services.css?v=d2fb9784fc">
   <script src="/home.js?v=a53da96f6d" defer></script>
   <script src="/interest.js?v=7b3745eb76" defer></script>
@@ -67,21 +67,21 @@
         <div>
           <p class="eyebrow"><span></span>Firewall rule cleanup</p>
           <h1>Can you remove a firewall rule with <em>zero hits?</em></h1>
-          <p class="intro">A zero count alone isn’t enough. Before we recommend removing an allow rule, we check what the counter covered and what could stop working without that access.</p>
+          <p class="intro">A zero count alone isn't enough. Before we recommend removing an allow rule, we check what the counter covered and what could stop working without that access.</p>
           <div class="actions">
             <a class="btn mint" href="#evidence">Check the evidence <svg class="icon arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <a class="btn ghost" href="#ticket">See a sample ticket</a>
           </div>
         </div>
         <aside class="proof" aria-label="Example of a rule used during disaster recovery">
-          <p class="tag">Fictional example · Disaster recovery</p>
+          <p class="tag">Disaster recovery example</p>
           <h3>Would the application work during a failover?</h3>
           <dl>
             <div><dt>Rule</dt><dd>Allow the recovery site to reach the database</dd></div>
             <div><dt>Hit count</dt><dd>0 over the last 90 days</dd></div>
             <div><dt>Last test</dt><dd>Six months ago</dd></div>
           </dl>
-          <p>The last test falls outside those 90 days. We’d keep the rule under review, check the test records with the application owner and confirm the connection during the next approved exercise.</p>
+          <p>The last test falls outside those 90 days. We'd keep the rule under review, check the test records with the application owner and confirm the connection during the next approved exercise.</p>
         </aside>
       </div>
     </section>
@@ -92,18 +92,18 @@
       <div class="trio">
         <article class="tile">
           <div class="tool-face"><svg class="icon calendar" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="17" rx="3"/><path d="M3 9h18M8 2v4m8-4v4m-9 8 3 3 6-5"/></svg></div>
-          <h3>Check the dates.</h3>
-          <p>When did counting start? Was the counter reset after the last scheduled job? Record the start and end dates, the last recorded match and any gaps. A blank field means you’re missing information.</p>
+          <h3>Check the dates</h3>
+          <p>When did counting start? Was the counter reset after the last scheduled job? Record the start and end dates, the last recorded match and any gaps. A blank field means you're missing information.</p>
         </article>
         <article class="tile">
           <div class="tool-face"><svg class="icon compare" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="12" rx="2"/><rect x="14" y="9" width="8" height="12" rx="2"/><path d="M14 4h6l-2-2m-8 18H4l2 2"/></svg></div>
-          <h3>Check both firewalls.</h3>
+          <h3>Check both firewalls</h3>
           <p>In a high availability pair, confirm which device handled traffic. Palo Alto Networks records rule hits separately on each peer. Check the counters on both devices and confirm how your platform handles resets.</p>
           <a class="example" href="https://docs.paloaltonetworks.com/ngfw/administration/monitoring/view-policy-rule-usage" target="_blank" rel="noopener noreferrer">Palo Alto Networks guidance <svg class="icon out" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </article>
         <article class="tile">
           <div class="tool-face"><svg class="icon people" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 3a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6"/></svg></div>
-          <h3>Ask the application owner.</h3>
+          <h3>Ask the application owner</h3>
           <p>What job or recovery step needs this access? Check the original request, traffic logs and last successful run. Include infrequent events such as year-end processing, vendor maintenance and recovery tests.</p>
         </article>
       </div>
@@ -113,12 +113,12 @@
       <div class="wrap duo">
         <div>
           <p class="tag">When the dependency is gone</p>
-          <h2 id="ticket-heading">Disable first. Verify before you delete.</h2>
+          <h2 id="ticket-heading">Check the impact before you delete a rule</h2>
           <p>Check which rule would handle the traffic next. If your team approves the change, save the current policy and agree on tests, a monitoring period and when to roll back. Remove the disabled rule only after the owner confirms the results and your change process allows it.</p>
           <div class="actions"><a class="tool-link" href="/firewall-change-request-template">Use the full change request template</a></div>
         </div>
         <aside class="proof" aria-label="Sample change ticket">
-          <p class="tag">Fictional change ticket · Select and copy</p>
+          <p class="tag">Sample change ticket you can copy</p>
           <h3>Retire Rule 42 for the old billing server</h3>
           <dl>
             <div><dt>Evidence</dt><dd>Billing owner confirmed retirement in CHG-210. Both peers show zero hits across two monthly closes. No resets recorded.</dd></div>
@@ -139,7 +139,7 @@
       </div>
       <div class="faq-list">
         <details><summary>Is 90 days without a hit enough?</summary><p>It depends on when the application needs access. If the job runs once a year, check records from that run or arrange an approved test. Waiting another 90 days may still miss it.</p></details>
-        <details><summary>What if nobody owns the rule?</summary><p>Assign someone to trace the original change and set a follow-up date. Escalate broad or sensitive access promptly to your security team. A missing owner doesn’t authorize removal or acceptance of the risk.</p></details>
+        <details><summary>What if nobody owns the rule?</summary><p>Assign someone to trace the original change and set a follow-up date. Escalate broad or sensitive access promptly to your security team. A missing owner doesn't authorize removal or acceptance of the risk.</p></details>
         <details><summary>How do we document a rule we keep?</summary><p>Record the purpose, owner and evidence. Choose <strong>Reviewed as intended</strong> if the access matches the approved design. Choose <strong>Reviewed and risk accepted</strong> only when an authorized risk owner accepts the remaining risk. Record the controls, approval reference and next review date. Our <a class="tool-link" href="/quarterly-firewall-rule-review">quarterly review</a> helps you follow up on open decisions.</p></details>
         <details><summary>Does this apply to deny rules?</summary><p>This guide covers allow rules. Before retiring a deny rule, verify what the remaining policy would allow. Removing a restriction can open access even when the counter reads zero.</p></details>
       </div>

@@ -37,9 +37,9 @@ test('only flagged and unclear rows are listed, with priority order, without raw
 
 test('printable HTML summarizes the full export and omits executable content', () => {
   const report = htmlReport(result);
-  assert.match(report, /Fictional sample · 2026-12-19 UTC/);
+  assert.match(report, /Fictional sample, 2026-12-19 UTC/);
   assert.match(report, /The analyzer flagged 3 of the 4 enabled allow rules it checked/);
-  assert.match(report, /7 imported · 4 assessed · 2 disabled or denied · 1 unassessed/);
+  assert.match(report, /7 imported, 4 assessed, 2 disabled or denied, 1 unassessed/);
   assert.match(report, /Line 6/);
   assert.equal(report.match(/<article>/g).length, 4);
   assert.match(report, /default-src 'none'/);

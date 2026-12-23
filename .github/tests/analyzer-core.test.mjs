@@ -137,7 +137,7 @@ test('An unrestricted source plus an explicit RDP service or default port warran
     assert.match(row.findings[0].next,/multifactor authentication/);
     assert.match(row.findings[0].next,/DMZ/);
     assert.match(row.findings[0].next,/DDoS/);
-    assert.match(row.findings[0].reason,/can’t confirm internet reachability/);
+    assert.match(row.findings[0].reason,/can't confirm internet reachability/);
   }
   const list=run('::/0,system,"http, rdp",permit\n0.0.0.0/0,any,tcp:3389,allow').rows;
   assert.deepEqual(codes(list[0]),['rdp']);

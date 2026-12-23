@@ -1,6 +1,6 @@
 // Compare mapped fields, never infer end-to-end reachability or automatic approval.
-import { records } from './analyzer-core.js?v=c077fefa64';
-import { trackerStatuses } from './tracker-xlsx.js?v=fcb0a4d17d';
+import { records } from './analyzer-core.js?v=8a1101b90a';
+import { trackerStatuses } from './tracker-xlsx.js?v=1cbb1b03e6';
 
 export const labels = {
   id:'Rule ID', ruleName:'Rule name', sourceZone:'Source zone', source:'Source',
@@ -76,7 +76,7 @@ function parseTracker(text) {
   const input = records(text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n'));
   const headers = input.next().value?.cells.map(s=>s.toLowerCase());
   if (!headers || !headers.includes('status') || !headers.some(h=>h==='rule id' || h==='rule name')) {
-    throw Error('Export the previous CSV tracker with rule names and IDs included. A line number can’t identify a rule between reviews.');
+    throw Error('Export the previous CSV tracker with rule names and IDs included. A line number can\'t identify a rule between reviews.');
   }
   if (new Set(headers).size !== headers.length) throw Error('The tracker includes duplicate column names.');
   const rows = [];
@@ -104,7 +104,7 @@ function accessNote(a,b,fields) {
     // Only describe the literal wildcard change. A group may itself contain all hosts.
     notes.push(labels[f] + (any(b[f],f) ? ' now unrestricted' : ' no longer lists a wildcard'));
   }
-  return notes.join(' · ');
+  return notes.join('. ');
 }
 
 const names = {changed:'Changed',added:'New',missing:'Missing',unchanged:'Unchanged',manual:'Unmatched'};

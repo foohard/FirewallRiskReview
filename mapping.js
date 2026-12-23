@@ -1,4 +1,4 @@
-import { analyze, checkedMapping, columnKey, inputRecords } from './analyzer-core.js?v=c077fefa64';
+import { analyze, checkedMapping, columnKey, inputRecords } from './analyzer-core.js?v=8a1101b90a';
 
 const labels = {
   source: 'Source address', destination: 'Destination address', service: 'Service or port', action: 'Action',
@@ -8,7 +8,7 @@ const labels = {
   justification: 'Business reason', hits: 'Hit count', expiry: 'Expiration date'
 };
 const required = ['source','destination','service','action'];
-const clip = value => value.length > 68 ? value.slice(0,64) + '…' : value;
+const clip = value => value.length > 68 ? value.slice(0,64) + ' (partial)' : value;
 export function inspectColumns(text) {
   const input = inputRecords(text);
   const headers = input.next().value?.cells;
@@ -72,9 +72,9 @@ export function resolveMapping(text,force=false,label='Import rules') {
     const title=node('h2','Match your columns');
     title.id='map-title';
     const intro=node('div',null,'map-intro');
-    intro.append(node('span',label+' · '+info.hint,'eyebrow'),title,
-      node('p','Check our suggestions against the first rule. Map each column only once. Leave fields you don’t use blank.'));
-    if (conflicts.length) intro.append(node('p','Check these ambiguous fields: '+conflicts.map(key=>labels[key]).join(', ')+'.','map-warning'));
+    intro.append(node('span',label+' ('+info.hint+')','eyebrow'),title,
+      node('p','Check our suggestions against the first rule. Map each column only once. Leave fields you don\'t use blank.'));
+    if (conflicts.length) intro.append(node('p','Confirm the columns for '+conflicts.map(key=>labels[key]).join(', ')+'.','map-warning'));
     const body=node('div',null,'map-grid');
     const selects=new Map();
     for (const [key,caption] of Object.entries(labels)) {
@@ -85,12 +85,12 @@ export function resolveMapping(text,force=false,label='Import rules') {
       const empty=node('option',must?'Choose a column':'Skip this field');
       empty.value=''; select.append(empty);
       headers.forEach((h,i)=>{
-        const option=node('option',(i+1)+' · '+clip(h || '(untitled)'));
+        const option=node('option',(i+1)+'. '+clip(h || '(untitled)'));
         option.value=String(i); select.append(option);
       });
       select.value=index===undefined ? '' : String(index);
       function preview() {
-        example.textContent=select.value!=='' ? 'First row · '+clip(sample[Number(select.value)] || '(empty)') :
+        example.textContent=select.value!=='' ? 'First row shows '+clip(sample[Number(select.value)] || '(empty)') :
           must ? 'Choose a matching column' : 'Excluded';
       }
       select.onchange=preview; preview();

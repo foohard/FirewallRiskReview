@@ -128,8 +128,8 @@ export function assess(r,today=new Date().toISOString().slice(0,10)) {
   const owner = r.to === 'OT' || r.from === 'OT' ? 'operations and security owners' : 'application and security owners';
   return {
     title, priority,
-    context: r.action + ' · ' + r.from + ' → ' + r.to + ' · ' + label + ' · ' + r.purpose,
-    facts: (sourceAny ? 'Any source' : 'Specified source') + ' to ' + (destAny ? 'any destination' : 'a specified destination') + '. Logging ' + r.logging.toLowerCase() + '. Expiration ' + (r.expiry || 'unspecified') + '. Safeguards reported by the requester — ' + (controls.join(', ') || 'none selected') + '.',
+    context: r.action + ' ' + label + ' from ' + r.from + ' to ' + r.to + ' (' + r.purpose + ')',
+    facts: (sourceAny ? 'Any source' : 'Specified source') + ' to ' + (destAny ? 'any destination' : 'a specified destination') + '. Logging ' + r.logging.toLowerCase() + '. Expiration ' + (r.expiry || 'unspecified') + '. ' + (controls.length ? 'The requester listed ' + controls.join(', ') + '.' : 'The requester listed no safeguards.'),
     review,
     evidence: 'Attach the change reference, approved scope, test results and rollback plan. Ask the ' + owner + ' to confirm the change. The authorized risk owner must approve any remaining exception.',
     timing
@@ -138,7 +138,7 @@ export function assess(r,today=new Date().toISOString().slice(0,10)) {
 
 export const scope = 'These automated checks cover the stated rule. They cannot verify the service behind a port, address group contents, effective reachability or approval.';
 export function ticket(result,rule,include=false) {
-  const parts = ['Firewall Risk Review · ' + result.dataset, result.priority + ' review priority · ' + result.title, result.context, result.facts];
-  if (include) parts.push('Source — ' + rule.source, 'Destination — ' + rule.destination, 'Justification — ' + (rule.reason || 'Not supplied'));
-  return [...parts, '', 'What to check', ...result.review.map(item=>'• ' + item), '', 'Evidence and approval', result.evidence, result.timing, '', scope].join('\n');
+  const parts = ['Firewall Risk Review', result.dataset, '', result.priority + ' review priority', result.title, result.context, result.facts];
+  if (include) parts.push('', 'Source', rule.source, 'Destination', rule.destination, 'Justification', rule.reason || 'Not supplied');
+  return [...parts, '', 'What to check', ...result.review.map((item,i)=>(i+1) + '. ' + item), '', 'Evidence and approval', result.evidence, result.timing, '', scope].join('\n');
 }

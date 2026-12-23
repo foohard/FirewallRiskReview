@@ -1,6 +1,6 @@
 // Portable review files are explicit downloads. No account, local database or password recovery.
-import { analyzeMapped } from './mapping.js?v=bb3dc11d3a';
-import { trackerStatuses } from './tracker-xlsx.js?v=fcb0a4d17d';
+import { analyzeMapped } from './mapping.js?v=d683aedd90';
+import { trackerStatuses } from './tracker-xlsx.js?v=1cbb1b03e6';
 const encode = text => new TextEncoder().encode(text);
 const magic=encode('FRR1');
 export const MAX_REVIEW = 32 * 1024 * 1024;
@@ -71,6 +71,6 @@ export async function openReview(input,password) {
   try {
     const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:file.slice(20,32),additionalData:magic},key,file.subarray(32));
     payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-  } catch {throw new Error('We couldn’t open this review. Check your passphrase and make sure you selected the original .frr file.');}
+  } catch {throw new Error('We couldn\'t open this review. Check your passphrase and make sure you selected the original .frr file.');}
   return reconstruct(payload);
 }

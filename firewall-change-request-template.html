@@ -22,27 +22,27 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="nav"><div class="container nav-inner">
     <a class="brand" href="/" aria-label="Firewall Risk Review home"><span class="mark" aria-hidden="true"><img src="/favicon.svg?v=5a16fd67d9" width="36" height="40" alt=""></span>Firewall Risk Review</a>
-    <a class="btn small-btn" href="/rule-checker">Check one rule <span aria-hidden="true">→</span></a>
+    <a class="btn small-btn" href="/rule-checker">Check one rule</a>
   </div></header>
   <main class="container" id="main">
     <div class="intro">
       <div>
-        <p class="overline">Free template · No sign-up</p>
+        <p class="overline">Free template with no sign-up required</p>
         <h1>Firewall change <span>request template</span></h1>
-        <p class="lead">A vendor needs access for two hours. Who will remove it when the work is done? Use this template to document the connection, the approval and how you’ll confirm access has ended.</p>
+        <p class="lead">A vendor needs access for two hours. Who will remove it when the work is done? Use this template to document the connection, the approval and how you'll confirm access has ended.</p>
         <div class="hero-actions">
           <button class="btn" type="button" id="copy-template" hidden>Copy template</button>
-          <a class="btn secondary" href="/downloads/Firewall_Change_Request_Template.txt?v=0471a1ddcd" download="Firewall_Change_Request_Template.txt">Download TXT <span aria-hidden="true">↓</span></a>
-          <button type="button" class="btn secondary" id="print-guide" hidden>Print / Save PDF</button>
+          <a class="btn secondary" href="/downloads/Firewall_Change_Request_Template.txt?v=0471a1ddcd" download="Firewall_Change_Request_Template.txt">Download TXT</a>
+          <button type="button" class="btn secondary" id="print-guide" hidden>Print or save as PDF</button>
         </div>
         <p class="copy-state" id="copy-status" role="status"></p>
       </div>
       <section class="example card" aria-labelledby="example">
-        <p class="overline">Fictional request · Vendor support</p>
-        <h2 id="example">“Can you open RDP for our vendor?”</h2>
-        <div class="path"><strong class="broad">Any</strong> → <strong>Support server</strong> <span>TCP 3389</span></div>
-        <p>We’d send this request back. The vendor needs a way to reach one server. Opening Remote Desktop to the entire internet gives far more access than the work requires.</p>
-        <a class="tool-link" href="/rule-checker#demo">Check the original RDP request →</a>
+        <p class="overline">Sample vendor request</p>
+        <h2 id="example">Can you open RDP for our vendor?</h2>
+        <div class="path"><strong class="broad">Any source</strong> to <strong>Support server</strong> <span>TCP 3389</span></div>
+        <p>We'd send this request back. The vendor needs a way to reach one server. Opening Remote Desktop to the entire internet gives far more access than the work requires.</p>
+        <a class="tool-link" href="/rule-checker#demo">Check the original RDP request</a>
       </section>
     </div>
     <div class="columns">
@@ -84,20 +84,20 @@ Outstanding items, owner and due date  [                     ]</pre>
       </section>
       <aside aria-label="Walkthrough and professional review">
         <section class="callout">
-          <p class="overline">Completed example · Revised request</p>
-          <h2>What we’d ask the vendor to confirm</h2>
+          <p class="overline">Example of a revised request</p>
+          <h2>What we'd ask the vendor to confirm</h2>
           <dl>
             <dt>Change and owner</dt><dd>CHG-042. The application owner needs vendor support to restore scheduled invoice processing in production.</dd>
             <dt>Connection</dt><dd>Allow RDP over TCP 3389 from the managed support gateway in the DMZ to the internal support server only. Keep direct internet RDP blocked.</dd>
             <dt>Safeguards</dt><dd>Require a named vendor account with MFA. Limit the gateway policy to this user and server. Check that the gateway records the session and the firewall logs the connection.</dd>
-            <dt>Access window</dt><dd>March 12, 2027, 14:00–16:00 UTC. Network Operations owns the removal and follow-up check.</dd>
-            <dt>Approvals and test</dt><dd>Record the application and security owners’ decisions on CHG-042 before the change. Verify the designated account can use the approved path and access outside that scope remains blocked.</dd>
+            <dt>Access window</dt><dd>March 12, 2027 from 14:00 to 16:00 UTC. Network Operations owns the removal and follow-up check.</dd>
+            <dt>Approvals and test</dt><dd>Record the application and security owners' decisions on CHG-042 before the change. Verify the designated account can use the approved path and access outside that scope remains blocked.</dd>
             <dt>Rollback and closure</dt><dd>If access is broader than intended or logging fails, end the session and revert the temporary change. At expiry, remove the temporary authorization, check for active sessions and record the result in the ticket.</dd>
           </dl>
         </section>
         <section class="callout offer">
           <h2>How many temporary rules are still in place?</h2>
-          <p>We’ll review your policy with you, check the business reasons and usage records you provide, and document which rules you can restrict. Reviews start at <strong>$1,500 USD</strong> for one export of up to 500 rules.</p>
+          <p>We'll review your policy with you, check the business reasons and usage records you provide, and document which rules you can restrict. Reviews start at <strong>$1,500 USD</strong> for one export of up to 500 rules.</p>
           <a class="btn small-btn" href="/pilot#review">Request an independent review</a>
           <a class="tool-link" href="/downloads/Firewall_Risk_Review_Sample.pdf?v=628e2cba26">Read our sample report</a>
         </section>
@@ -105,8 +105,8 @@ Outstanding items, owner and due date  [                     ]</pre>
     </div>
     <section class="more" aria-labelledby="related">
       <h2 id="related">Where to go next</h2>
-      <div class="related"><a class="tool-link" href="/firewall-rule-review-service">Professional review and pricing →</a><a class="tool-link" href="/zero-hit-firewall-rules">Can you remove a rule with zero hits? →</a><a class="tool-link" href="/rule-checker">Check your proposed rule</a><a class="tool-link" href="/firewall-rule-review-checklist">Use the quarterly review checklist</a><a class="tool-link" href="/analyzer">Review an existing policy</a></div>
-      <p>The sample assumes an existing managed gateway and covers one internal connection. Your team still needs to validate the actual network path. See <a class="tool-link" href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-gateway-role" rel="noreferrer">Microsoft’s Remote Desktop Gateway guidance</a> for background.</p>
+      <div class="related"><a class="tool-link" href="/firewall-rule-review-service">Professional review and pricing</a><a class="tool-link" href="/zero-hit-firewall-rules">Can you remove a rule with zero hits?</a><a class="tool-link" href="/rule-checker">Check your proposed rule</a><a class="tool-link" href="/firewall-rule-review-checklist">Use the quarterly review checklist</a><a class="tool-link" href="/analyzer">Review an existing policy</a></div>
+      <p>The sample assumes an existing managed gateway and covers one internal connection. Your team still needs to validate the actual network path. See <a class="tool-link" href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-gateway-role" rel="noreferrer">Microsoft's Remote Desktop Gateway guidance</a> for background.</p>
     </section>
   </main>
   <footer class="footer"><div class="container footer-inner"><a href="/">Firewall Risk Review</a><a href="/#pilot">Services &amp; pricing</a><a href="/privacy">Privacy</a></div></footer>

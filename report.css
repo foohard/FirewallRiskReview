@@ -40,6 +40,7 @@
 .report-cases p+p { margin-top:12px }
 .report-evidence div { padding:12px 0;display:grid;grid-template-columns:1fr 2.7fr;gap:14px;border-top:1px solid var(--border) }
 .report-evidence dt { font-weight:700 }
+.report-evidence dt span { display:block;font-size:.875em;font-weight:400 }
 .report-notes { border-top:2px solid var(--ink);padding-top:16px;margin-top:20px }
 .report-next { padding:30px 0 50px }
 .report-next a:first-child { color:var(--blue) }

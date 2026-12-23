@@ -1,4 +1,4 @@
-import { assess, samples, safeguards, zones, purposes, scope, ticket } from './rule-assessment.js?v=8a8ae6f7ae';
+import { assess, samples, safeguards, zones, purposes, scope, ticket } from './rule-assessment.js?v=e60d80d7cc';
 
 const $ = id => document.getElementById(id);
 const form = $('rule-form');
@@ -83,7 +83,7 @@ function run() {
     }
     return;
   }
-  const data = (sample ? 'Fictional example' : 'Single-rule assessment') + ' · ' + date + ' UTC';
+  const data = (sample ? 'Fictional example' : 'Single-rule assessment') + ', ' + date + ' UTC';
   invalidate();
   last = {rule,result:{...result,dataset:data}};
   $('dataset').textContent = data;
@@ -134,7 +134,9 @@ $('include').onchange = () => {
   if (details.hidden) return;
   write('h3','Rule details',details);
   for (const [name, value] of [['Source',last.rule.source], ['Destination',last.rule.destination], ['Justification',last.rule.reason || 'Not supplied']]) {
-    write('p',name + ' — ' + value,details);
+    const field = write('p','',details);
+    write('strong',name + ' ',field);
+    write('span',value,field);
   }
 };
 $('print').onclick = ()=>{ if (last) window.print(); };

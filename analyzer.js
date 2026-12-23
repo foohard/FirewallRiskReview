@@ -1,7 +1,7 @@
-import { analyzeMapped, resolveMapping, cancelMapping } from './mapping.js?v=bb3dc11d3a';
-import { renderDashboard, executiveReport } from './dashboard.js?v=f427cd2f9e';
-import { saveReview, openReview, MAX_REVIEW } from './local-review.js?v=4f2d52232f';
-import { htmlReport, csvTracker, excelTracker, trackerStatuses } from './analyzer-export.js?v=1fce73f118';
+import { analyzeMapped, resolveMapping, cancelMapping } from './mapping.js?v=d683aedd90';
+import { renderDashboard, executiveReport } from './dashboard.js?v=32fd9016de';
+import { saveReview, openReview, MAX_REVIEW } from './local-review.js?v=9c90a95436';
+import { htmlReport, csvTracker, excelTracker, trackerStatuses } from './analyzer-export.js?v=2f6e4e08d0';
 
 const $ = id => document.getElementById(id);
 const headers = 'Name,Source,Destination,Service,Action,Enabled,Logging,Owner,Justification,Hits,Expiry';
@@ -60,7 +60,7 @@ function fileState(file) {
   $('picker').value = '';
   $('drop').classList.toggle('chosen', !!file);
   $('drop-title').textContent = file ? file.name : 'Drop a CSV or TSV file here';
-  $('file-note').textContent = file ? Math.max(1,Math.ceil(file.size / 1024)).toLocaleString('en-US') + ' KB · Ready to analyze' : 'Up to 5,000 rules · 2 MiB max';
+  $('file-note').textContent = file ? Math.max(1,Math.ceil(file.size / 1024)).toLocaleString('en-US') + ' KB, ready to analyze' : 'Up to 5,000 rules (2 MiB max)';
   $('browse').textContent = file ? 'Analyze rules' : 'Browse files';
   $('browse').disabled = false;
   $('remove').hidden = !file;
@@ -134,7 +134,7 @@ function display(result) {
   wipe();
   current=result;
   if (current.saved) announce('Reopened the review saved on '+current.saved+'. We checked the original export again today.'+
-    (current.reopened ? ' Decisions reopened for follow-up — '+current.reopened+'.' : ''));
+    (current.reopened ? ' We reopened '+current.reopened+(current.reopened===1?' decision':' decisions')+' for follow-up.' : ''));
   ordered = [...current.rows].sort((a,b) => priorities.indexOf(a.priority) - priorities.indexOf(b.priority) || a.line - b.line);
   $('intro').hidden = true;
   $('report').hidden = false;
@@ -153,7 +153,7 @@ function reviewPrompt(active, flagged, high) {
   if (flagged) {
     question = flagged === 1 ? 'Does the flagged rule need to change?' :
       'Which of the ' + number(flagged) + ' flagged rules' + (current.sample ? ' in this sample' : '') + ' need to change?';
-    if (!high) context = 'A flag alone doesn’t mean you should remove a rule.';
+    if (!high) context = 'A flag alone doesn\'t mean you should remove a rule.';
     else if (flagged === 1) context = 'The analyzer marked it as high priority.';
     else context = number(high) + (high === 1 ? ' is' : ' are') + ' high priority.';
   } else {
@@ -168,7 +168,7 @@ function summary() {
   const count = state => rows.filter(r=>r.state === state).length;
   const active = count('active'), unknown = count('unknown'), skipped = rows.length - active - unknown;
   const flagged = rows.filter(r=>r.findings.length).length;
-  $('dataset').textContent = sample ? 'Sample policy · Fictional data' : 'Your policy · Processed locally';
+  $('dataset').textContent = sample ? 'Fictional data for a sample policy' : 'Your policy was processed locally';
   const byPriority = {High:0, Medium:0, Low:0};
   for (const row of rows) if (row.priority !== 'None') byPriority[row.priority]++;
   const stats = [['all','Total rules',rows.length],['flagged','Flagged rules',flagged],...Object.entries(byPriority).map(([p,n])=>[p,p+' priority',n])];
@@ -179,17 +179,17 @@ function summary() {
     btn.addEventListener('click',()=>{ $('search').value=''; $('filter').value=id; page=0; showRows(); });
     $('stats').append(btn);
   }
-  const exclusions = number(skipped) + ' disabled or denied · ' + number(unknown) + ' unassessed';
+  const exclusions = number(skipped) + ' disabled or denied, ' + number(unknown) + ' unassessed';
   $('breakdown').textContent = active ?
-    number(active) + ' enabled allow ' + (active===1?'rule':'rules') + ' checked · ' + number(active-flagged) + ' without flags · ' + exclusions :
-    'No rules checked · ' + exclusions + '. Choose New analysis and include enabled allow rules with a clear action, source, destination and service.';
+    number(active) + ' enabled allow ' + (active===1?'rule':'rules') + ' checked, ' + number(active-flagged) + ' without flags, ' + exclusions :
+    'No rules checked, ' + exclusions + '. Choose New analysis and include enabled allow rules with a clear action, source, destination and service.';
   refreshDashboard();
   reviewPrompt(active, flagged, byPriority.High);
   const missing = Object.keys(scopeLabels).filter(key=> !coverage[key]).map(key=>scopeLabels[key]);
-  $('coverage-title').textContent = missing.length || warnings.length ? 'What the analyzer couldn’t check' : 'How to read these results';
+  $('coverage-title').textContent = missing.length || warnings.length ? 'What the analyzer couldn\'t check' : 'How to read these results';
   $('coverage').open = !active || !!unknown || (!flagged && !!(missing.length || warnings.length));
   $('coverage').classList.toggle('limited',!!(missing.length || warnings.length));
-  if (missing.length) $('coverage-body').append(element('p', 'Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer can’t verify those details.'));
+  if (missing.length) $('coverage-body').append(element('p', 'Your export has missing or empty fields for ' + missing.join(', ') + '. The analyzer can\'t verify those details.'));
   for (const warning of warnings) $('coverage-body').append(element('p',warning));
   $('coverage-body').append(element('p','Each rule counts once at its highest priority. Select a rule to see what the analyzer found and what we recommend checking. A rule with no flags may still allow more access than your team needs.'));
   $('live').textContent = number(rows.length) + (rows.length === 1 ? ' total rule, ' : ' total rules, ') + number(flagged) + ' flagged.';
@@ -240,7 +240,7 @@ function reviewControl(r, label) {
   };
   refresh();
   panel.append(title,select,note);
-  if (r.previousStatus) panel.append(element('p','Previous status was “'+r.previousStatus+'”. The findings changed or the next review date arrived. Confirm the decision again.','due'));
+  if (r.previousStatus) panel.append(element('p','Your previous decision was "'+r.previousStatus+'". The findings changed or the next review date arrived. Confirm the decision again.','due'));
   const items=element('div',undefined,'entry-fields');
   const notesLabel=element('label','Decision notes (optional)');
   const memo=element('textarea');
@@ -310,7 +310,7 @@ function showRows() {
   const start = page * pageSize;
   $('rows').replaceChildren(...rows.slice(start,start+pageSize).map(renderRule));
   if (!size) $('rows').append(element('p','No rules match this selection. Try another filter or search.','empty'));
-  $('count').textContent = size === 1 ? '1 rule' : size ? (start+1)+'–'+Math.min(start+pageSize,size)+' of '+size+' rules' : '0 rules';
+  $('count').textContent = size === 1 ? '1 rule' : size ? (start+1)+' to '+Math.min(start+pageSize,size)+' of '+size+' rules' : '0 rules';
   $('prev').disabled = page===0;
   $('next').disabled = start+pageSize>=size;
   $('prev').parentElement.hidden = size<=pageSize;
@@ -342,7 +342,7 @@ $('browse').onclick = async ()=>{
     if (token !== generation) return;
     await runAnalysis(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   } catch {
-    if (token===generation) error('Your browser couldn’t read this file. Save it as UTF-8 CSV or TSV and try again.');
+    if (token===generation) error('Your browser couldn\'t read this file. Save it as UTF-8 CSV or TSV and try again.');
   } finally {
     if (token===generation) $('browse').disabled = false;
   }
@@ -399,7 +399,7 @@ async function processFile(saving) {
   $('vault-error').hidden=true;
   try {
     if (saving) {
-      if (password!==$('repeat').value) throw new Error('The passphrases don’t match. Enter the same one twice.');
+      if (password!==$('repeat').value) throw new Error('The passphrases don\'t match. Enter the same one twice.');
       const file=await saveReview(current,password);
       if (id!==operation || !$('vault').open) return;
       download(file,'application/octet-stream',(current.sample?'sample-':'')+'firewall-review-'+current.date+'.frr');

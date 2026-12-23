@@ -100,7 +100,7 @@ function flag(value) {
   if (/^(?:false|no|n|0|disabled|disable|inactive|off)$/i.test(value)) return false;
   return null;
 }
-const absent = text => /^(?:|[-–—]+|n\/?a|null|unknown|unspecified|unassigned|none|tbd)$/i.test(text);
+const absent = text => /^(?:|[-\u2013\u2014]+|n\/?a|null|unknown|unspecified|unassigned|none|tbd)$/i.test(text);
 
 function classify(row, indexes) {
   const inverted = indexes.has('disabled');
@@ -142,7 +142,7 @@ function review(row, coverage, gaps, today) {
   const rdp = anySource && listedService(row.service, remoteDesktop);
   if (rdp) {
     add('rdp', 'High', 'Possible RDP from any source',
-      'This rule allows any source to use Remote Desktop (RDP) or its usual port. The export alone can’t confirm internet reachability.',
+      'This rule allows any source to use Remote Desktop (RDP) or its usual port. The export alone can\'t confirm internet reachability.',
       'We recommend restricting RDP to approved administrative systems and blocking direct internet access. For remote access, use a managed gateway or VPN with multifactor authentication. Isolate the public-facing server or gateway in a segmented DMZ, allow only required connections to internal systems, and use upstream DDoS protection, timely patches and sign-in monitoring.');
   }
   if (broad.length && (!rdp || broad.length > 1)) {
@@ -172,11 +172,11 @@ function review(row, coverage, gaps, today) {
     } else if (log === null && !/^(?:all|utm|security|start|end|both|session (?:start|end))$/i.test(row.logging)) gaps.logging++;
   }
   if (coverage.owner && absent(row.owner)) {
-    add('owner', 'Low', 'No owner listed', 'The Owner field doesn’t identify a person or team.',
-      'The original change request may tell you who approved the rule and who can confirm whether it’s still needed.');
+    add('owner', 'Low', 'No owner listed', 'The Owner field doesn\'t identify a person or team.',
+      'Check the original change request to see who approved the rule and who can confirm whether your team still needs it.');
   }
   if (coverage.justification && absent(row.justification)) {
-    add('justification', 'Low', 'No business reason listed', 'Your export doesn’t explain why this access is needed.',
+    add('justification', 'Low', 'No business reason listed', 'Your export doesn\'t explain why this access is needed.',
       'Check the original request with the application owner and record the reason for the access.');
   }
   if (coverage.hits) {

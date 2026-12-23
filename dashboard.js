@@ -160,13 +160,13 @@ export function executiveReport(current) {
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Firewall policy | Executive summary</title><style>${reportStyles}</style></head>
-<body><header><span>Firewall Risk Review</span><span>${current.sample ? 'Fictional sample · ' : ''}${date}</span></header>
+<title>Firewall policy executive summary</title><style>${reportStyles}</style></head>
+<body><header><span>Firewall Risk Review</span><span>${current.sample ? 'Fictional sample, ' : ''}${date}</span></header>
 <main><h1>Firewall policy review</h1>
 <p>${d.lead}</p>
 <div class="metrics">${metrics(d).map(([label,value,caption]) => `<div><span>${label}</span><strong>${value}</strong><small>${caption}</small></div>`).join('')}</div>
-<p>${number(d.total)} total · ${number(d.active)} checked · ${number(d.unknown)} unassessed · ${number(d.flags)} flagged</p>
-<p class="note">By highest priority per rule · ${d.counts.map((n,i) => priorities[i] + ' ' + number(n)).join(' · ')}</p>
+<p>${number(d.total)} total, ${number(d.active)} checked, ${number(d.unknown)} unassessed, ${number(d.flags)} flagged</p>
+<p class="note">Each flagged rule counts once at its highest priority. ${d.counts.map((n,i) => number(n) + ' ' + priorities[i].toLowerCase()).join(', ')}.</p>
 ${d.issues ? `<p><b>Score withheld.</b> ${d.issues}</p>` : ''}
 ${rows ? `<h2>Where to focus</h2>
 <p class="note">Categories are ordered by priority, then by the number of rules. A rule can appear in several categories.</p>
@@ -174,5 +174,5 @@ ${rows ? `<h2>Where to focus</h2>
 <h2>Review progress</h2><p>${d.decisionText}</p>
 <h2>Scope and limitations</h2><p class="note">${fraction(d.fieldCount, fields.length)} supporting fields contain data. Rule coverage excludes denied and disabled rules. ${method}</p>
 <p class="note">${limits}</p></main>
-<footer><span>FirewallRiskReview.com</span><span>Executive summary · Automated review</span></footer></body></html>`;
+<footer><span>FirewallRiskReview.com</span><span>Automated executive summary</span></footer></body></html>`;
 }

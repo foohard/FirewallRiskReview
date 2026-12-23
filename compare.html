@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/analyzer.css?v=508dba9c48">
   <link rel="stylesheet" href="/compare.css?v=eb6e7d4a1b">
   <link rel="stylesheet" href="/mapping.css?v=6f2c2c3b3e">
-  <script type="module" src="/compare.js?v=0c3bd3212c"></script>
+  <script type="module" src="/compare.js?v=ecc3acf7f8"></script>
   <link rel="stylesheet" href="/interior.css?v=23f7796776">
 </head>
 <body>
@@ -24,10 +24,10 @@
   <main class="wrap" id="main">
     <section id="start">
       <div class="row lead">
-        <div><p class="eyebrow"><span></span> Free tool · Runs in your browser</p>
+        <div><p class="eyebrow"><span></span> Free comparison in your browser</p>
         <h1>Compare <em>firewall policies</em></h1>
-        <p class="lede">What changed since your last review? We’ll show you which rules changed, where access may have expanded and which decisions to revisit.</p></div>
-        <button class="sample" id="demo" disabled>Try a sample comparison <span aria-hidden="true">→</span></button>
+        <p class="lede">What changed since your last review? We'll show you which rules changed, where access may have expanded and which decisions to revisit.</p></div>
+        <button class="sample" id="demo" disabled>Try a sample comparison</button>
       </div>
       <noscript>Enable JavaScript to compare your rules locally.</noscript>
       <div id="inputs" hidden translate="no">
@@ -50,12 +50,12 @@
         </div>
         <details class="tracker">
           <summary>Add a previous remediation tracker <span>(optional)</span></summary>
-          <p>Use the previous analyzer CSV tracker (up to 5,000 rows and 32 MiB) with “Include rule names and IDs” enabled. We check earlier decisions against the previous policy. We never carry approvals forward.</p>
+          <p>Use the previous analyzer CSV tracker (up to 5,000 rows and 32 MiB) with <strong>Include rule names and IDs</strong> enabled. We check earlier decisions against the previous policy. We never carry approvals forward.</p>
           <div class="row"><input type="file" aria-label="Previous tracker CSV" id="tracker" accept=".csv" autocomplete="off"><button class="plain" id="no-tracker">Remove tracker</button></div>
         </details>
         <div class="row runbar">
           <label class="opt"><input type="checkbox" id="map" autocomplete="off"> Review both column mappings before comparing</label>
-          <button class="primary" id="run">Compare policies <span aria-hidden="true">→</span></button>
+          <button class="primary" id="run">Compare policies</button>
         </div>
         <p id="error" role="alert" hidden></p>
         <p class="scope">Use two exports from the same policy. Each needs Source, Destination, Service and Action, plus a stable Rule ID or a unique Name for matching. Each policy file can contain up to 5,000 rows and 2 MiB. We process CSV and TSV files locally. Remove sensitive details first.</p>
@@ -64,7 +64,7 @@
     </section>
     <section id="report" hidden translate="no" aria-labelledby="title">
       <div class="row reporttop"><div><p class="eyebrow" id="kind"></p><h2 tabindex="-1" id="title">Firewall policy comparison</h2></div>
-        <div class="actions"><button class="outline" id="reset">New comparison</button><button class="primary" id="print">Print summary / Save PDF</button></div>
+        <div class="actions"><button class="outline" id="reset">New comparison</button><button class="primary" id="print">Print summary or save as PDF</button></div>
       </div>
       <div id="stats" class="stats"></div>
       <p id="overview"></p>
@@ -79,9 +79,9 @@
           <thead><tr><th scope="col">Measure</th><th scope="col">Previous</th><th scope="col">Current</th><th scope="col">Change</th></tr></thead>
           <tbody id="trend-rows"></tbody>
         </table>
-        <p>Each row counts rules, so one rule may appear in several categories. A dash means there wasn’t enough information to count. Check differences in coverage before interpreting a trend.</p>
+        <p>Each row counts rules, so one rule may appear in several categories. A dash means there wasn't enough information to count. Check differences in coverage before interpreting a trend.</p>
       </details>
-      <p id="limitations">We compare the mapped fields and relative rule order. “Missing” means absent from the current export. Confirm the scope and change record before closing an item. This comparison cannot verify traffic paths, object contents or effective access.</p>
+      <p id="limitations">We compare the mapped fields and relative rule order. We mark a rule as <strong>Missing</strong> if it is absent from the current export. Confirm the scope and change record before closing an item. This comparison cannot verify traffic paths, object contents or effective access.</p>
       <details class="notice" id="notes"><summary>Matching and coverage</summary><div id="warnings"></div></details>
       <div class="panel list-panel">
         <div class="tools row">
@@ -104,9 +104,9 @@
       </div>
       <p class="scope">The CSV includes every row, its findings, earlier decisions and changed field names. Raw addresses and service fields are omitted. Keep your downloads secure.</p>
       <aside class="expert row"><div><h3>Would you like an independent review?</h3><p>We can compare your policies with your team and follow up on exceptions each quarter. The form opens separately and receives none of your comparison data.</p></div>
-        <a href="/pilot#governance" class="outline" rel="noopener noreferrer" target="_blank">Discuss ongoing reviews ↗</a></aside>
+        <a href="/pilot#governance" class="outline" rel="noopener noreferrer" target="_blank">Discuss ongoing reviews <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a></aside>
     </section>
   </main>
-  <footer class="wrap row"><span>© 2026 Firewall Risk Review</span><div><a href="/firewall-rule-review-checklist" target="_blank" rel="noopener noreferrer">Quarterly checklist ↗</a><a href="/rule-checker">Check one rule</a><a href="/privacy">Privacy</a></div></footer>
+  <footer class="wrap row"><span>© 2026 Firewall Risk Review</span><div><a href="/firewall-rule-review-checklist" target="_blank" rel="noopener noreferrer">Quarterly checklist <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6"/></svg></a><a href="/rule-checker">Check one rule</a><a href="/privacy">Privacy</a></div></footer>
 </body>
 </html>

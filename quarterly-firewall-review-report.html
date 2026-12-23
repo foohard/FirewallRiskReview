@@ -16,10 +16,10 @@
   <meta property="og:image:alt" content="A blue shield protecting a stack of servers">
   <link rel="icon" href="/favicon.svg?v=5a16fd67d9" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" href="/dm-700Bold.woff?v=b728c16b07" crossorigin>
-  <link rel="stylesheet" href="/home.css?v=be58f62942">
+  <link rel="stylesheet" href="/home.css?v=1cf74505b0">
   <link rel="stylesheet" href="/services.css?v=d2fb9784fc">
   <script src="/home.js?v=a53da96f6d" defer></script>
-  <link rel="stylesheet" href="/report.css?v=1a509f4bea">
+  <link rel="stylesheet" href="/report.css?v=e2dade4a12">
   <script src="/report.js?v=793577ee58" defer></script>
   <script src="/interest.js?v=7b3745eb76" defer></script>
 </head>
@@ -66,7 +66,7 @@
   <main id="main" class="report-page">
     <div class="report-wrap">
       <div class="report-tools">
-        <a href="/quarterly-firewall-rule-review"><span aria-hidden="true">←</span> Quarterly review service</a>
+        <a href="/quarterly-firewall-rule-review">Quarterly review service</a>
         <button id="print-report" data-count-print class="btn mint" type="button" hidden>
           <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v8H6zM17 11.5h2"/></svg>
           Print or save as PDF
@@ -75,7 +75,7 @@
       <article class="report-paper" aria-labelledby="report-title">
         <div class="report-line">
           <span><img src="/favicon.svg?v=5a16fd67d9" width="25" height="28" alt="">Firewall Risk Review</span>
-          <span>Sample report · Fictional data</span>
+          <span>Sample report with fictional data</span>
         </div>
         <h1 id="report-title">Quarterly firewall review report</h1>
         <p class="report-lead">Both exports contain six rules. <strong>One rule is now high priority.</strong> The vendor support rule now allows Remote Desktop from any source. We recommend reviewing it first.</p>
@@ -91,34 +91,34 @@
           <h2 id="decisions">Two accepted risks need another decision</h2>
           <div class="report-cases">
             <section>
-              <div class="report-case-label">301 · Vendor support · High priority</div>
-              <h3>The source changed.</h3>
-              <p>The earlier decision covered support hosts. The new rule allows RDP to the app server from <strong>Any</strong>. The export alone can’t confirm internet exposure.</p>
-              <p><strong>Platform team</strong> — Confirm the approved support path immediately. Restrict access to approved sources and document the change and test results.</p>
+              <div class="report-case-label">Vendor support rule 301</div>
+              <h3>Wider access needs an urgent review</h3>
+              <p>The earlier decision covered support hosts. The new rule allows RDP to the app server from <strong>Any</strong>. The export alone can't confirm internet exposure.</p>
+              <p>The <strong>platform team</strong> should confirm the approved support path immediately, restrict access to approved sources and document the change and test results.</p>
             </section>
             <section>
-              <div class="report-case-label">184 · Backup · Review overdue</div>
-              <h3>The rule stayed the same.</h3>
-              <p>The next review was due <strong>March 31, 2025</strong>. The hit counter rose from 312 to 427. We still need to confirm which backups require this access.</p>
-              <p><strong>Operations team</strong> — Verify the dependency and safeguards. Ask the risk owner to record a fresh decision and the next review date.</p>
+              <div class="report-case-label">Backup rule 184</div>
+              <h3>Review overdue</h3>
+              <p>The rule is unchanged. Its next review was due <strong>March 31, 2025</strong>. The hit counter rose from 312 to 427. We still need to confirm which backups require this access.</p>
+              <p>The <strong>operations team</strong> should verify the dependency and safeguards, then ask the risk owner to record a fresh decision and the next review date.</p>
             </section>
           </div>
         </section>
         <section aria-labelledby="other">
           <h2 id="other">Other changes and follow-up</h2>
           <dl class="report-evidence">
-            <div><dt>427 · Contractors</dt><dd>The source changed from Any to Partner network. Facilities should confirm who belongs to the group and test portal access.</dd></div>
-            <div><dt>117 · Payroll</dt><dd>Logging is now on. Finance should verify a recent payroll connection with the team that receives the logs.</dd></div>
-            <div><dt>503 · New portal</dt><dd>A new rule allows HTTPS from Staff to Directory. IT should confirm the lookup requirement and approval.</dd></div>
-            <div><dt>296 · Migration</dt><dd>The rule is missing. QA should check the change ticket and export scope before treating it as removed.</dd></div>
-            <div><dt>502 · Default deny</dt><dd>The deny rule is unchanged. The analyzer only assigns risk findings to enabled allow rules.</dd></div>
+            <div><dt>Contractors <span>Rule 427</span></dt><dd>The source changed from Any to Partner network. Facilities should confirm who belongs to the group and test portal access.</dd></div>
+            <div><dt>Payroll <span>Rule 117</span></dt><dd>Logging is now on. Finance should verify a recent payroll connection with the team that receives the logs.</dd></div>
+            <div><dt>New portal <span>Rule 503</span></dt><dd>A new rule allows HTTPS from Staff to Directory. IT should confirm the lookup requirement and approval.</dd></div>
+            <div><dt>Migration <span>Rule 296</span></dt><dd>The rule is missing. QA should check the change ticket and export scope before treating it as removed.</dd></div>
+            <div><dt>Default deny <span>Rule 502</span></dt><dd>The deny rule is unchanged. The analyzer only assigns risk findings to enabled allow rules.</dd></div>
           </dl>
         </section>
-        <p class="report-notes"><strong>Review scope</strong> — Two fictional policy exports and the previous decision tracker. We exclude hit counts when matching policy changes. Both prior risk decisions remain open for review. Only an authorized risk owner can accept the remaining risk.</p>
+        <p class="report-notes">We reviewed two fictional policy exports and the previous decision tracker. We exclude hit counts when matching policy changes. Both prior risk decisions remain open for review. Only an authorized risk owner can accept the remaining risk.</p>
       </article>
       <div class="report-next">
-        <a href="/compare#demo">Explore the two sample exports <span aria-hidden="true">→</span></a>
-        <a class="btn" href="/pilot#quarterly">Request a quarterly quote <span aria-hidden="true">→</span></a>
+        <a href="/compare#demo">Explore the two sample exports</a>
+        <a class="btn" href="/pilot#quarterly">Request a quarterly quote</a>
       </div>
     </div>
   </main>
